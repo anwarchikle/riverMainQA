@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Integration Type --></label>
+    <name>Integration_Type__c</name>
+    <picklistValues>
+        <masterLabel>Account Registration</masterLabel>
+        <translation><!-- Account Registration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Case creation</masterLabel>
+        <translation><!-- Case creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Extended Warranty</masterLabel>
+        <translation><!-- Extended Warranty --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Creation</masterLabel>
+        <translation><!-- Lead Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Creation - 91Wheels</masterLabel>
+        <translation><!-- Lead Creation - 91Wheels --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Creation - BikeDekho</masterLabel>
+        <translation><!-- Lead Creation - BikeDekho --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Creation - ThinkResult</masterLabel>
+        <translation><!-- Lead Creation - ThinkResult --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead creation - BikeWale</masterLabel>
+        <translation><!-- Lead creation - BikeWale --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lucep</masterLabel>
+        <translation><!-- Lucep --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTC Website</masterLabel>
+        <translation><!-- OTC Website --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Order Creation</masterLabel>
+        <translation><!-- Order Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Order Update</masterLabel>
+        <translation><!-- Order Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Creation</masterLabel>
+        <translation><!-- Payment Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Payment Update</masterLabel>
+        <translation><!-- Payment Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RSA</masterLabel>
+        <translation><!-- RSA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Create Order</masterLabel>
+        <translation><!-- Reverse Integration Create Order --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Create Order Product</masterLabel>
+        <translation><!-- Reverse Integration Create Order Product --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Create Payment</masterLabel>
+        <translation><!-- Reverse Integration Create Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Delete Order Payment</masterLabel>
+        <translation><!-- Reverse Integration Delete Order Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Delete Order Product</masterLabel>
+        <translation><!-- Reverse Integration Delete Order Product --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Update Order</masterLabel>
+        <translation><!-- Reverse Integration Update Order --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Reverse Integration Update User</masterLabel>
+        <translation><!-- Reverse Integration Update User --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SAP</masterLabel>
+        <translation><!-- SAP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Appointment creation</masterLabel>
+        <translation><!-- Service Appointment creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Milestone Notification</masterLabel>
+        <translation><!-- Service Milestone Notification --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VIN Verification</masterLabel>
+        <translation><!-- VIN Verification --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

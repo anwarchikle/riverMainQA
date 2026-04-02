@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Case Category --></label>
+    <name>Case_Category__c</name>
+    <picklistValues>
+        <masterLabel>Accessories</masterLabel>
+        <translation><!-- Accessories --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Amenities/Facilities</masterLabel>
+        <translation><!-- Amenities/Facilities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Issues</masterLabel>
+        <translation><!-- Customer Care Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Query</masterLabel>
+        <translation><!-- General Query --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Merchandise Related</masterLabel>
+        <translation><!-- Merchandise Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parts</masterLabel>
+        <translation><!-- Parts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Price</masterLabel>
+        <translation><!-- Price --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Process</masterLabel>
+        <translation><!-- Process --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product</masterLabel>
+        <translation><!-- Product --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns and Refunds</masterLabel>
+        <translation><!-- Returns and Refunds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Concerns</masterLabel>
+        <translation><!-- Sales Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Experience</masterLabel>
+        <translation><!-- Service Experience --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Quality</masterLabel>
+        <translation><!-- Service Quality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Request</masterLabel>
+        <translation><!-- Service Request --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

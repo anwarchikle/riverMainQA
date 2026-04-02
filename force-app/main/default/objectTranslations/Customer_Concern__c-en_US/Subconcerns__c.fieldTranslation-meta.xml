@@ -1,0 +1,1193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Subconcerns --></label>
+    <name>Subconcerns__c</name>
+    <picklistValues>
+        <masterLabel>Accessories Availibility Concerns</masterLabel>
+        <translation><!-- Accessories Availibility Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accessories Related</masterLabel>
+        <translation><!-- Accessories Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accessories- Price and Details</masterLabel>
+        <translation><!-- Accessories- Price and Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accidental Repairs</masterLabel>
+        <translation><!-- Accidental Repairs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Account Update</masterLabel>
+        <translation><!-- Account Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Account- Change Request</masterLabel>
+        <translation><!-- Account- Change Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Adjustment</masterLabel>
+        <translation><!-- Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Air Leak</masterLabel>
+        <translation><!-- Air Leak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>App Related</masterLabel>
+        <translation><!-- App Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>App- Change Request</masterLabel>
+        <translation><!-- App- Change Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>App- Data Sync Issues</masterLabel>
+        <translation><!-- App- Data Sync Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>App- Login Issues</masterLabel>
+        <translation><!-- App- Login Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Backlight Fault</masterLabel>
+        <translation><!-- Backlight Fault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bearing rust</masterLabel>
+        <translation><!-- Bearing rust --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Belt Noise</masterLabel>
+        <translation><!-- Belt Noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bent</masterLabel>
+        <translation><!-- Bent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bent FR</masterLabel>
+        <translation><!-- Bent FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bent RR</masterLabel>
+        <translation><!-- Bent RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bootlamp Damaged</masterLabel>
+        <translation><!-- Bootlamp Damaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bootlamp Not working</masterLabel>
+        <translation><!-- Bootlamp Not working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brakes Noise</masterLabel>
+        <translation><!-- Brakes Noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brakes Stuck</masterLabel>
+        <translation><!-- Brakes Stuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>COCO Store- Sales &amp; Deliveries</masterLabel>
+        <translation><!-- COCO Store- Sales &amp; Deliveries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Caliper Front noise</masterLabel>
+        <translation><!-- Caliper Front noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Caliper Rear noise</masterLabel>
+        <translation><!-- Caliper Rear noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Caliper oil leak</masterLabel>
+        <translation><!-- Caliper oil leak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Bent</masterLabel>
+        <translation><!-- Centre Stand Bent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Damaged</masterLabel>
+        <translation><!-- Centre Stand Damaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Fitment</masterLabel>
+        <translation><!-- Centre Stand Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Loose</masterLabel>
+        <translation><!-- Centre Stand Loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Rusting</masterLabel>
+        <translation><!-- Centre Stand Rusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand Stuck</masterLabel>
+        <translation><!-- Centre Stand Stuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Column bent</masterLabel>
+        <translation><!-- Column bent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Column rust</masterLabel>
+        <translation><!-- Column rust --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Cost High</masterLabel>
+        <translation><!-- Cost High --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Associate Concerns</masterLabel>
+        <translation><!-- Customer Care Associate Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Issues</masterLabel>
+        <translation><!-- Customer Care Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Manager Concerns</masterLabel>
+        <translation><!-- Customer Care Manager Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer longue amenities</masterLabel>
+        <translation><!-- Customer longue amenities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer longue not Clean</masterLabel>
+        <translation><!-- Customer longue not Clean --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Damaged</masterLabel>
+        <translation><!-- Damaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dealer Store - Sales &amp; Deliveries</masterLabel>
+        <translation><!-- Dealer Store - Sales &amp; Deliveries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delay</masterLabel>
+        <translation><!-- Delay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delay in delivery</masterLabel>
+        <translation><!-- Delay in delivery --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delivery Concerns</masterLabel>
+        <translation><!-- Delivery Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Delivery Issues</masterLabel>
+        <translation><!-- Delivery Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Did not inform the status of vehicle</masterLabel>
+        <translation><!-- Did not inform the status of vehicle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Did not listen to customer issues</masterLabel>
+        <translation><!-- Did not listen to customer issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Disc Rust FR</masterLabel>
+        <translation><!-- Disc Rust FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Disc Rust RR</masterLabel>
+        <translation><!-- Disc Rust RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Disc bent FR</masterLabel>
+        <translation><!-- Disc bent FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Disc bent RR</masterLabel>
+        <translation><!-- Disc bent RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Drop</masterLabel>
+        <translation><!-- Drop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dustseal/Bearings RR</masterLabel>
+        <translation><!-- Dustseal/Bearings RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FR Disc Rusting</masterLabel>
+        <translation><!-- FR Disc Rusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FR Disc Wornout</masterLabel>
+        <translation><!-- FR Disc Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FR Pad Wornout</masterLabel>
+        <translation><!-- FR Pad Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>FR Wheel Part Wornout</masterLabel>
+        <translation><!-- FR Wheel Part Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fault</masterLabel>
+        <translation><!-- Fault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Fitment</masterLabel>
+        <translation><!-- Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Floor Mat Damage</masterLabel>
+        <translation><!-- Floor Mat Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Floor Mat Fitment</masterLabel>
+        <translation><!-- Floor Mat Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Floor Mat Replace</masterLabel>
+        <translation><!-- Floor Mat Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Front replace</masterLabel>
+        <translation><!-- Front replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gen 1 software update</masterLabel>
+        <translation><!-- Gen 1 software update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Glitch</masterLabel>
+        <translation><!-- Glitch --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Handlebar crack</masterLabel>
+        <translation><!-- Handlebar crack --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Handlebar knocking</masterLabel>
+        <translation><!-- Handlebar knocking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Handlebar rust</masterLabel>
+        <translation><!-- Handlebar rust --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hard</masterLabel>
+        <translation><!-- Hard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hard FR</masterLabel>
+        <translation><!-- Hard FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hard RR</masterLabel>
+        <translation><!-- Hard RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hospitality</masterLabel>
+        <translation><!-- Hospitality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hygiene</masterLabel>
+        <translation><!-- Hygiene --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Improper</masterLabel>
+        <translation><!-- Improper --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ineffective</masterLabel>
+        <translation><!-- Ineffective --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inlet Mechanism Fault</masterLabel>
+        <translation><!-- Inlet Mechanism Fault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inlet Rubber Cap Damage</masterLabel>
+        <translation><!-- Inlet Rubber Cap Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inlet Rubber Cap Replace</masterLabel>
+        <translation><!-- Inlet Rubber Cap Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inner tube dent</masterLabel>
+        <translation><!-- Inner tube dent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Insertion Issue</masterLabel>
+        <translation><!-- Insertion Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Invoice Not provided / Explained</masterLabel>
+        <translation><!-- Invoice Not provided / Explained --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>JC Not provided / Explained</masterLabel>
+        <translation><!-- JC Not provided / Explained --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Jerking</masterLabel>
+        <translation><!-- Jerking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kill Switch Not working</masterLabel>
+        <translation><!-- Kill Switch Not working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LH Mirror Damage</masterLabel>
+        <translation><!-- LH Mirror Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LH Mirror Fitment</masterLabel>
+        <translation><!-- LH Mirror Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LH Mirror Replacement</masterLabel>
+        <translation><!-- LH Mirror Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Labour Charges</masterLabel>
+        <translation><!-- Labour Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ladies Footrest Damage</masterLabel>
+        <translation><!-- Ladies Footrest Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ladies Footrest Fitment</masterLabel>
+        <translation><!-- Ladies Footrest Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ladies Footrest Replacement</masterLabel>
+        <translation><!-- Ladies Footrest Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lever Damage LH</masterLabel>
+        <translation><!-- Lever Damage LH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lever Damage RH</masterLabel>
+        <translation><!-- Lever Damage RH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lever Replace LH</masterLabel>
+        <translation><!-- Lever Replace LH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lid Broken</masterLabel>
+        <translation><!-- Lid Broken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lid Stuck</masterLabel>
+        <translation><!-- Lid Stuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Line damage</masterLabel>
+        <translation><!-- Line damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Loose</masterLabel>
+        <translation><!-- Loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Losse</masterLabel>
+        <translation><!-- Losse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MC Damage</masterLabel>
+        <translation><!-- MC Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MC oil leak</masterLabel>
+        <translation><!-- MC oil leak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Master Cylinder oil leak</masterLabel>
+        <translation><!-- Master Cylinder oil leak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Merchandise Related</masterLabel>
+        <translation><!-- Merchandise Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Merchandise- Price and Details</masterLabel>
+        <translation><!-- Merchandise- Price and Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile mount Adjustment</masterLabel>
+        <translation><!-- Mobile mount Adjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile mount Damage</masterLabel>
+        <translation><!-- Mobile mount Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile mount Fitment</masterLabel>
+        <translation><!-- Mobile mount Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile mount Loose</masterLabel>
+        <translation><!-- Mobile mount Loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mobile mount Replace</masterLabel>
+        <translation><!-- Mobile mount Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mode switch Fault</masterLabel>
+        <translation><!-- Mode switch Fault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Moisture Formation</masterLabel>
+        <translation><!-- Moisture Formation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Attended on Time</masterLabel>
+        <translation><!-- Not Attended on Time --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Working</masterLabel>
+        <translation><!-- Not Working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oil Top Up</masterLabel>
+        <translation><!-- Oil Top Up --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oil leak FR</masterLabel>
+        <translation><!-- Oil leak FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oil leak RR</masterLabel>
+        <translation><!-- Oil leak RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Others</masterLabel>
+        <translation><!-- Others --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outer tube dent</masterLabel>
+        <translation><!-- Outer tube dent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount LH Damage</masterLabel>
+        <translation><!-- Panier Mount LH Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount LH Fitment</masterLabel>
+        <translation><!-- Panier Mount LH Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount LH Replace</masterLabel>
+        <translation><!-- Panier Mount LH Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount RH Damage</masterLabel>
+        <translation><!-- Panier Mount RH Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount RH Fitment</masterLabel>
+        <translation><!-- Panier Mount RH Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Panier Mount RH Replace</masterLabel>
+        <translation><!-- Panier Mount RH Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parts Price</masterLabel>
+        <translation><!-- Parts Price --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parts Unavailable</masterLabel>
+        <translation><!-- Parts Unavailable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Periodic Service</masterLabel>
+        <translation><!-- Periodic Service --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pick Drop Charges</masterLabel>
+        <translation><!-- Pick Drop Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pickup &amp; Drop Service</masterLabel>
+        <translation><!-- Pickup &amp; Drop Service --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pickup Drop not available</masterLabel>
+        <translation><!-- Pickup Drop not available --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Play Adjust</masterLabel>
+        <translation><!-- Play Adjust --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pre-Load</masterLabel>
+        <translation><!-- Pre-Load --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Primary Snap</masterLabel>
+        <translation><!-- Primary Snap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product Enquiry</masterLabel>
+        <translation><!-- Product Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product- Price and Details</masterLabel>
+        <translation><!-- Product- Price and Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Puncture</masterLabel>
+        <translation><!-- Puncture --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Quality</masterLabel>
+        <translation><!-- Quality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RH Mirror Damage</masterLabel>
+        <translation><!-- RH Mirror Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RH Mirror Fitment</masterLabel>
+        <translation><!-- RH Mirror Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RH Mirror Replacement</masterLabel>
+        <translation><!-- RH Mirror Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RR Disc Rusting</masterLabel>
+        <translation><!-- RR Disc Rusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RR Disc Wornout</masterLabel>
+        <translation><!-- RR Disc Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RR Pad Wornout</masterLabel>
+        <translation><!-- RR Pad Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RR Wheel Part Wornout</masterLabel>
+        <translation><!-- RR Wheel Part Wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rear Replace</masterLabel>
+        <translation><!-- Rear Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refund Concerns</masterLabel>
+        <translation><!-- Refund Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Repairs Quality</masterLabel>
+        <translation><!-- Repairs Quality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Replacement</masterLabel>
+        <translation><!-- Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns Concerns</masterLabel>
+        <translation><!-- Returns Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns and Refunds</masterLabel>
+        <translation><!-- Returns and Refunds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns and Refunds- Offline</masterLabel>
+        <translation><!-- Returns and Refunds- Offline --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns and Refunds- Online</masterLabel>
+        <translation><!-- Returns and Refunds- Online --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rim bent FR</masterLabel>
+        <translation><!-- Rim bent FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rim bent RR</masterLabel>
+        <translation><!-- Rim bent RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rude / Improper response</masterLabel>
+        <translation><!-- Rude / Improper response --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Running Repairs</masterLabel>
+        <translation><!-- Running Repairs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rusting</masterLabel>
+        <translation><!-- Rusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sales Concerns</masterLabel>
+        <translation><!-- Sales Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seat Cover Fitment</masterLabel>
+        <translation><!-- Seat Cover Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seat Cover Replace</masterLabel>
+        <translation><!-- Seat Cover Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Seat Replacement</masterLabel>
+        <translation><!-- Seat Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Secondary Snap</masterLabel>
+        <translation><!-- Secondary Snap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sensor Damage</masterLabel>
+        <translation><!-- Sensor Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Advisor Concerns</masterLabel>
+        <translation><!-- Service Advisor Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Center Concerns</masterLabel>
+        <translation><!-- Service Center Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Center Drop</masterLabel>
+        <translation><!-- Service Center Drop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Enquiry</masterLabel>
+        <translation><!-- Service Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Snap</masterLabel>
+        <translation><!-- Snap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sponginess</masterLabel>
+        <translation><!-- Sponginess --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Staff Interaction</masterLabel>
+        <translation><!-- Staff Interaction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Steering lock fault</masterLabel>
+        <translation><!-- Steering lock fault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sticky Throttle</masterLabel>
+        <translation><!-- Sticky Throttle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stores Enquiry</masterLabel>
+        <translation><!-- Stores Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stores- Location and Details</masterLabel>
+        <translation><!-- Stores- Location and Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stuck</masterLabel>
+        <translation><!-- Stuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sudden drop</masterLabel>
+        <translation><!-- Sudden drop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear LH Broken</masterLabel>
+        <translation><!-- Switch Gear LH Broken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear LH Loose</masterLabel>
+        <translation><!-- Switch Gear LH Loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear LH Not working</masterLabel>
+        <translation><!-- Switch Gear LH Not working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear LH Stuck</masterLabel>
+        <translation><!-- Switch Gear LH Stuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear RH Broken</masterLabel>
+        <translation><!-- Switch Gear RH Broken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear RH Loose</masterLabel>
+        <translation><!-- Switch Gear RH Loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Broken</masterLabel>
+        <translation><!-- Tailamp Broken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Dim</masterLabel>
+        <translation><!-- Tailamp Dim --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Flickering</masterLabel>
+        <translation><!-- Tailamp Flickering --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Led Fuse</masterLabel>
+        <translation><!-- Tailamp Led Fuse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Not Working</masterLabel>
+        <translation><!-- Tailamp Not Working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Rattling Noise</masterLabel>
+        <translation><!-- Tailamp Rattling Noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp Water entry</masterLabel>
+        <translation><!-- Tailamp Water entry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Teeth wornout</masterLabel>
+        <translation><!-- Teeth wornout --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tension</masterLabel>
+        <translation><!-- Tension --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Throttle cutoff</masterLabel>
+        <translation><!-- Throttle cutoff --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Top locknut loose</masterLabel>
+        <translation><!-- Top locknut loose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>USB Damaged</masterLabel>
+        <translation><!-- USB Damaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>USB Not working</masterLabel>
+        <translation><!-- USB Not working --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Unavailable</masterLabel>
+        <translation><!-- Unavailable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Understeer</masterLabel>
+        <translation><!-- Understeer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Update</masterLabel>
+        <translation><!-- Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visor Damage</masterLabel>
+        <translation><!-- Visor Damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visor Fitment</masterLabel>
+        <translation><!-- Visor Fitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visor Replace</masterLabel>
+        <translation><!-- Visor Replace --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Washroom not available / clean</masterLabel>
+        <translation><!-- Washroom not available / clean --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Water Wash Unavailable</masterLabel>
+        <translation><!-- Water Wash Unavailable --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wheels Damaged</masterLabel>
+        <translation><!-- Wheels Damaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wheels Noise FR</masterLabel>
+        <translation><!-- Wheels Noise FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wheels Noise RR</masterLabel>
+        <translation><!-- Wheels Noise RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wobbling FR</masterLabel>
+        <translation><!-- Wobbling FR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wobbling RR</masterLabel>
+        <translation><!-- Wobbling RR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wrong Product Delivered</masterLabel>
+        <translation><!-- Wrong Product Delivered --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>blank</masterLabel>
+        <translation><!-- blank --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>broken</masterLabel>
+        <translation><!-- broken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>chargingTime</masterLabel>
+        <translation><!-- chargingTime --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>crack</masterLabel>
+        <translation><!-- crack --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>cracks</masterLabel>
+        <translation><!-- cracks --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>crashGuardDamaged</masterLabel>
+        <translation><!-- crashGuardDamaged --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>crashGuardFitment</masterLabel>
+        <translation><!-- crashGuardFitment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>crashGuardLoose</masterLabel>
+        <translation><!-- crashGuardLoose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>crashGuardRusting</masterLabel>
+        <translation><!-- crashGuardRusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>damage</masterLabel>
+        <translation><!-- damage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>damagedBroken</masterLabel>
+        <translation><!-- damagedBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>delayTurnOff</masterLabel>
+        <translation><!-- delayTurnOff --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>displayFlickering</masterLabel>
+        <translation><!-- displayFlickering --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>duringRide</masterLabel>
+        <translation><!-- duringRide --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>fade</masterLabel>
+        <translation><!-- fade --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>faded</masterLabel>
+        <translation><!-- faded --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>focusIssue</masterLabel>
+        <translation><!-- focusIssue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>fogFormation</masterLabel>
+        <translation><!-- fogFormation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>footPegLHBroken</masterLabel>
+        <translation><!-- footPegLHBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>footPegLHLose</masterLabel>
+        <translation><!-- footPegLHLose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>footPegRHBroken</masterLabel>
+        <translation><!-- footPegRHBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>footPegRHLose</masterLabel>
+        <translation><!-- footPegRHLose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>frontDamage</masterLabel>
+        <translation><!-- frontDamage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>frontNotWorking</masterLabel>
+        <translation><!-- frontNotWorking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>gap</masterLabel>
+        <translation><!-- gap --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>gloveboxFault</masterLabel>
+        <translation><!-- gloveboxFault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>handlebarBent</masterLabel>
+        <translation><!-- handlebarBent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>handlebarVibration</masterLabel>
+        <translation><!-- handlebarVibration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampBroken</masterLabel>
+        <translation><!-- headlampBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampDim</masterLabel>
+        <translation><!-- headlampDim --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampFlickering</masterLabel>
+        <translation><!-- headlampFlickering --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampLedFuse</masterLabel>
+        <translation><!-- headlampLedFuse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampRattlingNoise</masterLabel>
+        <translation><!-- headlampRattlingNoise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>headlampWaterEntry</masterLabel>
+        <translation><!-- headlampWaterEntry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>heightAdjustment</masterLabel>
+        <translation><!-- heightAdjustment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>hornNotWorking</masterLabel>
+        <translation><!-- hornNotWorking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>hybModeSocDrop</masterLabel>
+        <translation><!-- hybModeSocDrop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>improperRangeDisplay</masterLabel>
+        <translation><!-- improperRangeDisplay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>improperSound</masterLabel>
+        <translation><!-- improperSound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>insufficient</masterLabel>
+        <translation><!-- insufficient --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>keyBent</masterLabel>
+        <translation><!-- keyBent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>keyLoose</masterLabel>
+        <translation><!-- keyLoose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>keyLost</masterLabel>
+        <translation><!-- keyLost --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>keyStuck</masterLabel>
+        <translation><!-- keyStuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>locksetWaterEntry</masterLabel>
+        <translation><!-- locksetWaterEntry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>missingPixels</masterLabel>
+        <translation><!-- missingPixels --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>modeBroken</masterLabel>
+        <translation><!-- modeBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>noResponse</masterLabel>
+        <translation><!-- noResponse --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>noise</masterLabel>
+        <translation><!-- noise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>notCharging</masterLabel>
+        <translation><!-- notCharging --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>notTurningOn</masterLabel>
+        <translation><!-- notTurningOn --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>paintPeelOff</masterLabel>
+        <translation><!-- paintPeelOff --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>panelRattlingNoise</masterLabel>
+        <translation><!-- panelRattlingNoise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>pickupLow</masterLabel>
+        <translation><!-- pickupLow --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>prcdBroken</masterLabel>
+        <translation><!-- prcdBroken --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>prcdNotWorking</masterLabel>
+        <translation><!-- prcdNotWorking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>rearDamage</masterLabel>
+        <translation><!-- rearDamage --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>rearNotWorking</masterLabel>
+        <translation><!-- rearNotWorking --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>regenFault</masterLabel>
+        <translation><!-- regenFault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>scratch</masterLabel>
+        <translation><!-- scratch --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>seatFault</masterLabel>
+        <translation><!-- seatFault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sensor Replacement</masterLabel>
+        <translation><!-- sensor Replacement --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sensorError</masterLabel>
+        <translation><!-- sensorError --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sideStandBent</masterLabel>
+        <translation><!-- sideStandBent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sideStandRusting</masterLabel>
+        <translation><!-- sideStandRusting --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sideStandStuck</masterLabel>
+        <translation><!-- sideStandStuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>sideStandWarningSymbol</masterLabel>
+        <translation><!-- sideStandWarningSymbol --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>socDrop</masterLabel>
+        <translation><!-- socDrop --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>solenoidLatchingNoLatchSound</masterLabel>
+        <translation><!-- solenoidLatchingNoLatchSound --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>spotAirBubble</masterLabel>
+        <translation><!-- spotAirBubble --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>steeringFault</masterLabel>
+        <translation><!-- steeringFault --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>steeringLoose</masterLabel>
+        <translation><!-- steeringLoose --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>steeringNoise</masterLabel>
+        <translation><!-- steeringNoise --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>suddenCutOff</masterLabel>
+        <translation><!-- suddenCutOff --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>suspensionNoiseFR</masterLabel>
+        <translation><!-- suspensionNoiseFR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>suspensionNoiseRR</masterLabel>
+        <translation><!-- suspensionNoiseRR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>switchStuck</masterLabel>
+        <translation><!-- switchStuck --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>tight</masterLabel>
+        <translation><!-- tight --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>timeDelay</masterLabel>
+        <translation><!-- timeDelay --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>unableToChange</masterLabel>
+        <translation><!-- unableToChange --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>unableToReachTopSpeed</masterLabel>
+        <translation><!-- unableToReachTopSpeed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>unableToRemoveCharger</masterLabel>
+        <translation><!-- unableToRemoveCharger --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>vibration</masterLabel>
+        <translation><!-- vibration --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>warningSymbol</masterLabel>
+        <translation><!-- warningSymbol --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>wobbling</masterLabel>
+        <translation><!-- wobbling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>wobling</masterLabel>
+        <translation><!-- wobling --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

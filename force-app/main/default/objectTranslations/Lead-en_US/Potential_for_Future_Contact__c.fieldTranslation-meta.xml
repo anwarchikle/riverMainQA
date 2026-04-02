@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Potential for Future Contact --></label>
+    <name>Potential_for_Future_Contact__c</name>
+</CustomFieldTranslation>

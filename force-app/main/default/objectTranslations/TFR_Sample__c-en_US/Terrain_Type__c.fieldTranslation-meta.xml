@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Terrain Type --></label>
+    <name>Terrain_Type__c</name>
+    <picklistValues>
+        <masterLabel>Coastal</masterLabel>
+        <translation><!-- Coastal --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Desert</masterLabel>
+        <translation><!-- Desert --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Forest</masterLabel>
+        <translation><!-- Forest --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Glacier / Ice Field</masterLabel>
+        <translation><!-- Glacier / Ice Field --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Grassland</masterLabel>
+        <translation><!-- Grassland --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Hill</masterLabel>
+        <translation><!-- Hill --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mountain</masterLabel>
+        <translation><!-- Mountain --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Plain</masterLabel>
+        <translation><!-- Plain --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Plateau</masterLabel>
+        <translation><!-- Plateau --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>River / Valley</masterLabel>
+        <translation><!-- River / Valley --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Steppe / Savannah</masterLabel>
+        <translation><!-- Steppe / Savannah --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Swamp / Marsh</masterLabel>
+        <translation><!-- Swamp / Marsh --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tundra</masterLabel>
+        <translation><!-- Tundra --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Urban / Built-up</masterLabel>
+        <translation><!-- Urban / Built-up --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Volcanic</masterLabel>
+        <translation><!-- Volcanic --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

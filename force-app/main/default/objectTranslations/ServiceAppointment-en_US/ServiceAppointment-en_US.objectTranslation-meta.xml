@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Service Reminder</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Service Appointments</value>
+    </caseValues>
+    <layouts>
+        <layout>Service Appointment Layout</layout>
+        <sections>
+            <label><!-- RSA Details --></label>
+            <section>RSA Details</section>
+        </sections>
+        <sections>
+            <label><!-- Service Details --></label>
+            <section>Service Details</section>
+        </sections>
+        <sections>
+            <label><!-- Spare Vehicle Details --></label>
+            <section>Spare Vehicle Details</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Create Task --></label>
+        <name>Create_Task</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- If the &apos;RSA Required&apos; checkbox is selected, please select a value for the &apos;Distance Range&apos;. --></errorMessage>
+        <name>Distance_Range_Validation</name>
+    </validationRules>
+</CustomObjectTranslation>

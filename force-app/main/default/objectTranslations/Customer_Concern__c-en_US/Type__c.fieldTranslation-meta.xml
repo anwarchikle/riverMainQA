@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type --></label>
+    <name>Type__c</name>
+    <picklistValues>
+        <masterLabel>Complaint</masterLabel>
+        <translation><!-- Complaint --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Query</masterLabel>
+        <translation><!-- General Query --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PSFU Concerns</masterLabel>
+        <translation><!-- PSFU Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Request</masterLabel>
+        <translation><!-- Service Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Urgent Complaint</masterLabel>
+        <translation><!-- Urgent Complaint --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

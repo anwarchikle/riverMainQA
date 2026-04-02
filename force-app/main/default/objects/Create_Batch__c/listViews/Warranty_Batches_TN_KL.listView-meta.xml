@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Batches_TN_KL</fullName>
+    <columns>NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Service_Center__c</field>
+        <operation>contains</operation>
+        <value>River Mobility Private limited Padi Villlage,RAJDURAI E MOBILITY LLP,Mahalakshmi Motors,ARK AUTOMOTIVE,MS Motors,CAPITAL WHEELS,Sri Sai Autos,River Mobility Private limited Kochi,EV Hub,Indel Wheels,NINAN AUTOMOBILES,Amrin Motors</value>
+    </filters>
+    <label>Warranty Batches TN&amp;KL</label>
+</ListView>

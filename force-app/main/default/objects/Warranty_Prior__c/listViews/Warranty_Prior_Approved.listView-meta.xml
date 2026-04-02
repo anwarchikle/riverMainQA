@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warranty_Prior_Approved</fullName>
+    <columns>NAME</columns>
+    <columns>Approved_Amount__c</columns>
+    <columns>ASM_Feedback__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Job_Card__c</columns>
+    <columns>Total_Claim_Amount__c</columns>
+    <columns>Status__c</columns>
+    <columns>Type_of_Warranty__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </filters>
+    <label>Warranty Prior Approved</label>
+</ListView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Sub Status --></label>
+    <name>Sub_Status__c</name>
+    <picklistValues>
+        <masterLabel>Appointment</masterLabel>
+        <translation><!-- Appointment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Explanation</masterLabel>
+        <translation><!-- Explanation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NFA</masterLabel>
+        <translation><!-- NFA --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Status --></label>
+    <name>Status__c</name>
+    <picklistValues>
+        <masterLabel>Appointment Requested</masterLabel>
+        <translation><!-- Appointment Requested --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Back Requested</masterLabel>
+        <translation><!-- Call Back Requested --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Call Later</masterLabel>
+        <translation><!-- Call Later --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Closed</masterLabel>
+        <translation><!-- Closed --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Complained Resolved via Explaination</masterLabel>
+        <translation><!-- Complained Resolved via Explaination --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NFA</masterLabel>
+        <translation><!-- NFA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Open</masterLabel>
+        <translation><!-- Open --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>POC Assigned</masterLabel>
+        <translation><!-- POC Assigned --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation><!-- Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending Rivision</masterLabel>
+        <translation><!-- Pending Rivision --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Re Open</masterLabel>
+        <translation><!-- Re Open --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Resolution Under Review</masterLabel>
+        <translation><!-- Resolution Under Review --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Resolved</masterLabel>
+        <translation><!-- Resolved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solution not accepted</masterLabel>
+        <translation><!-- Solution not accepted --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

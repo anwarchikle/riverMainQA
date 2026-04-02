@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Concerns --></label>
+    <name>Concerns__c</name>
+    <picklistValues>
+        <masterLabel>Accessories</masterLabel>
+        <translation><!-- Accessories --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accessories Related</masterLabel>
+        <translation><!-- Accessories Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Accidental Repairs</masterLabel>
+        <translation><!-- Accidental Repairs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Account Update</masterLabel>
+        <translation><!-- Account Update --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>App Related</masterLabel>
+        <translation><!-- App Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Belt</masterLabel>
+        <translation><!-- Belt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Booking Related</masterLabel>
+        <translation><!-- Booking Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bootlamp</masterLabel>
+        <translation><!-- Bootlamp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Brakes</masterLabel>
+        <translation><!-- Brakes --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>COCO Store- Sales &amp; Deliveries</masterLabel>
+        <translation><!-- COCO Store- Sales &amp; Deliveries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Centre Stand</masterLabel>
+        <translation><!-- Centre Stand --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Charger</masterLabel>
+        <translation><!-- Charger --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Crash Guard</masterLabel>
+        <translation><!-- Crash Guard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Associate Concerns</masterLabel>
+        <translation><!-- Customer Care Associate Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Issues</masterLabel>
+        <translation><!-- Customer Care Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer Care Manager Concerns</masterLabel>
+        <translation><!-- Customer Care Manager Concerns --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Customer handling</masterLabel>
+        <translation><!-- Customer handling --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Dealer Store - Sales &amp; Deliveries</masterLabel>
+        <translation><!-- Dealer Store - Sales &amp; Deliveries --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Display</masterLabel>
+        <translation><!-- Display --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Facility</masterLabel>
+        <translation><!-- Facility --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Foot Peg LH</masterLabel>
+        <translation><!-- Foot Peg LH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Foot Peg RH</masterLabel>
+        <translation><!-- Foot Peg RH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>General Query</masterLabel>
+        <translation><!-- General Query --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HeadLamp</masterLabel>
+        <translation><!-- HeadLamp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Horn</masterLabel>
+        <translation><!-- Horn --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Indicator</masterLabel>
+        <translation><!-- Indicator --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Labour Charges</masterLabel>
+        <translation><!-- Labour Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lockset</masterLabel>
+        <translation><!-- Lockset --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Merchandise Related</masterLabel>
+        <translation><!-- Merchandise Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mode</masterLabel>
+        <translation><!-- Mode --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other Payments Related</masterLabel>
+        <translation><!-- Other Payments Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PRCD</masterLabel>
+        <translation><!-- PRCD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pannel</masterLabel>
+        <translation><!-- Pannel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parts</masterLabel>
+        <translation><!-- Parts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Parts Price</masterLabel>
+        <translation><!-- Parts Price --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Performance</masterLabel>
+        <translation><!-- Performance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Periodic Service</masterLabel>
+        <translation><!-- Periodic Service --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pick Drop Charges</masterLabel>
+        <translation><!-- Pick Drop Charges --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product Enquiry</masterLabel>
+        <translation><!-- Product Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Range</masterLabel>
+        <translation><!-- Range --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Repairs Quality</masterLabel>
+        <translation><!-- Repairs Quality --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Returns and Refunds</masterLabel>
+        <translation><!-- Returns and Refunds --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Running Repairs</masterLabel>
+        <translation><!-- Running Repairs --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SOC</masterLabel>
+        <translation><!-- SOC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Center</masterLabel>
+        <translation><!-- Service Center --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Enquiry</masterLabel>
+        <translation><!-- Service Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Experience</masterLabel>
+        <translation><!-- Service Experience --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Side stand</masterLabel>
+        <translation><!-- Side stand --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Software</masterLabel>
+        <translation><!-- Software --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Staff Behaviour</masterLabel>
+        <translation><!-- Staff Behaviour --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Steering</masterLabel>
+        <translation><!-- Steering --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Stores Enquiry</masterLabel>
+        <translation><!-- Stores Enquiry --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Suspension</masterLabel>
+        <translation><!-- Suspension --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear LH</masterLabel>
+        <translation><!-- Switch Gear LH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Switch Gear RH</masterLabel>
+        <translation><!-- Switch Gear RH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tailamp</masterLabel>
+        <translation><!-- Tailamp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Throttle</masterLabel>
+        <translation><!-- Throttle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tyre</masterLabel>
+        <translation><!-- Tyre --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>USB</masterLabel>
+        <translation><!-- USB --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Vehicle Power Cut OFF</masterLabel>
+        <translation><!-- Vehicle Power Cut OFF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Water Wash</masterLabel>
+        <translation><!-- Water Wash --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wheels</masterLabel>
+        <translation><!-- Wheels --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

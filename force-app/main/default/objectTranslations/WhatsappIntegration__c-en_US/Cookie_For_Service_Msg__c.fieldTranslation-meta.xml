@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Cookie For Service Msg --></label>
+    <name>Cookie_For_Service_Msg__c</name>
+</CustomFieldTranslation>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Subject --></label>
+    <name>Subject__c</name>
+    <picklistValues>
+        <masterLabel>Case Management</masterLabel>
+        <translation><!-- Case Management --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Credential Related Issues</masterLabel>
+        <translation><!-- Credential Related Issues --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Field Fix Management System</masterLabel>
+        <translation><!-- Field Fix Management System --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Inventory Management</masterLabel>
+        <translation><!-- Inventory Management --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Job Card Process</masterLabel>
+        <translation><!-- Job Card Process --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lead Management System</masterLabel>
+        <translation><!-- Lead Management System --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTC</masterLabel>
+        <translation><!-- OTC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Order Management System</masterLabel>
+        <translation><!-- Order Management System --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PDI</masterLabel>
+        <translation><!-- PDI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Post Service Feedback</masterLabel>
+        <translation><!-- Post Service Feedback --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Report Related</masterLabel>
+        <translation><!-- Report Related --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Technical Failure Report</masterLabel>
+        <translation><!-- Technical Failure Report --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Technical Ticket Management system</masterLabel>
+        <translation><!-- Technical Ticket Management system --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Vehicle Related Issue</masterLabel>
+        <translation><!-- Vehicle Related Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Warranty Management Issue</masterLabel>
+        <translation><!-- Warranty Management Issue --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

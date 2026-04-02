@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Issue Categories --></label>
+    <name>Issue_Categories__c</name>
+    <picklistValues>
+        <masterLabel>Credential or Login Issue</masterLabel>
+        <translation><!-- Credential or Login Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Data Quality or Sync Issue</masterLabel>
+        <translation><!-- Data Quality or Sync Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Deployment or Release Issue</masterLabel>
+        <translation><!-- Deployment or Release Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Incomplete or Unclear Request</masterLabel>
+        <translation><!-- Incomplete or Unclear Request --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Integration-Related Issue</masterLabel>
+        <translation><!-- Integration-Related Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Layout or Access Issue</masterLabel>
+        <translation><!-- Layout or Access Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Price related  Issue</masterLabel>
+        <translation><!-- Price related  Issue --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>User Training</masterLabel>
+        <translation><!-- User Training --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Workflow or Automation Issue</masterLabel>
+        <translation><!-- Workflow or Automation Issue --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

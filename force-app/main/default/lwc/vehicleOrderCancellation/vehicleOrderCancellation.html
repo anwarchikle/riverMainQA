@@ -1,0 +1,199 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 12-16-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <template if:true={isLoading}><lightning-spinner size="large"></lightning-spinner></template>
+    
+    <template if:true={isDMS}>
+        <!---Direct Cancellation-->
+        <template if:true={eligibleAndNotApproval}>
+            <template if:true={firstScreenForDirectCancel}>
+                <lightning-card class="confirmation-card">
+            
+            <!-- Header -->
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-icon
+                    icon-name="utility:warning"
+                    size="large"
+                    alternative-text="Warning"
+                    class="slds-m-bottom_small warning-icon">
+                </lightning-icon>
+
+                <h2 class="slds-text-heading_medium slds-text-color_error">
+                    Cancel Order?
+                </h2>
+
+                <p class="slds-text-body_regular slds-m-top_small">
+                    Are you sure you want to continue?
+                </p>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="slds-card__footer slds-grid slds-grid_align-end slds-p-around_medium">
+                <lightning-button
+                    label="No, Go Back"
+                    onclick={handleCloseScreen}
+                    class="slds-m-right_small">
+                </lightning-button>
+
+                <lightning-button
+                    variant="destructive"
+                    label="Yes, Cancel Order"
+                    onclick={goToSecondScreenForDirect}>
+                </lightning-button>
+            </div>
+
+        </lightning-card>
+            </template>
+               
+            <template if:true={secondScreenForDirectCancel}>
+                  <lightning-card>
+
+        <!-- Centered Input with Limited Width -->
+        <div
+            class="slds-p-around_medium slds-grid slds-grid_align-center"
+        >
+            <div style="width:60%; max-width:420px;">
+                <lightning-input
+                    type="text"
+                    label="Cancellation Reason"
+                    placeholder="Enter Cancellation Reason"
+                    value={reason}
+                    data-id="cancelReason"
+                    onchange={reasonForCancellation}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <!-- Centered Buttons with Gap -->
+        <div
+            class="slds-card__footer slds-grid slds-grid_align-center slds-p-around_medium"
+            style="gap:16px;"
+        >
+            <lightning-button
+                label="Close"
+                onclick={handleCloseScreen}>
+            </lightning-button>
+
+            <lightning-button
+                variant="brand"
+                label="Cancel"
+                onclick={handleCancelOrderDirect}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+
+
+            </template>
+             
+        </template>
+        <!--Upto Here-->
+
+
+
+        <!--If Current Status is not Eligible-->
+        <template if:true={notEligible}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-icon
+                    icon-name="utility:warning"
+                    size="large"
+                    alternative-text="Warning"
+                    class="slds-m-bottom_small warning-icon">
+                </lightning-icon>
+                <p class="slds-text-body_regular slds-m-top_small">
+                    At this Stage this Order Cannot be cancelled.
+                </p>
+            </div>
+        </template>
+        <!--Upto Here-->
+
+      <template if:true={eligibleOnlyApproval}>
+           <template if:true={firstScreenForApproval}>
+              <lightning-card class="confirmation-card">
+            
+            <!-- Header -->
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-icon
+                    icon-name="utility:warning"
+                    size="large"
+                    alternative-text="Warning"
+                    class="slds-m-bottom_small warning-icon">
+                </lightning-icon>
+
+                <h2 class="slds-text-heading_medium slds-text-color_error">
+                    Cancel Order?
+                </h2>
+
+                <p class="slds-text-body_regular slds-m-top_small">
+                    Are you sure you want to continue?
+                </p>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="slds-card__footer slds-grid slds-grid_align-end slds-p-around_medium">
+                <lightning-button
+                    label="No, Go Back"
+                    onclick={handleCloseScreen}
+                    class="slds-m-right_small">
+                </lightning-button>
+
+                <lightning-button
+                    variant="destructive"
+                    label="Yes, Cancel Order"
+                    onclick={navigateToSecondScreen}>
+                </lightning-button>
+            </div>
+
+        </lightning-card>
+           </template>
+           
+           <template if:true={secondScreenForApproval}>
+             <lightning-card>
+
+        <!-- Centered Input with Limited Width -->
+        <div
+            class="slds-p-around_medium slds-grid slds-grid_align-center"
+        >
+            <div style="width:60%; max-width:420px;">
+                <lightning-input
+                    type="text"
+                    label="Cancellation Reason"
+                    placeholder="Enter Cancellation Reason"
+                    value={reason}
+                    data-id="cancelReason"
+                    onchange={reasonForCancellation}>
+                </lightning-input>
+            </div>
+        </div>
+
+        <!-- Centered Buttons with Gap -->
+        <div
+            class="slds-card__footer slds-grid slds-grid_align-center slds-p-around_medium"
+            style="gap:16px;"
+        >
+            <lightning-button
+                label="Close"
+                onclick={handleCloseScreen}>
+            </lightning-button>
+
+            <lightning-button
+                variant="brand"
+                label="Send for Approval"
+                onclick={handleApprovalToASM}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+               
+           </template>
+           
+      </template>
+
+
+    </template>
+</template>

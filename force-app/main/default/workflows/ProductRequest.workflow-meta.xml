@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Finance_Approval_for_PO</fullName>
+        <description>Finance approval for PO</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Finance_Approval_for_PO</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Alloted_Notification</fullName>
+        <description>Purchase Order Alloted Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Alloted</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Approved_Email_Alert</fullName>
+        <description>Purchase Order Approved Email Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Approved_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Creation_Alert</fullName>
+        <description>Purchase Order Creation Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>patrick@rideriver.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>support@rideriver.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Creation</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Creation_Alert_For_Merchandise_Manager</fullName>
+        <description>Purchase Order Creation Alert For Merchandise Manager</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Merchandise_Manager_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>support@rideriver.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Creation</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Dispatch_Email_Alert</fullName>
+        <description>Purchase Order Dispatch Email Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Dispatch</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Sent_Finance</fullName>
+        <description>Purchase Order Sent Finance</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Sent_to_Finance</template>
+    </alerts>
+    <alerts>
+        <fullName>Purchase_Order_Sent_to_Finance_Alert</fullName>
+        <description>Purchase Order Sent to Finance Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Purchase_Order_Emails/Purchase_Order_Sent_to_Finance</template>
+    </alerts>
+    <alerts>
+        <fullName>Storage_manager_approval</fullName>
+        <description>Storage manager approval</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Store_Manager_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>Store_manager_approval_notification</fullName>
+        <ccEmails>prathap@rideriver.com</ccEmails>
+        <description>Store manager approval notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>binesh-j0kz@force.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Store_Manager_Approval</template>
+    </alerts>
+</Workflow>

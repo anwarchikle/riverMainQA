@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Mode of Driving --></label>
+    <name>Mode_of_Driving__c</name>
+    <picklistValues>
+        <masterLabel>Eco</masterLabel>
+        <translation><!-- Eco --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ride</masterLabel>
+        <translation><!-- Ride --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rush</masterLabel>
+        <translation><!-- Rush --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

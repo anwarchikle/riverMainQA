@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Field Fix</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Field Fix</value>
+    </caseValues>
+    <layouts>
+        <layout>Field Fix Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Upload VIN --></label>
+        <name>Upload_VIN</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Upload VINs --></label>
+        <name>Upload_VINs</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>
