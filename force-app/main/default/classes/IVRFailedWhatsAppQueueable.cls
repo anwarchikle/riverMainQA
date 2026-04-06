@@ -7,26 +7,24 @@ public class IVRFailedWhatsAppQueueable implements Queueable,Database.allowsCall
         
     }
     public void execute(QueueableContext qc){
-        
-        String currentPhone;
-        
-        Id currentLeadId = leadIds.remove(0);
-        
-        Lead l = [SELECT Id,Phone FROM Lead WHERE Id =:currentLeadId LIMIT 1];
-        
-        currentPhone = l.Phone;
-        
-        System.debug('currentPhone===>'+l.Phone);
-        
-        
-        
-        if(currentPhone != ''){
-            sendWhatsApp(currentPhone);
+        try{
+            String currentPhone;
+            Id currentLeadId = leadIds.remove(0);
+            Lead l = [SELECT Id,Phone FROM Lead WHERE Id =:currentLeadId LIMIT 1];
+            currentPhone = l.Phone;
+            
+            System.debug('currentPhone===>'+l.Phone);
+            
+            if(currentPhone != ''){
+                sendWhatsApp(currentPhone);
+            }
+            if(!leadIds.isEmpty() && !Test.isRunningTest()){
+                System.enqueueJob(new IVRFailedWhatsAppQueueable(leadIds));
+            }
+        }catch(Exception e){
+            System.debug('Error Occured==>'+e.getMessage());
+            System.debug('Error Line Number Is ====>'+e.getLineNumber());
         }
-        if(!leadIds.isEmpty() && !Test.isRunningTest()){
-            System.enqueueJob(new IVRFailedWhatsAppQueueable(leadIds));
-        }
-        
     }
     public static void sendWhatsApp(String phoneNumber){
         
@@ -67,17 +65,12 @@ public class IVRFailedWhatsAppQueueable implements Queueable,Database.allowsCall
                 if(responseMap.containsKey('status') && (String) responseMap.get('status') == 'success'){
                     System.debug('WhatsApp Message for IVR Failed Successfully sent');
                 }
-            }else{+
+            }else{
                 System.debug('Error Occured During API call and the API resposne is ===>'+res.getBody());
             }
-            
-            
-            
-            
-            
         }catch(Exception e){
             System.debug('Error Occured===>'+e.getMessage() + ' at line number===>'+e.getLineNumber());
         }
     }
-
+    
 }
