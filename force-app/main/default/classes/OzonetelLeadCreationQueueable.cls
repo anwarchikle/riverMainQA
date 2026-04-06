@@ -1,6 +1,6 @@
 public class OzonetelLeadCreationQueueable implements Queueable, Database.allowsCallouts{
     private List<Id> leadIds;
-    private Boolean sendAgain;
+    public Boolean sendAgain;
     
     public OzonetelLeadCreationQueueable(List<Id> leadIds,Boolean sendAgain){
         this.leadIds = leadIds;
@@ -15,7 +15,7 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
             if(!leadList.isEmpty()){
                 Lead l = leadList[0];
                 if((l.Status == 'New' || sendAgain == true) && l.IsConverted == false){
-                    createLeadOnOzonetel(l);
+                    createLeadOnOzonetel(l,sendAgain);
                 }
                 if(!leadIds.isEmpty() && !Test.isRunningTest()){
                     System.enqueueJob(new OzonetelLeadCreationQueueable(leadIds,sendAgain));
@@ -27,22 +27,21 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
         }
     }
     
-    public static void createLeadOnOzonetel(Lead l){
+    public static void createLeadOnOzonetel(Lead l,Boolean sendAgain){
         List<Ozonetel_Lead_Creation_Details__c> details = Ozonetel_Lead_Creation_Details__c.getAll().values();
         Ozonetel_Lead_Creation_Details__c r = Ozonetel_Lead_Creation_Details__c.getInstance('Ozonetel Details');
+        
+        List<Pin_Code__c> listOfPincode = [SELECT Id,Area_Pincode__c,Campaign_Id__c,Progressive_Campaign_Id__c FROM Pin_Code__c where Area_Pincode__c =: l.PostalCode];
         
         String baseURL      = r.Base_URL__c != '' || r.Base_URL__c != null ? r.Base_URL__c : 'Not Found';
         String userName     = r.User_Name__c != '' || r.User_Name__c != null ? String.valueof(r.User_Name__c) : 'Not Found';
         String campaignName = r.Campaign_Name__c != '' || r.Campaign_Name__c != null ? String.valueof(r.Campaign_Name__c) : 'Not Found';
         String apiKey       = r.API_Key__c != '' || r.API_Key__c != null ? String.valueof(r.API_Key__c) : 'Not Found';
         
-        
-        
         System.debug('baseURL==>'+baseURL);
         System.debug('userName===>'+userName);
         System.debug('campaignName===>'+campaignName);
         System.debug('apiKey===>'+apiKey);
-        
         try{
             
             Http http = new Http();
@@ -54,7 +53,7 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
             payload.put('name',String.valueof(l.Id));
             payload.put('checkDuplicate',false);
             payload.put('phoneNumber',l.Phone!= null || l.Phone != '' ? String.valueof(l.Phone) : 'Error');
-            payload.put('campaignName',campaignName);
+            payload.put('campaignName',sendAgain == true ? listOfPincode[0].Progressive_Campaign_Id__c : listOfPincode[0].Campaign_Id__c);
             payload.put('userName',userName);
             payload.put('PostalCode',l.PostalCode);
             
@@ -69,19 +68,31 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
             req.setBody(finalPayload);
             
             HttpResponse res = http.send(req);
-            
-            System.debug('Body===>'+res.getBody());
+            System.debug('Body===>' + res.getBody());
             if(res.getStatusCode() == 200 || res.getStatusCode() == 201){
+                
                 Map<String,Object> responseMap = (Map<String,Object>) JSON.deserializeUntyped(res.getBody());
                 if(responseMap.containsKey('status')){
-                    String status = (String)responseMap.get('status');
-                    String message = (String)responseMap.get('message');
-                    if(status =='Success'){
-                        System.debug('Message==>'+message);
+                    String status = (String) responseMap.get('status');
+                    String message = (String) responseMap.get('message');
+                    if(status == 'Success'){
+                        System.debug('Message==>' + message);
+                    }else{
+                        Integration_log__c logObj = new Integration_log__c();
+                        logObj.Integration_Type__c = 'IVR';
+                        logObj.Request_Payload__c = req.getBody();
+                        logObj.Response_Payload__c = res.getBody();
+                        logObj.Status__c = 'Failed';
+                        insert logObj;
                     }
                 }
             }else{
-                System.debug('Some Error Occured===>');
+                Integration_log__c logObj = new Integration_log__c();
+                logObj.Integration_Type__c = 'IVR';
+                logObj.Request_Payload__c = req.getBody();
+                logObj.Response_Payload__c = res.getBody();
+                logObj.Status__c = 'Failed';
+                insert logObj;
             }
         }catch(Exception e){
             System.debug('Error Occured==>'+e.getMessage());

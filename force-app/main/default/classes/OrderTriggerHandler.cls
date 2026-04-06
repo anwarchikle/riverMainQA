@@ -604,8 +604,8 @@ if(!orderIdsToProcessWhenOrderCancelled.isEmpty()&&(templateNameForOrderCancelle
         for (Order ord : newOrders) {
             if (ord.Assigned_Vehicle__c != null && ord.Status == 'Vehicle Delivered' && oldOrderMap.containsKey(ord.Id) && 
                 ord.Status != oldOrderMap.get(ord.Id).Status) {
-                vehicleIds.add(ord.Assigned_Vehicle__c);
-            }
+                    vehicleIds.add(ord.Assigned_Vehicle__c);
+                }
         }
         
         if (vehicleIds.isEmpty()) {
@@ -627,19 +627,19 @@ if(!orderIdsToProcessWhenOrderCancelled.isEmpty()&&(templateNameForOrderCancelle
         for (Order ord : newOrders) {
             if (ord.Assigned_Vehicle__c != null && ord.Status == 'Vehicle Delivered' && oldOrderMap.containsKey(ord.Id) 
                 && ord.Status != oldOrderMap.get(ord.Id).Status && !existingMilestones.contains(ord.Assigned_Vehicle__c)) {
-                
-                Asset asset = vehicleToAssetMap.get(ord.Assigned_Vehicle__c);
-                
-                milestonesToInsert.add(new AssetMilestone(
-                    Name = 'Customer Delivery',
-                    MilestoneType = 'Customer Delivery',
-                    MilestoneDate = System.today(),
-                    Stage = 'Active',
-                    UsageType = 'Automotive',
-                    VehicleId = ord.Assigned_Vehicle__c,
-                    AssetId = asset != null ? asset.Id : null
-                ));
-            }
+                    
+                    Asset asset = vehicleToAssetMap.get(ord.Assigned_Vehicle__c);
+                    
+                    milestonesToInsert.add(new AssetMilestone(
+                        Name = 'Customer Delivery',
+                        MilestoneType = 'Customer Delivery',
+                        MilestoneDate = System.today(),
+                        Stage = 'Active',
+                        UsageType = 'Automotive',
+                        VehicleId = ord.Assigned_Vehicle__c,
+                        AssetId = asset != null ? asset.Id : null
+                    ));
+                }
         }
         
         if (!milestonesToInsert.isEmpty()) {

@@ -140,6 +140,11 @@
                 <default>false</default>
                 <label>Lucep</label>
             </value>
+            <value>
+                <fullName>IVR</fullName>
+                <default>false</default>
+                <label>IVR</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

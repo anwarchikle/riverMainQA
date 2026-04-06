@@ -17,25 +17,32 @@ global class IVROzonetelAPI {
         Set<String> channelPicklistValues = new Set<String>();
         try{
             if(!requestMap.containsKey('leadId')){
-                
                 res.responseBody = responseHandler('Lead Id is Mantarory',false);    
                 res.statusCode = 400;
                 return;
             }
             
             if(!requestMap.containsKey('is_lost')){
-                
                 res.responseBody = responseHandler('is_lost field is Mantarory',false);    
                 res.statusCode = 400;
                 return;
             }
             
             leadId = (String) requestMap.get('leadId');
+            
             List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c FROM Lead WHERE Id=:leadId LIMIT 1];
             system.debug('leadList =======>' +leadList);
             if(leadList.isEmpty()){
                 res.responseBody = responseHandler('No Lead was found with the provided Id '+leadId,false);    
                 res.statusCode = 400;
+                
+                Integration_log__c logObj = new Integration_log__c();
+                logObj.Integration_Type__c = 'IVR';
+                logObj.Request_Payload__c = requestBody ;
+                logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
+                logObj.Status__c = 'Failed';
+                insert logObj;
+                
                 return;
             }
             l = leadList[0];
