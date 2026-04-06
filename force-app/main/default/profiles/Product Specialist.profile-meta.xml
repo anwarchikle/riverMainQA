@@ -2429,6 +2429,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>VehicleRecordSharing</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>VorListViewDMSController</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -14827,6 +14831,10 @@
     <flowAccesses>
         <enabled>false</enabled>
         <flow>Case_Emails_Generator</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>false</enabled>
+        <flow>Case_Share_With_Partner_Users</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>

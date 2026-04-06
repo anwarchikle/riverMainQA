@@ -93,7 +93,7 @@ public without sharing class OrderPaymentTriggerHandler {
                         	
                         }else{
                             
-                            OrderObj.Status = 'Allotment in Process';
+                            //OrderObj.Status = 'Allotment in Process';
                         }
                         
                         
@@ -116,7 +116,7 @@ public without sharing class OrderPaymentTriggerHandler {
         }
         system.debug('updated Orders are>>'+orderToUpate);
                
-        Database.update(orderToUpate,false);
+        //Database.update(orderToUpate,false);
         System.debug('Updated Orders Are From OrderPaymentTriggerHandler===>'+orderToUpate);
         
     }
