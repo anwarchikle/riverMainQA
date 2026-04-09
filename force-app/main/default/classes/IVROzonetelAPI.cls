@@ -30,7 +30,7 @@ global class IVROzonetelAPI {
             
             leadId = (String) requestMap.get('leadId');
             
-            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c FROM Lead WHERE Id=:leadId LIMIT 1];
+            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Id=:leadId LIMIT 1];
             system.debug('leadList =======>' +leadList);
             if(leadList.isEmpty()){
                 res.responseBody = responseHandler('No Lead was found with the provided Id '+leadId,false);    
@@ -95,18 +95,53 @@ global class IVROzonetelAPI {
                         Test_Drive__c t = new Test_Drive__c();
                         
                         Datetime dt = Datetime.valueOf(test_drive_date.replace('T',' ').replace('Z','')).addHours(+1);
+                        List<Pin_Code__c> listOfPincode = [Select Id,Dealer_Service_Center__c from Pin_Code__c  where Area_Pincode__c =: l.PostalCode ];
+                        if(listOfPincode.size() > 0){
+                            List<User> userList = [Select Id from User where Contact.Account.Center_Code__c =: listOfPincode[0].Dealer_Service_Center__r.Center_Code__c AND IsActive = true];
+                            if(userList.size()>0){
+                                l.OwnerId =  userList[0].Id;    
+                                update l;
+                                
+                                t.Name=l.Name;
+                                t.Lead__c = l.Id;
+                                t.Test_Ride_Date__c= dt;
+                                t.Ride_Type__c='STR';
+                                t.Test_Drive_Status__c='Scheduled';
+                                insert t;
+                                
+                                l.Status='Test Ride';
+                                l.PostalCode=postal_Code;
+                                l.Channel__c=qualifiedBy;
+                                update l;
+                            }else{
+                                t.Name=l.Name;
+                                t.Lead__c = l.Id;
+                                t.Test_Ride_Date__c= dt;
+                                t.Ride_Type__c='STR';
+                                t.Test_Drive_Status__c='New';
+                                insert t;
+                                
+                                l.Status='Test Ride';
+                                l.PostalCode=postal_Code;
+                                l.Channel__c=qualifiedBy;
+                                update l;
+                            }
+                        }
+                        else{
+                            t.Name=l.Name;
+                            t.Lead__c = l.Id;
+                            t.Test_Ride_Date__c= dt;
+                            t.Ride_Type__c='STR';
+                            t.Test_Drive_Status__c='New';
+                            insert t;
+                            
+                            l.Status='Test Ride';
+                            l.PostalCode=postal_Code;
+                            l.Channel__c=qualifiedBy;
+                            update l;
+                        }
                         
-                        t.Name=l.Name;
-                        t.Lead__c = l.Id;
-                        t.Test_Ride_Date__c= dt;
-                        t.Ride_Type__c='STR';
-                        t.Test_Drive_Status__c='Scheduled';
-                        insert t;
                         
-                        l.Status='Test Ride';
-                        l.PostalCode=postal_Code;
-                        l.Channel__c=qualifiedBy;
-                        update l;
                         
                         System.debug('Updated Lead==>'+l);
                         System.debug('Updated Lead Channel===>'+l.Channel__c);
@@ -119,17 +154,53 @@ global class IVROzonetelAPI {
                         Datetime tomorrowAt10AM = Datetime.newInstance(tomorrow.year(),tomorrow.month(),tomorrow.day(),10, 0, 0);
                         
                         Test_Drive__c t = new Test_Drive__c();
-                        t.Name=l.Name;
-                        t.Lead__c = l.Id;
-                        t.Test_Ride_Date__c= tomorrowAt10AM;
-                        t.Ride_Type__c='STR';
-                        t.Test_Drive_Status__c='Scheduled';
-                        insert t;
-                        
-                        l.Status='Test Ride';
-                        l.PostalCode=postal_Code;
-                        l.Channel__c=qualifiedBy;
-                        update l;
+                        Datetime dt = Datetime.valueOf(test_drive_date.replace('T',' ').replace('Z','')).addHours(+1);
+                        List<Pin_Code__c> listOfPincode = [Select Id,Dealer_Service_Center__c,Dealer_Service_Center__r.Center_Code__c from Pin_Code__c  where Area_Pincode__c =: l.PostalCode ];
+                        if(listOfPincode.size() > 0){
+                            
+                            List<User> userList = [Select Id from User where Contact.Account.Center_Code__c =: listOfPincode[0].Dealer_Service_Center__r.Center_Code__c AND IsActive = true];
+                            if(userList.size()>0){
+                                l.OwnerId =  userList[0].Id;    
+                                update l;
+                                
+                                t.Name=l.Name;
+                                t.Lead__c = l.Id;
+                                t.Test_Ride_Date__c= tomorrowAt10AM;
+                                t.Ride_Type__c='STR';
+                                t.Test_Drive_Status__c='Scheduled';
+                                insert t;
+                                
+                                l.Status='Test Ride';
+                                l.PostalCode=postal_Code;
+                                l.Channel__c=qualifiedBy;
+                                update l;
+                            }else{
+                                t.Name=l.Name;
+                                t.Lead__c = l.Id;
+                                t.Test_Ride_Date__c= tomorrowAt10AM;
+                                t.Ride_Type__c='STR';
+                                t.Test_Drive_Status__c='New';
+                                insert t;
+                                
+                                l.Status='Test Ride';
+                                l.PostalCode=postal_Code;
+                                l.Channel__c=qualifiedBy;
+                                update l;
+                            }
+                        }
+                        else{
+                            t.Name=l.Name;
+                            t.Lead__c = l.Id;
+                            t.Test_Ride_Date__c= tomorrowAt10AM;
+                            t.Ride_Type__c='STR';
+                            t.Test_Drive_Status__c='New';
+                            insert t;
+                            
+                            l.Status='Test Ride';
+                            l.PostalCode=postal_Code;
+                            l.Channel__c=qualifiedBy;
+                            update l;
+                        }
                         
                         res.responseBody = responseHandler('Test Drive got successfully created',true);
                         res.statusCode = 201;
@@ -174,21 +245,21 @@ global class IVROzonetelAPI {
                         
                     }
                     /*else if(followup_type == 'Agent'){
-List<User> userIdList = [SELECT Id,Ozonetel_Agent_Id__c FROM User WHERE Ozonetel_Agent_Id__c=:agent_id];
-if(userIdList.isEmpty()){
-res.responseBody = responseHandler('No User was found with the agent_id '+agent_id,true);
-res.statusCode = 404;
-return;
-}
-u=userIdList[0];
-f.FollowUpType__c = 'Agent';
-f.OwnerId=u.Id;
-insert f;
-
-l.Status='Follow Up';
-l.OwnerId = u.Id;
-update l;
-}*/
+                            List<User> userIdList = [SELECT Id,Ozonetel_Agent_Id__c FROM User WHERE Ozonetel_Agent_Id__c=:agent_id];
+                            if(userIdList.isEmpty()){
+                            res.responseBody = responseHandler('No User was found with the agent_id '+agent_id,true);
+                            res.statusCode = 404;
+                            return;
+                            }
+                            u=userIdList[0];
+                            f.FollowUpType__c = 'Agent';
+                            f.OwnerId=u.Id;
+                            insert f;
+                            
+                            l.Status='Follow Up';
+                            l.OwnerId = u.Id;
+                            update l;
+                        }*/
                     else if(followup_type == 'IVR Failed'){
                         List<Group> queueName = [Select Id,Name from Group where Type = 'Queue' AND Name = 'Head_Quarter'];
                         f.OwnerId = queueName[0].Id;

@@ -4,7 +4,7 @@ public class OzonetelSendWhatsaapMsg {
             List<Test_Drive__c> listOfValidTD = new List<Test_Drive__c>();
             
             for(Test_Drive__c td : listOfTestDrive){
-                if(td.Test_Drive_Status__c == 'Scheduled' && (td.Lead__c != null || td.Opportunity__c != null)){
+                if((td.Test_Drive_Status__c == 'Scheduled' || td.Test_Drive_Status__c == 'New') && (td.Lead__c != null || td.Opportunity__c != null)){
                     listOfValidTD.add(td);
                 }
             }

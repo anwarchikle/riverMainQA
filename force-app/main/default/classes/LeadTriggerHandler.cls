@@ -36,6 +36,8 @@ public class LeadTriggerHandler {
     /* LMS Added by Anwar */
     public static void checkLeadStatus(List<Lead> newLeads) {
         try {
+            //Commented this code on 8/4/26 sachethana asked to send all the lead to HQ Queue on Insert
+           /* 
             Map<String,String> mapOfPincodeAndCenterName = new Map<String,String>();
             Map<String, String> mapOfPincodeAndDealerCode = new Map<String, String>();
             Map<String, String> mapOfPincodeAndCityName = new Map<String, String>();
@@ -253,9 +255,24 @@ public class LeadTriggerHandler {
                 update ledList;
             }
             
-            System.debug('checkLeadStatus method execution completed');
+            System.debug('checkLeadStatus method execution completed'); */
             
-        } catch (Exception e) {
+        } 
+        catch (Exception e) {
+            System.debug('Error ==========> ' + e.getMessage() + ' Line ==========> ' + e.getLineNumber());
+        }
+    }
+    
+    public static void sendAllTheLeadToQueue(List<Lead> listOfLeads){
+        try{
+            List<Group> listOfGroup = [SELECT Id FROM Group WHERE Type = 'Queue' AND Name='Head_Quarter'];
+            for(Lead ledRec : listOfLeads){
+                if(listOfGroup.size() > 0){
+                	ledRec.OwnerId = listOfGroup[0].Id;    
+                }
+            }
+        }
+        catch (Exception e) {
             System.debug('Error ==========> ' + e.getMessage() + ' Line ==========> ' + e.getLineNumber());
         }
     }

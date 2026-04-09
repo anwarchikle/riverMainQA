@@ -4,6 +4,10 @@
     <columns>NAME</columns>
     <columns>Area_Pincode__c</columns>
     <columns>Dealer_Service_Center__c</columns>
+    <columns>City__c</columns>
+    <columns>Store_Name__c</columns>
+    <columns>Campaign_Id__c</columns>
+    <columns>Progressive_Campaign_Id__c</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>
