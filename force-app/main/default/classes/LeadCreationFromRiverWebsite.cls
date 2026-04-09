@@ -105,7 +105,8 @@ global class LeadCreationFromRiverWebsite {
             System.debug('leadToUpdate ===> ' + leadToUpdate);
             return 'Lead processed successfully: ' + leadToUpdate.Id;
             
-        } catch(Exception e) {
+        } 
+        catch(Exception e) {
             Integration_Log__c logObj = new Integration_Log__c(
                 Integration_Type__c = ' Lead Creation',
                 Request_Payload__c = JSON.serializePretty(requestBodyMap),
