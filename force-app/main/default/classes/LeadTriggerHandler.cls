@@ -9,6 +9,7 @@ public class LeadTriggerHandler {
     
     public static Boolean isConverting = false;
     public static Set<Id> convertingLeadIds = new Set<Id>();
+    public static Boolean isFirstTime = true;
     
     public static void pincodeIsMandatory(List<Lead> newLeads){
         try{
@@ -321,7 +322,9 @@ public class LeadTriggerHandler {
                 }
             }
             
-            List<Lead> existingLeads = [SELECT Id, Phone, CreatedDate, IsConverted, ConvertedAccountId, LeadSource FROM Lead WHERE Phone IN :setOfPhoneNumbers AND Id NOT IN :currentLeadIds ORDER BY CreatedDate DESC];
+            List<Lead> existingLeads = [SELECT Id, Phone, CreatedDate, IsConverted, ConvertedAccountId, LeadSource 
+                                        FROM Lead WHERE Phone IN :setOfPhoneNumbers AND Id NOT IN :currentLeadIds 
+                                        ORDER BY CreatedDate DESC];
             Map<String, Lead> phoneToLatestLead = new Map<String, Lead>();
             for (Lead ld : existingLeads) {
                 if (!phoneToLatestLead.containsKey(ld.Phone)) {
@@ -351,6 +354,10 @@ public class LeadTriggerHandler {
                                                                                              Duplicate_Sources__c = String.valueOf(newLead.LeadSource)
                                                                                             )
                                                 );
+                            
+                            if (newLead.Id != null) {
+                                leadsToDeleteIds.add(newLead.Id);
+                            }
                         } 
                         else {
                             Lead ldToUpdate = new Lead(
@@ -370,12 +377,7 @@ public class LeadTriggerHandler {
                             leadsToDeleteIds.add(newLead.Id);
                         }
                         
-                    } else {
-                        newLead.addError('Lead already exists with this phone number and Is under 90 days');
-                    }
-                }
-                if (!isConverting && phoneToAccountMap.containsKey(newLead.Phone)) {
-                    newLead.addError('Account already exists with this phone number and Is under 90 days');
+                    } 
                 }
             }
             

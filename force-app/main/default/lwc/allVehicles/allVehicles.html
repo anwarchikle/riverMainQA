@@ -1,0 +1,82 @@
+<template>
+    <lightning-card>
+
+        <!-- DROPDOWN -->
+        <div class="slds-p-around_small slds-grid">
+            <div style="width: 220px;">
+                <lightning-combobox
+                    value={selectedFilter}
+                    options={filterOptions}
+                    onchange={handleFilterChange}
+                    variant="label-hidden">
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <!-- SCROLLABLE TABLE -->
+        <div class="scroll-container">
+
+            <template if:true={vehicles}>
+
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>VIN</th>
+                            <th>Current Owner</th> 
+                            <th>Dealer</th>        
+                            <th>Vehicle Registration No</th>
+                            <th>Status</th>
+                            <th>Purchased Date</th>
+                            <th>Vehicle Definition</th>
+                            <th>Created Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={vehicles} for:item="veh">
+                            <tr key={veh.Id}>
+                                <td>
+                                    <a href="javascript:void(0);"
+                                       data-id={veh.Id}
+                                       onclick={handleRowClick}
+                                       class="slds-text-link">
+                                        {veh.Name}
+                                    </a>
+                                </td>
+
+                                <td>{veh.VehicleIdentificationNumber}</td>
+
+                                <td>{veh.CurrentOwnerName}</td>
+                                <td>{veh.DealerName}</td>
+
+                                <td>{veh.VehicleRegistrationNumber}</td>
+                                <td>{veh.Status}</td>
+                                <td>{veh.PurchasedDate}</td>
+                                <td>{veh.VehicleDefinitionName}</td>
+                                <td>{veh.CreatedDate}</td>
+
+                            </tr>
+                        </template>
+                    </tbody>
+
+                </table>
+
+            </template>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="slds-m-top_medium slds-align_absolute-center">
+            <lightning-button label="Previous" onclick={prevPage}></lightning-button>
+
+            <span class="slds-m-horizontal_small">
+                Page {pageNumber} of {totalPages}
+            </span>
+
+            <lightning-button label="Next" onclick={nextPage}></lightning-button>
+        </div>
+
+    </lightning-card>
+</template>

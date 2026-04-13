@@ -28,7 +28,10 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
             FeedbackResponseController.generateFeedbackUrl(Trigger.new, Trigger.oldMap);
             FeedbackResponseController.sendWhatsAppMessageWithFeedbackUrl(Trigger.new, Trigger.oldMap);    
         }
-        
+        if(LeadTriggerHandler.isFirstTime == true){
+            LeadTriggerHandler.isFirstTime = false;
+            LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);
+        }
     }
     if(Trigger.isBefore && Trigger.isUpdate){
         System.debug('Lead Trigger Before Update');
@@ -44,7 +47,6 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         LeadTriggerHandler.phoneNumberValidation(Trigger.new);
         LeadTriggerHandler.updateLeadSourceForDMSUser(trigger.new,trigger.oldMap);
         LeadTriggerHandler.pincodeIsMandatory(Trigger.new);
-        LeadTriggerHandler.sendAllTheLeadToQueue(Trigger.new);
-        LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);
+        LeadTriggerHandler.sendAllTheLeadToQueue(Trigger.new);        
     }
 }

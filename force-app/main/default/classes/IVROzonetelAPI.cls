@@ -30,7 +30,7 @@ global class IVROzonetelAPI {
             
             leadId = (String) requestMap.get('leadId');
             
-            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Id=:leadId LIMIT 1];
+            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Phone=:leadId AND IsDeleted = false Order BY CreatedDate Desc LIMIT 1];
             system.debug('leadList =======>' +leadList);
             if(leadList.isEmpty()){
                 res.responseBody = responseHandler('No Lead was found with the provided Id '+leadId,false);    
