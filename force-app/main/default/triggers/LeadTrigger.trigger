@@ -45,5 +45,6 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         LeadTriggerHandler.updateLeadSourceForDMSUser(trigger.new,trigger.oldMap);
         LeadTriggerHandler.pincodeIsMandatory(Trigger.new);
         LeadTriggerHandler.sendAllTheLeadToQueue(Trigger.new);
+        LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);
     }
 }

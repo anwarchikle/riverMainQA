@@ -145,6 +145,11 @@
                 <default>false</default>
                 <label>IVR</label>
             </value>
+            <value>
+                <fullName>IVR WhatsApp</fullName>
+                <default>false</default>
+                <label>IVR WhatsApp</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

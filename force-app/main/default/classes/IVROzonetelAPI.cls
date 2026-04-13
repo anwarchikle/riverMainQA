@@ -95,7 +95,7 @@ global class IVROzonetelAPI {
                         Test_Drive__c t = new Test_Drive__c();
                         
                         Datetime dt = Datetime.valueOf(test_drive_date.replace('T',' ').replace('Z','')).addHours(+1);
-                        List<Pin_Code__c> listOfPincode = [Select Id,Dealer_Service_Center__c from Pin_Code__c  where Area_Pincode__c =: l.PostalCode ];
+                        List<Pin_Code__c> listOfPincode = [Select Id,Dealer_Service_Center__c,Dealer_Service_Center__r.Center_Code__c from Pin_Code__c  where Area_Pincode__c =: l.PostalCode ];
                         if(listOfPincode.size() > 0){
                             List<User> userList = [Select Id from User where Contact.Account.Center_Code__c =: listOfPincode[0].Dealer_Service_Center__r.Center_Code__c AND IsActive = true];
                             if(userList.size()>0){
@@ -297,7 +297,8 @@ global class IVROzonetelAPI {
                     res.statusCode = 201;
                     
                 }
-            }else{
+            }
+            else{
                 l.Status= 'Close Lost';
                 l.Lost_Reason__c = 'Lost in IVR';
                 update l;
