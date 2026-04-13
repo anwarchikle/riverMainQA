@@ -141,7 +141,8 @@ public class OzonetelMessageOnFollowUp_IVR implements Queueable, Database.Allows
             logObj.Request_Payload__c = req != null ? req.getBody() : null;
             
             String responseBody = res != null ? res.getBody() : null;
-            logObj.Response_Payload__c = 'Phone: ' + phone + ' | Response: ' + responseBody;
+            logObj.Response_Payload__c = responseBody;
+            logObj.Phone__c =phone;
             
             logObj.Status__c = status;
             insert logObj;
