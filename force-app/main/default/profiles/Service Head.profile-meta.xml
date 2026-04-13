@@ -277,6 +277,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>AllVehiclesController</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>AppointmentCancellationScheduler</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -386,6 +390,10 @@
     </classAccesses>
     <classAccesses>
         <apexClass>CampaignLandingPage</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CampaignLandingPageTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
@@ -918,6 +926,10 @@
     </classAccesses>
     <classAccesses>
         <apexClass>IVRFailedWhatsAppQueueable</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>IVRFailedWhatsAppQueueableTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
@@ -2045,6 +2057,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>ScheuuleLeadCreationOnOzonetelTest</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>SendBulkEmailOnOrderStageNotMoved</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -2815,6 +2831,11 @@
         <editable>true</editable>
         <field>Account.Company_GSTIN_name__c</field>
         <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.DMS_Dealer_Id__c</field>
+        <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>

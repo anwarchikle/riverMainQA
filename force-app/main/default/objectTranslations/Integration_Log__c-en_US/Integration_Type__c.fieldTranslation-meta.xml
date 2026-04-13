@@ -19,6 +19,10 @@
         <translation><!-- IVR --></translation>
     </picklistValues>
     <picklistValues>
+        <masterLabel>IVR WhatsApp</masterLabel>
+        <translation><!-- IVR WhatsApp --></translation>
+    </picklistValues>
+    <picklistValues>
         <masterLabel>Lead Creation</masterLabel>
         <translation><!-- Lead Creation --></translation>
     </picklistValues>

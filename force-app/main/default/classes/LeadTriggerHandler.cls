@@ -22,17 +22,8 @@ public class LeadTriggerHandler {
         }
     }
     
-    public static void checkForConversion(List<Lead> newLeads, Map<Id, Lead> oldMap) {
-        for(Lead newLead : newLeads) {
-            Lead oldLead = oldMap.get(newLead.Id);
-            if(oldLead != null && !oldLead.IsConverted && newLead.IsConverted) {
-                isConverting = true;
-                convertingLeadIds.add(newLead.Id);
-                break;
-            }
-        }
-    }
-    //added by Anwar/Aniket
+    
+    
     /* LMS Added by Anwar */
     public static void checkLeadStatus(List<Lead> newLeads) {
         try {
@@ -265,28 +256,46 @@ public class LeadTriggerHandler {
     
     public static void sendAllTheLeadToQueue(List<Lead> listOfLeads){
         try{
-            List<Group> listOfGroup = [SELECT Id FROM Group WHERE Type = 'Queue' AND Name='Head_Quarter'];
+            List<Group> listOfGroup = [SELECT Id FROM Group WHERE Type = 'Queue' AND Name = 'Head_Quarter'];
+            Map<String, Pin_Code__c> pincodeMap = new Map<String, Pin_Code__c>();
+            
+            for (Pin_Code__c pin : [SELECT Area_Pincode__c,Dealer_Service_Center__r.Center_Code__c,City__r.City_Masking_Name__c,City__c,City__r.Name,City__r.State__c FROM Pin_Code__c]) {
+                pincodeMap.put(pin.Area_Pincode__c, pin);
+            }
+            
             for(Lead ledRec : listOfLeads){
-                if(listOfGroup.size() > 0){
-                	ledRec.OwnerId = listOfGroup[0].Id;    
+                if(!listOfGroup.isEmpty()){
+                    ledRec.OwnerId = listOfGroup[0].Id;    
+                }
+                if(ledRec.PostalCode != null && pincodeMap.containsKey(ledRec.PostalCode)){
+                    Pin_Code__c pinRec = pincodeMap.get(ledRec.PostalCode);
+                    ledRec.Dealer_Code__c = pinRec.Dealer_Service_Center__r.Center_Code__c;
+                    ledRec.City__c        = pinRec.City__r.City_Masking_Name__c;
+                    ledRec.City           = pinRec.City__r.Name;
+                    ledRec.State          = pinRec.City__r.State__c;
+                    ledRec.PostalCode     = pinRec.Area_Pincode__c;
                 }
             }
-        }
-        catch (Exception e) {
+            
+        } catch (Exception e) {
             System.debug('Error ==========> ' + e.getMessage() + ' Line ==========> ' + e.getLineNumber());
         }
     }
     
+    public static void checkForConversion(List<Lead> newLeads, Map<Id, Lead> oldMap) {
+        for(Lead newLead : newLeads) {
+            Lead oldLead = oldMap.get(newLead.Id);
+            if(oldLead != null && !oldLead.IsConverted && newLead.IsConverted) {
+                isConverting = true;
+                convertingLeadIds.add(newLead.Id);
+                break;
+            }
+        }
+    }
     
     public static void dontCreateDuplicateLead(List<Lead> newLeads) {
         try {
-            System.debug('==== Entering dontCreateDuplicateLead ====');
-            System.debug('Incoming newLeads size: ' + (newLeads != null ? newLeads.size() : 0));
-            System.debug('isConverting: ' + isConverting);
-            System.debug('convertingLeadIds: ' + convertingLeadIds);
-            
             if (isConverting && convertingLeadIds.isEmpty()) {
-                System.debug('Returning early because convertingLeadIds is empty while converting');
                 return;
             }
             
@@ -294,89 +303,93 @@ public class LeadTriggerHandler {
             Set<Id> currentLeadIds = new Set<Id>();
             
             for (Lead ledRec : newLeads) {
-                System.debug('Processing Lead Id: ' + ledRec.Id + ', Phone: ' + ledRec.Phone);
                 if (!String.isBlank(ledRec.Phone)) {
                     setOfPhoneNumbers.add(ledRec.Phone);
                 }
-                currentLeadIds.add(ledRec.Id);
+                if (ledRec.Id != null) {
+                    currentLeadIds.add(ledRec.Id);
+                }
             }
             
-            System.debug('Collected Phone Numbers: ' + setOfPhoneNumbers);
-            System.debug('Collected Lead Ids: ' + currentLeadIds);
-            
-            if (setOfPhoneNumbers.isEmpty()) {
-                System.debug('No phone numbers found, returning early');
-                return;
-            }
-            
+            if (setOfPhoneNumbers.isEmpty()) return;
             Map<String, Account> phoneToAccountMap = new Map<String, Account>();
             if (!isConverting) {
-                System.debug('Fetching Accounts with matching phone numbers...');
                 for (Account acc : [SELECT Id, Phone FROM Account WHERE Phone IN :setOfPhoneNumbers]) {
-                    System.debug('Account found - Id: ' + acc.Id + ', Phone: ' + acc.Phone);
                     if (!String.isBlank(acc.Phone)) {
                         phoneToAccountMap.put(acc.Phone, acc);
                     }
                 }
             }
-            System.debug('phoneToAccountMap: ' + phoneToAccountMap.keySet());
             
-            Map<String, List<Lead>> phoneToLeadMap = new Map<String, List<Lead>>();
-            String leadQuery = 'SELECT Id, Phone FROM Lead WHERE Phone IN :setOfPhoneNumbers';
-            
-            if (isConverting && !convertingLeadIds.isEmpty()) {
-                leadQuery += ' AND Id NOT IN :convertingLeadIds';
-            }
-            
-            System.debug('Final Lead Query: ' + leadQuery);
-            for (Lead existingLead : Database.query(leadQuery)) {
-                System.debug('Existing Lead found - Id: ' + existingLead.Id + ', Phone: ' + existingLead.Phone);
-                if (!String.isBlank(existingLead.Phone)) {
-                    if (!phoneToLeadMap.containsKey(existingLead.Phone)) {
-                        phoneToLeadMap.put(existingLead.Phone, new List<Lead>());
-                    }
-                    phoneToLeadMap.get(existingLead.Phone).add(existingLead);
+            List<Lead> existingLeads = [SELECT Id, Phone, CreatedDate, IsConverted, ConvertedAccountId, LeadSource FROM Lead WHERE Phone IN :setOfPhoneNumbers AND Id NOT IN :currentLeadIds ORDER BY CreatedDate DESC];
+            Map<String, Lead> phoneToLatestLead = new Map<String, Lead>();
+            for (Lead ld : existingLeads) {
+                if (!phoneToLatestLead.containsKey(ld.Phone)) {
+                    phoneToLatestLead.put(ld.Phone, ld);
                 }
             }
-            System.debug('phoneToLeadMap keys: ' + phoneToLeadMap.keySet());
             
-            for (Lead ledRec : newLeads) {
-                System.debug('Checking duplicates for Lead Id: ' + ledRec.Id + ', Phone: ' + ledRec.Phone);
-                if (String.isBlank(ledRec.Phone)) {
-                    System.debug('Skipping Lead as phone is blank');
+            Map<Id, Lead> leadUpdateMap = new Map<Id, Lead>();
+            Map<Id, Account> accountUpdateMap = new Map<Id, Account>();
+            Set<Id> leadsToDeleteIds = new Set<Id>();
+            
+            String profileName = [SELECT Name FROM Profile WHERE Id = :UserInfo.getProfileId()].Name;
+            
+            for (Lead newLead : newLeads) {
+                if (String.isBlank(newLead.Phone)) continue;
+                if (isConverting && convertingLeadIds.contains(newLead.Id)) {
                     continue;
                 }
-                
-                if (isConverting && convertingLeadIds.contains(ledRec.Id)) {
-                    System.debug('Skipping converting lead Id: ' + ledRec.Id);
-                    continue;
-                }
-                
-                if (phoneToLeadMap.containsKey(ledRec.Phone)) {
-                    System.debug('Found duplicate Lead(s) for phone: ' + ledRec.Phone);
-                    for (Lead dupLead : phoneToLeadMap.get(ledRec.Phone)) {
-                        if (dupLead.Id != ledRec.Id) {
-                            System.debug('Duplicate Lead detected. Adding error.');
-                            ledRec.addError('Lead already exists with this phone number');
-                            break;
+                if (phoneToLatestLead.containsKey(newLead.Phone)) {
+                    Lead existingLead = phoneToLatestLead.get(newLead.Phone);
+                    Integer daysDiff = existingLead.CreatedDate.date().daysBetween(Date.today());
+                    if (daysDiff <= 90) {
+                        if (existingLead.IsConverted && existingLead.ConvertedAccountId != null) {
+                            
+                            accountUpdateMap.put(existingLead.ConvertedAccountId,new Account(Id = existingLead.ConvertedAccountId,
+                                                                                             Repeat_Lead_Within_90_Days__c = true,
+                                                                                             Duplicate_Sources__c = String.valueOf(newLead.LeadSource)
+                                                                                            )
+                                                );
+                        } 
+                        else {
+                            Lead ldToUpdate = new Lead(
+                                Id = existingLead.Id,
+                                Repeat_Lead_Within_90_Days__c = true,
+                                Duplicate_Sources__c = String.valueOf(newLead.LeadSource)
+                            );
+                            
+                            if (profileName == 'Sales Manager (Partner)') {
+                                ldToUpdate.OwnerId = UserInfo.getUserId();
+                            }
+                            
+                            leadUpdateMap.put(existingLead.Id, ldToUpdate);
                         }
+                        
+                        if (newLead.Id != null) {
+                            leadsToDeleteIds.add(newLead.Id);
+                        }
+                        
+                    } else {
+                        newLead.addError('Lead already exists with this phone number and Is under 90 days');
                     }
                 }
-                
-                if (!isConverting && phoneToAccountMap.containsKey(ledRec.Phone)) {   
-                    System.debug('Matching Account found for phone: ' + ledRec.Phone);
-                    ledRec.addError('Account already exists with this phone number');
-                    break;
+                if (!isConverting && phoneToAccountMap.containsKey(newLead.Phone)) {
+                    newLead.addError('Account already exists with this phone number and Is under 90 days');
                 }
             }
             
-            System.debug('==== Exiting dontCreateDuplicateLead ====');
+            if (!leadUpdateMap.isEmpty()) update leadUpdateMap.values();
+            if (!accountUpdateMap.isEmpty()) update accountUpdateMap.values();
+            
+            if (!leadsToDeleteIds.isEmpty()) {
+                System.enqueueJob(new DeleteLeadQueue(leadsToDeleteIds));
+            }
             
         } catch (Exception e) {
-            System.debug('Error in dontCreateDuplicateLead: ' + e.getMessage() + ' at line: ' + e.getLineNumber() + ', stack trace: ' + e.getStackTraceString());
+            System.debug('Error in dontCreateDuplicateLead: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
         }
     }
-    
     
     public static void resetConversionContext() {
         isConverting = false;
@@ -614,7 +627,8 @@ public class LeadTriggerHandler {
         }
     }
     
-    @future public static void handleLeadConversion(String leadMapJson) {
+    @future 
+    public static void handleLeadConversion(String leadMapJson) {
         try {
             Map<String, Object> rawMap = (Map<String, Object>) JSON.deserializeUntyped(leadMapJson);
             Map<Id, Lead> leadMap = new Map<Id, Lead>();
@@ -951,7 +965,8 @@ public class LeadTriggerHandler {
         }
     }
     
-    @AuraEnabled public static String getOpportunityId(String recordId) {
+    @AuraEnabled 
+    public static String getOpportunityId(String recordId) {
         try {
             if (recordId != null) {
                 Lead leadRec = [
