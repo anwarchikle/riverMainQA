@@ -260,7 +260,7 @@ public class LeadTriggerHandler {
             List<Group> listOfGroup = [SELECT Id FROM Group WHERE Type = 'Queue' AND Name = 'Head_Quarter'];
             Map<String, Pin_Code__c> pincodeMap = new Map<String, Pin_Code__c>();
             
-            for (Pin_Code__c pin : [SELECT Area_Pincode__c,Dealer_Service_Center__r.Center_Code__c,City__r.City_Masking_Name__c,City__c,City__r.Name,City__r.State__c FROM Pin_Code__c]) {
+            for (Pin_Code__c pin : [SELECT Area_Pincode__c,Dealer_Service_Center__r.Store_Name__c,Dealer_Service_Center__r.Center_Code__c,City__r.City_Masking_Name__c,City__c,City__r.Name,City__r.State__c FROM Pin_Code__c]) {
                 pincodeMap.put(pin.Area_Pincode__c, pin);
             }
             
@@ -274,6 +274,7 @@ public class LeadTriggerHandler {
                     ledRec.City__c        = pinRec.City__r.City_Masking_Name__c;
                     ledRec.City           = pinRec.City__r.Name;
                     ledRec.State          = pinRec.City__r.State__c;
+                    ledRec.Stores_Name__c = pinRec.Dealer_Service_Center__r.Store_Name__c;
                     ledRec.PostalCode     = pinRec.Area_Pincode__c;
                 }
             }
@@ -376,7 +377,6 @@ public class LeadTriggerHandler {
                         if (newLead.Id != null) {
                             leadsToDeleteIds.add(newLead.Id);
                         }
-                        
                     } 
                 }
             }
