@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Source --></label>
+    <name>Source__c</name>
+    <picklistValues>
+        <masterLabel>Activities</masterLabel>
+        <translation><!-- Activities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CPC</masterLabel>
+        <translation><!-- CPC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CSD</masterLabel>
+        <translation><!-- CSD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Corporate and Institutional Sales</masterLabel>
+        <translation><!-- Corporate and Institutional Sales --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outdoor Activations</masterLabel>
+        <translation><!-- Outdoor Activations --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Walk-In</masterLabel>
+        <translation><!-- Walk-In --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

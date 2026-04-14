@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Categories__c</fullName>
+    <label>Issue Categories</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Credential or Login Issue</fullName>
+                <default>false</default>
+                <label>Credential or Login Issue</label>
+            </value>
+            <value>
+                <fullName>Integration-Related Issue</fullName>
+                <default>false</default>
+                <label>Integration-Related Issue</label>
+            </value>
+            <value>
+                <fullName>Data Quality or Sync Issue</fullName>
+                <default>false</default>
+                <label>Data Quality or Sync Issue</label>
+            </value>
+            <value>
+                <fullName>Layout or Access Issue</fullName>
+                <default>false</default>
+                <label>Layout or Access Issue</label>
+            </value>
+            <value>
+                <fullName>User Training</fullName>
+                <default>false</default>
+                <label>User Training</label>
+            </value>
+            <value>
+                <fullName>Workflow or Automation Issue</fullName>
+                <default>false</default>
+                <label>Workflow or Automation Issue</label>
+            </value>
+            <value>
+                <fullName>Incomplete or Unclear Request</fullName>
+                <default>false</default>
+                <label>Incomplete or Unclear Request</label>
+            </value>
+            <value>
+                <fullName>Deployment or Release Issue</fullName>
+                <default>false</default>
+                <label>Deployment or Release Issue</label>
+            </value>
+            <value>
+                <fullName>Price related  Issue</fullName>
+                <default>false</default>
+                <label>Price related  Issue</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

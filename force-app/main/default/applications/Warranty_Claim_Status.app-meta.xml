@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Warranty Claim Status</label>
+    <navType>Standard</navType>
+    <tabs>Create_Batch__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Event</tabs>
+    <tabs>standard-CalculationProcedure</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-ComplaintCase</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>et4ae5__SendDefinition__c</tabs>
+    <tabs>standard-DuplicateRecordSet</tabs>
+    <tabs>standard-ApprovalsHome</tabs>
+    <tabs>standard-OmniIntegrationProcdView</tabs>
+    <tabs>standard-IntegrationProviderDcsnRqmt</tabs>
+    <tabs>standard-IntegrationProviderExecution</tabs>
+    <tabs>standard-WorkOrder</tabs>
+    <tabs>standard-Macro</tabs>
+    <tabs>omnistudio__OmniScriptHome</tabs>
+    <tabs>omnistudio__IntegrationProcedureHome</tabs>
+    <tabs>standard-OtherUserProfile</tabs>
+    <tabs>Object_DML_Log__c</tabs>
+    <tabs>Sales_Consumption__c</tabs>
+    <tabs>Service_Bay__c</tabs>
+    <tabs>Appointment__c</tabs>
+    <tabs>Service_Appointment_Log__c</tabs>
+    <tabs>Job_Card_Invoice__c</tabs>
+    <tabs>Duplicate_Lead__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Warranty_Claim_Status_UtilityBar</utilityBar>
+</CustomApplication>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Form Name --></label>
+    <name>Form_Name__c</name>
+    <picklistValues>
+        <masterLabel>Overall Experience</masterLabel>
+        <translation><!-- Overall Experience --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PSF</masterLabel>
+        <translation><!-- PSF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PSF Questionnaire</masterLabel>
+        <translation><!-- PSF Questionnaire --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pre-Purchase Experience</masterLabel>
+        <translation><!-- Pre-Purchase Experience --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product Review</masterLabel>
+        <translation><!-- Product Review --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Feedback</masterLabel>
+        <translation><!-- Service Feedback --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

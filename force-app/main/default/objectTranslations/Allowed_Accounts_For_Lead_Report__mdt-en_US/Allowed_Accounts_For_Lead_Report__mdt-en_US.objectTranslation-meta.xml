@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Allowed Accounts For Lead Report</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Allowed Accounts For Lead Reports</value>
+    </caseValues>
+    <layouts>
+        <layout>Allowed Accounts For Lead Report Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

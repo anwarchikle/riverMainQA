@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FollowUpType__c</fullName>
+    <label>FollowUpType</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>booking call</fullName>
+                <default>false</default>
+                <label>Booking Call</label>
+            </value>
+            <value>
+                <fullName>Schedule TR Call</fullName>
+                <default>false</default>
+                <label>Schedule TR Call</label>
+            </value>
+            <value>
+                <fullName>Reschedule TR Call</fullName>
+                <default>false</default>
+                <label>Reschedule TR Call</label>
+            </value>
+            <value>
+                <fullName>IVR</fullName>
+                <default>false</default>
+                <label>IVR</label>
+            </value>
+            <value>
+                <fullName>Agent</fullName>
+                <default>false</default>
+                <label>Agent</label>
+            </value>
+            <value>
+                <fullName>IVR Failed</fullName>
+                <default>false</default>
+                <label>IVR Failed</label>
+            </value>
+            <value>
+                <fullName>CNC</fullName>
+                <default>false</default>
+                <label>Customer Not Connected With Agent</label>
+            </value>
+            <value>
+                <fullName>Customer requested for follow-up</fullName>
+                <default>false</default>
+                <label>Customer requested for follow-up</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

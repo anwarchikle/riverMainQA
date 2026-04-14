@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Basavanagudi_SC</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Basavanagudi SC</label>
+        <sharedTo>
+            <group>Basavanagudi_Service</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Basavanagudi_Service</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

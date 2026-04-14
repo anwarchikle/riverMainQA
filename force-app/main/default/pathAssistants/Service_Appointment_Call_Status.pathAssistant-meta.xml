@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>ServiceAppointment</entityName>
+    <fieldName>Call_Status__c</fieldName>
+    <masterLabel>Service Appointment Call Status</masterLabel>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

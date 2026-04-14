@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Buying Span --></label>
+    <name>Buying_Span__c</name>
+    <picklistValues>
+        <masterLabel>Later than a month</masterLabel>
+        <translation><!-- Later than a month --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Within 15 Days</masterLabel>
+        <translation><!-- Within 15 Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Within 7 Days</masterLabel>
+        <translation><!-- Within 7 Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Within a Month</masterLabel>
+        <translation><!-- Within a Month --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

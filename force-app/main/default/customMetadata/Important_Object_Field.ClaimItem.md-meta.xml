@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ClaimItem</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_API__c</field>
+        <value xsi:type="xsd:string">Name,ClaimId,FaultDate,Unit_Price__c,RepairDate,Claim_Amount_manual__c,VehicleId,Warranty_Tag__c,Quantity__c,Approved_Amount__c,Received_Quantity__c,Dealer_List_Price_NDP_Formula__c,Claim_Type__c,Claim_Amount__c,Part__c,Electrical_Value_Formula__c,Labour_Code__c,Labour_Duration_Hours__c,Labour_Duration_Min__c,Labour_Charge__c,HSN_Code__c,Execution_Order__c,Labour_Category__c,Discount__c,Labour_Tax__c,Amount_per_Hour__c,Labour_Total_Amount__c,Global_labour_Charges__c,Labour_Status__c,Approved_Sub_Total__c,Approved_Grand_Total__c,Approved_Total_NDP__c,Approved_Quantity__c,Approved_Tax_Amount__c</value>
+    </values>
+    <values>
+        <field>IsActive__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Object_API__c</field>
+        <value xsi:type="xsd:string">ClaimItem</value>
+    </values>
+    <values>
+        <field>Track_Delete__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Track_Update__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+</CustomMetadata>

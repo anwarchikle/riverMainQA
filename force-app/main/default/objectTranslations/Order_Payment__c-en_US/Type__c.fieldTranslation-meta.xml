@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Payment Type --></label>
+    <name>Type__c</name>
+    <picklistValues>
+        <masterLabel>Accessories Payment</masterLabel>
+        <translation><!-- Accessories Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Booking Amount</masterLabel>
+        <translation><!-- Booking Amount --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Down Payment</masterLabel>
+        <translation><!-- Down Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Full Payment</masterLabel>
+        <translation><!-- Full Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Others</masterLabel>
+        <translation><!-- Others --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RSA Payment</masterLabel>
+        <translation><!-- RSA Payment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Refund</masterLabel>
+        <translation><!-- Refund --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Warranty Payment</masterLabel>
+        <translation><!-- Warranty Payment --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

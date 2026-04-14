@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Enquiry</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Enquiries</value>
+    </caseValues>
+    <quickActions>
+        <label><!-- Create Follow-Up --></label>
+        <name>Create_Follow_Up</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Order --></label>
+        <name>Create_Order</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Test Ride --></label>
+        <name>Create_Test_Ride</name>
+    </quickActions>
+    <startsWith>Vowel</startsWith>
+</CustomObjectTranslation>

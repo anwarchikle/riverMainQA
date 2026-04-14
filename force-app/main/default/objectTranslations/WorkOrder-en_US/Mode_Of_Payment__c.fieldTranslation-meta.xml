@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Mode Of Payment --></label>
+    <name>Mode_Of_Payment__c</name>
+    <picklistValues>
+        <masterLabel>CASH</masterLabel>
+        <translation><!-- CASH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CHEQUE/DD</masterLabel>
+        <translation><!-- CHEQUE/DD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CREDIT CARD</masterLabel>
+        <translation><!-- CREDIT CARD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DEBIT CARD</masterLabel>
+        <translation><!-- DEBIT CARD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INTERNET BANKING</masterLabel>
+        <translation><!-- INTERNET BANKING --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LOAN</masterLabel>
+        <translation><!-- LOAN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ONLINE</masterLabel>
+        <translation><!-- ONLINE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OTHERS</masterLabel>
+        <translation><!-- OTHERS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>POS-PINELABS</masterLabel>
+        <translation><!-- POS-PINELABS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RAZORPAY</masterLabel>
+        <translation><!-- RAZORPAY --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UPI</masterLabel>
+        <translation><!-- UPI --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#F1662F</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Admin Panel</label>
+    <navType>Standard</navType>
+    <tabs>Batch_Processing__c</tabs>
+    <tabs>Batch_Processing_Detail__c</tabs>
+    <tabs>Object_DML_Log__c</tabs>
+    <tabs>Sales_Consumption__c</tabs>
+    <tabs>Service_Bay__c</tabs>
+    <tabs>Appointment__c</tabs>
+    <tabs>Service_Appointment_Log__c</tabs>
+    <tabs>Job_Card_Invoice__c</tabs>
+    <tabs>Duplicate_Lead__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Admin_Panel_UtilityBar</utilityBar>
+</CustomApplication>

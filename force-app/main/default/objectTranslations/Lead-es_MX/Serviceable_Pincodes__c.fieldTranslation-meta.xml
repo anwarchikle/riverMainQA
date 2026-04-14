@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Serviceable Pincodes --></label>
+    <name>Serviceable_Pincodes__c</name>
+    <picklistValues>
+        <masterLabel>560067</masterLabel>
+        <translation><!-- 560067 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>560068</masterLabel>
+        <translation><!-- 560068 --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Service Vehicle --></label>
+    <name>Service_Vehicle__c</name>
+    <picklistValues>
+        <masterLabel>River Indie Service Vehicle</masterLabel>
+        <translation><!-- River Indie Service Vehicle --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tow Truck</masterLabel>
+        <translation><!-- Tow Truck --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

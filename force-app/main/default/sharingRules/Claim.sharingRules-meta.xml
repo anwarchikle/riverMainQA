@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Claim_Sharing_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Claim Sharing Rule</label>
+        <sharedTo>
+            <portalRoleAndSubordinates>AUserPartnerPersonAccount</portalRoleAndSubordinates>
+        </sharedTo>
+        <criteriaItems>
+            <field>Name</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Basavanagudi_SC</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Basavanagudi SC</label>
+        <sharedTo>
+            <group>Basavanagudi</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Basavanagudi_Service</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Indiranagar_Service</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Indiranagar SC</label>
+        <sharedTo>
+            <group>X291002_SERVICE_TEAM</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X291002_SERVICE_TEAM</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>JP_NAGAR_SERVICE</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>JP NAGAR SERVICE</label>
+        <sharedTo>
+            <group>X291001_Service_Team</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X291001_Service_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Kochi_SC</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Kochi SC</label>
+        <sharedTo>
+            <group>X321001_Service_Team</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X321001_Service_Team</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Kukatpally_service</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Kukatpally service</label>
+        <sharedTo>
+            <group>X362001_Serviceteam</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X362001_Serviceteam</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Palakkad_sc</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Palakkad sc</label>
+        <sharedTo>
+            <group>Palakkad_sc</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Palakkad_sc</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Savedi_service</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Savedi service</label>
+        <sharedTo>
+            <group>Ahmednagar</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Ahmednagar</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Yelahanka_SC</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Yelahanka SC</label>
+        <sharedTo>
+            <group>X292001_SERVICE</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>X292001_SERVICE</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>patna_service</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>patna service</label>
+        <sharedTo>
+            <group>Patna_SC</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Patna_SC</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

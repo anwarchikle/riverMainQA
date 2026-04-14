@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Distance Range --></label>
+    <name>Distance_Range__c</name>
+    <picklistValues>
+        <masterLabel>&lt;300KM</masterLabel>
+        <translation><!-- &lt;300KM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>&gt;300KM</masterLabel>
+        <translation><!-- &gt;300KM --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

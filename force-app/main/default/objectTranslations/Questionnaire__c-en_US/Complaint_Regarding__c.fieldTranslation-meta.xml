@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Complaint Regarding --></label>
+    <name>Complaint_Regarding__c</name>
+    <picklistValues>
+        <masterLabel>Parts</masterLabel>
+        <translation><!-- Parts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Product</masterLabel>
+        <translation><!-- Product --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Cost</masterLabel>
+        <translation><!-- Service Cost --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Service Experience</masterLabel>
+        <translation><!-- Service Experience --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>VAS (RSA/EW)</masterLabel>
+        <translation><!-- VAS (RSA/EW) --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

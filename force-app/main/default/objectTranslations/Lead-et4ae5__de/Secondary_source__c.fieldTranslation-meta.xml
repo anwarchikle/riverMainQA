@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Secondary source --></label>
+    <name>Secondary_source__c</name>
+    <picklistValues>
+        <masterLabel>Auto Expo</masterLabel>
+        <translation><!-- Auto Expo --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>College activities</masterLabel>
+        <translation><!-- College activities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Exchange Mela</masterLabel>
+        <translation><!-- Exchange Mela --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Others</masterLabel>
+        <translation><!-- Others --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RWA</masterLabel>
+        <translation><!-- RWA --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tech Park Activities</masterLabel>
+        <translation><!-- Tech Park Activities --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Theatre Campaigns</masterLabel>
+        <translation><!-- Theatre Campaigns --></translation>
+    </picklistValues>
+</CustomFieldTranslation>
