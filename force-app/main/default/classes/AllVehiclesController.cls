@@ -3,12 +3,16 @@ public without sharing class AllVehiclesController {
     @AuraEnabled(cacheable=true)
     public static List<VehicleWrapper> getVehicles() {
 
-        Id accountId = [
-            SELECT AccountId
-            FROM User
-            WHERE Id = :UserInfo.getUserId()
-            LIMIT 1
-        ].AccountId;
+        User u = [
+                    SELECT AccountId, Account.Type
+                    FROM User
+                    WHERE Id = :UserInfo.getUserId()
+                    LIMIT 1
+                ];
+
+                Id accountId = u.AccountId;
+                String accountType = (u.Account != null) ? u.Account.Type : null;
+
         List<Vehicle> allVehicles = [
             SELECT Id,
                    Name,
@@ -19,7 +23,8 @@ public without sharing class AllVehiclesController {
                    CreatedDate,
                    VehicleDefinition.Name,
                    CurrentOwner.Name,
-                   Dealer__r.Name
+                   Dealer__r.Name,
+                   CurrentOwner.Phone
             FROM Vehicle
             WHERE Dealer__c = :accountId
             ORDER BY CreatedDate DESC
@@ -67,6 +72,10 @@ public without sharing class AllVehiclesController {
                 : '';
 
             w.isSold = vehicleSoldMap.containsKey(v.Id);
+            w.accountType = accountType;
+            w.CurrentOwnerPhone = (v.CurrentOwner != null) 
+                ? v.CurrentOwner.Phone 
+                : '';
 
             result.add(w);
         }
@@ -85,7 +94,8 @@ public without sharing class AllVehiclesController {
         @AuraEnabled public String VehicleDefinitionName;
         @AuraEnabled public String CurrentOwnerName;
         @AuraEnabled public String DealerName;
-
+        @AuraEnabled public String accountType;
+        @AuraEnabled public String CurrentOwnerPhone;
         @AuraEnabled public Boolean isSold;
     }
 }

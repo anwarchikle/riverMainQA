@@ -3,10 +3,12 @@ import getVehicles from '@salesforce/apex/AllVehiclesController.getVehicles';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class AllVehicles extends NavigationMixin(LightningElement) {
-
+    
+    @track accountType;
     @track allVehicles = [];
     @track vehicles = [];
     @track filteredVehicles = [];
+    @track searchKey = '';
 
     pageSize = 10;
     pageNumber = 1;
@@ -27,6 +29,12 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
         getVehicles()
             .then(result => {
                 this.allVehicles = result || [];
+
+                if (this.allVehicles.length > 0) {
+                    this.accountType = this.allVehicles[0].accountType;
+                }
+
+                this.setFilterOptions(); // NEW
                 this.applyFilter();
             })
             .catch(error => {
@@ -43,11 +51,27 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
     applyFilter() {
         let data = [...this.allVehicles];
 
-        if (this.selectedFilter === 'sold') {
+        if (this.accountType === 'Service Center') {
             data = data.filter(v => v.isSold === true);
         } 
-        else if (this.selectedFilter === 'unsold') {
-            data = data.filter(v => v.isSold === false);
+        else {
+            if (this.selectedFilter === 'sold') {
+                data = data.filter(v => v.isSold === true);
+            } 
+            else if (this.selectedFilter === 'unsold') {
+                data = data.filter(v => v.isSold === false);
+            }
+        }
+        if (this.searchKey) {
+            data = data.filter(v => {
+                const vin = (v.VehicleIdentificationNumber || '').toLowerCase();
+                const reg = (v.VehicleRegistrationNumber || '').toLowerCase();
+                const phone = (v.CurrentOwnerPhone || '').toLowerCase();
+
+                return vin.includes(this.searchKey) ||
+                    reg.includes(this.searchKey) ||
+                    phone.includes(this.searchKey);
+            });
         }
 
         this.filteredVehicles = data;
@@ -90,5 +114,25 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
                 actionName: 'view'
             }
         });
+    }
+
+    setFilterOptions() {
+        if (this.accountType === 'Service Center') {
+            this.filterOptions = [
+                { label: 'All Vehicles', value: 'all' }
+            ];
+            this.selectedFilter = 'all';
+        } else {
+            this.filterOptions = [
+                { label: 'All Vehicles', value: 'all' },
+                { label: 'Sold Vehicles', value: 'sold' },
+                { label: 'Unsold Vehicles', value: 'unsold' }
+            ];
+        }
+    }
+    handleSearchChange(event) {
+        this.searchKey = event.target.value.toLowerCase();
+        this.pageNumber = 1;
+        this.applyFilter();
     }
 }

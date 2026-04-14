@@ -2,12 +2,12 @@
 * @description       : 
 * @author            : ChangeMeIn@UserSettingsUnder.SFDoc
 * @group             : 
-* @last modified on  : 04-02-2026
+* @last modified on  : 04-13-2026
 * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
-public class VehicleRecordSharing {
+public with sharing class VehicleRecordSharing {
     
-    private static final String ACCESS_LVL = 'Edit';
+    private static final String ACCESS_LVL = 'Edit';  
     
     public static void createRecordVisibility(List<Vehicle> vehicleList){
         try{
@@ -68,6 +68,7 @@ public class VehicleRecordSharing {
             if(!shareList.isEmpty()){
                 insert shareList;
             }
+            System.debug('shareList====>'+shareList);//added by Aniket on 13/04/2026
             
         }catch(Exception e){
             System.debug('Error Occured===>'+e.getMessage()+' at Line Number===>'+e.getLineNumber());

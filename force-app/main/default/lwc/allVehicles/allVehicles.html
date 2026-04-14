@@ -11,59 +11,72 @@
                     variant="label-hidden">
                 </lightning-combobox>
             </div>
+            <!-- SEARCH BOX -->
+            <div class="slds-m-left_medium" style="width: 220px; margin-top: -20px;">
+                <lightning-input
+                    type="text"
+                    placeholder="Search VIN / Registration / Phone"
+                    value={searchKey}
+                    onchange={handleSearchChange}>
+                </lightning-input>
+            </div>
         </div>
 
         <!-- SCROLLABLE TABLE -->
         <div class="scroll-container">
 
-            <template if:true={vehicles}>
+            <template if:true={vehicles.length}>
 
-                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
 
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>VIN</th>
-                            <th>Current Owner</th> 
-                            <th>Dealer</th>        
-                            <th>Vehicle Registration No</th>
-                            <th>Status</th>
-                            <th>Purchased Date</th>
-                            <th>Vehicle Definition</th>
-                            <th>Created Date</th>
-                        </tr>
-                    </thead>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>VIN</th>
+                <th>Current Owner</th> 
+                <th>Dealer</th>        
+                <th>Vehicle Registration No</th>
+                <th>Status</th>
+                <th>Purchased Date</th>
+                <th>Vehicle Definition</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
 
-                    <tbody>
-                        <template for:each={vehicles} for:item="veh">
-                            <tr key={veh.Id}>
-                                <td>
-                                    <a href="javascript:void(0);"
-                                       data-id={veh.Id}
-                                       onclick={handleRowClick}
-                                       class="slds-text-link">
-                                        {veh.Name}
-                                    </a>
-                                </td>
+        <tbody>
+            <template for:each={vehicles} for:item="veh">
+                <tr key={veh.Id}>
+                    <td>
+                        <a href="javascript:void(0);"
+                           data-id={veh.Id}
+                           onclick={handleRowClick}
+                           class="slds-text-link">
+                            {veh.Name}
+                        </a>
+                    </td>
 
-                                <td>{veh.VehicleIdentificationNumber}</td>
-
-                                <td>{veh.CurrentOwnerName}</td>
-                                <td>{veh.DealerName}</td>
-
-                                <td>{veh.VehicleRegistrationNumber}</td>
-                                <td>{veh.Status}</td>
-                                <td>{veh.PurchasedDate}</td>
-                                <td>{veh.VehicleDefinitionName}</td>
-                                <td>{veh.CreatedDate}</td>
-
-                            </tr>
-                        </template>
-                    </tbody>
-
-                </table>
-
+                    <td>{veh.VehicleIdentificationNumber}</td>
+                    <td>{veh.CurrentOwnerName}</td>
+                    <td>{veh.DealerName}</td>
+                    <td>{veh.VehicleRegistrationNumber}</td>
+                    <td>{veh.Status}</td>
+                    <td>{veh.PurchasedDate}</td>
+                    <td>{veh.VehicleDefinitionName}</td>
+                    <td>{veh.CreatedDate}</td>
+                </tr>
             </template>
+        </tbody>
+
+    </table>
+
+</template>
+
+<!-- NO DATA MESSAGE -->
+<template if:false={vehicles.length}>
+    <div class="slds-align_absolute-center slds-m-top_medium">
+        No vehicles found
+    </div>
+</template>
 
         </div>
 
