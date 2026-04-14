@@ -1,0 +1,153 @@
+<template>
+    <section style="overflow-x:auto; width:100%;">
+        <div class="heading">
+            <h1 style="text-align:center;font-size:x-large">Receive GRN</h1>
+        </div>
+        <lightning-card title="">
+            <template if:true={claimList}>
+                <div class="table-container">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr>
+                                <th scope="col">Claim No.</th>
+                                <th scope="col">Claim Item Number</th>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Product Code</th>
+                                <th scope="col">Part No</th>
+                                <th scope="col">HSN Code</th>
+                                <th scope="col">Warranty Type</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Picklist For Status</th>
+                                <th scope="col">Claim Amount</th>
+                                <th scope="col">Shipped Quantity</th>
+                                <th scope="col" style="width: 150px; white-space: nowrap; text-align: center;">Received
+                                    Quantity</th>
+                                <th scope="col" style="width: 150px; white-space: nowrap; text-align: center;">Comments
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Use paginatedClaimList instead of claimList -->
+                            <template for:each={paginatedClaimList} for:item="ClaimItem">
+                                <tr key={ClaimItem.Id}>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <template if:true={ClaimItem.Claim.Name}>
+                                            {ClaimItem.Claim.Name}
+                                        </template>
+                                        <template if:false={ClaimItem.Claim.Name}>
+                                            <span style="color: red;">Some Error!!</span>
+                                        </template>
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        {ClaimItem.Claim_Item_Number__c}</td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <template if:true={ClaimItem.Product_Name__c}>
+                                            {ClaimItem.Product_Name__c}
+                                        </template>
+                                        <template if:false={ClaimItem.Product_Name__c}>
+                                            <span style="color: red;">No Part Tagged</span>
+                                        </template>
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <template if:true={ClaimItem.Product_Code__c}>
+                                            {ClaimItem.Product_Code__c}
+                                        </template>
+                                        <template if:false={ClaimItem.Product_Name__c}>
+                                            <span style="color: red;">No Part Tagged</span>
+                                        </template>
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <!-- {ClaimItem.Part__r.LineItemNumber} -->
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <!-- {ClaimItem.Part__r.HSN_Code__c} -->
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        {ClaimItem.Claim.ClaimType}</td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        {ClaimItem.Status__c}
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; ">
+                                        <lightning-combobox options={statusOptions} onchange={handleStatusChange}
+                                            data-id={ClaimItem.Id} data-field="GRN_Status__c"
+                                            value={ClaimItem.GRN_Status__c}></lightning-combobox>
+                                    </td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; text-align: center; ">
+                                        {ClaimItem.Claim_Amount__c}</td>
+                                    <td style="font-family: 'Arial', sans-serif; font-size: 14px; text-align: center; ">
+                                        {ClaimItem.Quantity_Formula__c}</td>
+                                    <td
+                                        style="font-family: 'Arial', sans-serif; font-size: 14px; text-align: center; width: 150px; white-space: nowrap; ">
+                                        <lightning-input type="number" value={ClaimItem.Received_Quantity__c}
+                                            data-id={ClaimItem.Id} data-field="Received_Quantity__c"
+                                            onchange={handleQuantityChange}
+                                            style="width: 100px; padding: 5px; border-radius: 4px; margin-bottom: 10px;">
+                                        </lightning-input>
+                                    </td>
+                                    <td
+                                        style="font-family: 'Arial', sans-serif; font-size: 14px; text-align: center; width: 150px; white-space: nowrap; ">
+                                        <lightning-input type="text" value={ClaimItem.CQA_Comment__c}
+                                            data-id={ClaimItem.Id} data-field="CQA_Comment__c"
+                                            onchange={handleCommentChange}
+                                            style="width: 100px; padding: 5px; border-radius: 4px; margin-bottom: 10px;">
+                                        </lightning-input>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Footer -->
+                <div class="slds-p-around_medium"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span class="slds-text-body_regular">
+                        Showing {startRecord} to {endRecord} of {totalRecords} records
+                    </span>
+                    </div>
+                    <lightning-combobox label="Records per page" value={pageSize} options={pageSizeOptions}
+                        onchange={handlePageSizeChange} class="slds-size_small">
+                    </lightning-combobox>
+                    <div>
+                        <lightning-button variant="neutral" label="First" onclick={goToFirstPage} disabled={isFirstPage}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button variant="neutral" label="Previous" onclick={previousPage}
+                            disabled={isFirstPage} class="slds-m-right_x-small">
+                        </lightning-button>
+                        <span class="slds-text-body_regular slds-m-horizontal_x-small">
+                        Page {currentPage} of {totalPages}
+                    </span>
+                        <lightning-button variant="neutral" label="Next" onclick={nextPage} disabled={isLastPage}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button variant="neutral" label="Last" onclick={goToLastPage} disabled={isLastPage}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <template if:true={isLoading}>
+                    <lightning-spinner></lightning-spinner>
+                </template>
+                <template if:true={buttonVisibility}>
+                    <center style="margin-top:20px">
+                        <lightning-button variant="destructive" label="Exit" title="Destructive action"
+                            onclick={handleExit} class="slds-m-left_x-small"></lightning-button>
+                        <lightning-button variant="success" label="Update" title="Successful action"
+                            onclick={handleSubmit} class="slds-m-left_x-small"></lightning-button>
+                    </center>
+                </template>
+            </template>
+
+            <template if:false={claimList}>
+                <div class="heading"
+                    style="background-color:rgb(247, 3, 3);height:50px;display:flex;justify-content:center;align-items:center">
+                    <h1 style="text-align:center;font-size:x-large;color:white">Oops!!No items found</h1>
+                </div>
+            </template>
+        </lightning-card>
+    </section>
+
+</template>

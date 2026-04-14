@@ -1,0 +1,125 @@
+<apex:page showHeader="false" sidebar="false" controller="claimQRGenratorController">
+    <apex:includeScript value="/soap/ajax/43.0/connection.js"/>
+    <apex:includeScript value="/soap/ajax/43.0/apex.js"/>
+    
+    <style>
+        body {
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background-color: #f2f2f2;
+        padding: 20px;
+        margin: 0;
+        }
+        
+        .page-block {
+        max-width: 700px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 50px;
+        }
+        
+        .section {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        }
+        
+        .section label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 5px;
+        }
+        
+        .section span {
+        font-size: 15px;
+        color: #222;
+        }
+        
+        .button-group {
+        margin-top: 30px;
+        text-align: center;
+        }
+        
+        .button-group button {
+        padding: 12px 25px;
+        margin: 0 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        }
+        
+        .message {
+        padding: 15px;
+        margin-top: 25px;
+        font-weight: bold;
+        border-radius: 6px;
+        text-align: center;
+        }
+        
+        .message.success {
+        background-color: #d4edda;
+        color: #155724;
+        }
+        
+        .message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        }
+        
+        .loading {
+        text-align: center;
+        font-size: 16px;
+        color: #666;
+        margin-top: 20px;
+        }
+        
+        @media screen and (max-width: 600px) {
+        .button-group button {
+        margin-top: 10px;
+        width: 100%;
+        }
+        }
+    </style>
+    
+    <div class="page-block" id="gatePassPanel">
+        <div class="section"><label>Claim Name</label> <span id="ClaimName"></span></div>
+        <div class="section"><label>Claim Item Name</label> <span id="CIN"></span></div>
+        <div class="section"><label>Quantity</label> <span id="Quantity"></span></div>
+        
+        <div class="message" id="messageBox" style="display: none;"></div>
+    </div>
+    
+    <script>
+    let orderId = new URLSearchParams(window.location.search).get('id');
+    debugger;
+    function loadOrderDetails() {
+        if (!orderId) {
+            showMessage('Invalid or missing Order ID.', true);
+            return;
+        }
+        
+        Visualforce.remoting.Manager.invokeAction(
+            '{!$RemoteAction.claimQRGenratorController.getOrderDetails}',
+            orderId,
+            function(result, event) {
+                if (event.status && result) {
+                    document.getElementById('CIN').textContent = result.Name || '';
+                    document.getElementById('ClaimName').textContent = (result.Claim.Name) || '';
+                    document.getElementById('Quantity').textContent = (result.Quantity__c) || '';               
+                } else {
+                    showMessage('Failed to load Order details.', true);
+                }
+            }
+        );
+    }
+    
+    window.onload = loadOrderDetails;
+    </script>
+</apex:page>

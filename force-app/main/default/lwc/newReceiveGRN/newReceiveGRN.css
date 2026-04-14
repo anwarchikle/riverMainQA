@@ -1,0 +1,9 @@
+.custom-modal {
+    width: 95vw;
+    max-width: 95vw;
+}
+
+:host {
+    --slds-c-modal-sizing-max-width: 95vw;
+    --slds-c-modal-sizing-width: 95vw;
+}
