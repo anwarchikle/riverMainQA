@@ -11,29 +11,62 @@ global class IVROzonetelAPI {
         System.debug('Request Body from Ozonetel ===>'+requestMap);
         
         Lead l;
-        String leadId;
+        String PhoneNumber;
         User u;
+        String dailClicked;
+        System.debug('PhoneNumber===> ' + PhoneNumber);
         
         Set<String> channelPicklistValues = new Set<String>();
         try{
             if(!requestMap.containsKey('leadId')){
                 res.responseBody = responseHandler('Lead Id is Mantarory',false);    
                 res.statusCode = 400;
+
+                Integration_log__c logObj = new Integration_log__c();
+                logObj.Integration_Type__c = 'IVR';
+                logObj.Request_Payload__c = requestBody ;
+                logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
+                logObj.Status__c = 'Failed';
+                insert logObj;
+                
                 return;
             }
             
             if(!requestMap.containsKey('is_lost')){
                 res.responseBody = responseHandler('is_lost field is Mantarory',false);    
                 res.statusCode = 400;
+
+                Integration_log__c logObj = new Integration_log__c();
+                logObj.Integration_Type__c = 'IVR';
+                logObj.Request_Payload__c = requestBody ;
+                logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
+                logObj.Status__c = 'Failed';
+                insert logObj;
+
                 return;
             }
+
+            // if(!requestMap.containsKey('dailClicked')){
+            //     res.responseBody = responseHandler('dailClicked field is Mantarory',false);    
+            //     res.statusCode = 400;
+
+            //     Integration_log__c logObj = new Integration_log__c();
+            //     logObj.Integration_Type__c = 'IVR';
+            //     logObj.Request_Payload__c = requestBody ;
+            //     logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
+            //     logObj.Status__c = 'Failed';
+            //     insert logObj;
+
+            //     return;
+            // }
             
-            leadId = (String) requestMap.get('leadId');
-            
-            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Phone=:leadId AND IsDeleted = false Order BY CreatedDate Desc LIMIT 1];
+            PhoneNumber = (String) requestMap.get('leadId');
+            dailClicked = '1'; //(String) requestMap.get('dailClicked');
+            System.debug('PhoneNumber==========> ' + PhoneNumber);
+            List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Phone=:PhoneNumber AND IsDeleted = false Order BY CreatedDate Desc LIMIT 1];
             system.debug('leadList =======>' +leadList);
             if(leadList.isEmpty()){
-                res.responseBody = responseHandler('No Lead was found with the provided Id '+leadId,false);    
+                res.responseBody = responseHandler('No Lead was found with the provided Id '+PhoneNumber,false);    
                 res.statusCode = 400;
                 
                 Integration_log__c logObj = new Integration_log__c();
@@ -112,6 +145,7 @@ global class IVROzonetelAPI {
                                 l.Status='Test Ride';
                                 l.PostalCode=postal_Code;
                                 l.Channel__c=qualifiedBy;
+                                l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                                 update l;
                             }else{
                                 t.Name=l.Name;
@@ -124,6 +158,7 @@ global class IVROzonetelAPI {
                                 l.Status='Test Ride';
                                 l.PostalCode=postal_Code;
                                 l.Channel__c=qualifiedBy;
+                                l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                                 update l;
                             }
                         }
@@ -138,6 +173,7 @@ global class IVROzonetelAPI {
                             l.Status='Test Ride';
                             l.PostalCode=postal_Code;
                             l.Channel__c=qualifiedBy;
+                            l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                             update l;
                         }
                         
@@ -173,6 +209,7 @@ global class IVROzonetelAPI {
                                 l.Status='Test Ride';
                                 l.PostalCode=postal_Code;
                                 l.Channel__c=qualifiedBy;
+                                l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                                 update l;
                             }else{
                                 t.Name=l.Name;
@@ -185,6 +222,7 @@ global class IVROzonetelAPI {
                                 l.Status='Test Ride';
                                 l.PostalCode=postal_Code;
                                 l.Channel__c=qualifiedBy;
+                                l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                                 update l;
                             }
                         }
@@ -199,6 +237,7 @@ global class IVROzonetelAPI {
                             l.Status='Test Ride';
                             l.PostalCode=postal_Code;
                             l.Channel__c=qualifiedBy;
+                            l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                             update l;
                         }
                         
@@ -240,9 +279,8 @@ global class IVROzonetelAPI {
                         system.debug('l =======>' +l);
                         l.Status='Follow Up';
                         l.OwnerId = queueName[0].Id;
+                        l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                         update l;
-                        
-                        
                     }
                     /*else if(followup_type == 'Agent'){
                             List<User> userIdList = [SELECT Id,Ozonetel_Agent_Id__c FROM User WHERE Ozonetel_Agent_Id__c=:agent_id];
@@ -268,6 +306,7 @@ global class IVROzonetelAPI {
                         
                         l.Status='Follow Up';
                         l.OwnerId = queueName[0].Id;
+                        l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                         update l;
                         
                         System.enqueueJob(new IVRFailedWhatsAppQueueable(new List<Id>{l.Id}));
@@ -290,17 +329,18 @@ global class IVROzonetelAPI {
                         
                         l.Status='Follow Up';
                         l.OwnerId = u.Id;
+                        l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                         update l;
                         
                     }
                     res.responseBody = responseHandler('Follow Up got successfully created',true);
                     res.statusCode = 201;
-                    
                 }
             }
             else{
                 l.Status= 'Close Lost';
                 l.Lost_Reason__c = 'Lost in IVR';
+                l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
                 update l;
                 
                 res.responseBody = responseHandler('Lead Has been Marked Lost',true);

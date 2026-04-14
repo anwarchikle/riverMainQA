@@ -11,7 +11,7 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
         try{
             Id currentLeadId = leadIds.remove(0);
             
-            List<Lead> leadList = [SELECT Id,Status,IsConverted,Phone,Name,Company,PostalCode FROM Lead WHERE Id=:currentLeadId LIMIT 1];
+            List<Lead> leadList = [SELECT Id,Status,IsConverted,Phone,Name,Company,PostalCode FROM Lead WHERE IsDeleted = false AND IsConverted = false AND Id=:currentLeadId LIMIT 1];
             if(!leadList.isEmpty()){
                 Lead l = leadList[0];
                 if((l.Status == 'New' || sendAgain == true) && l.IsConverted == false){
@@ -77,6 +77,8 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
                     String message = (String) responseMap.get('message');
                     if(status == 'Success'){
                         System.debug('Message==>' + message);
+                        l.IVR_triggered__c = true;
+                        update l;
                     }else{
                         Integration_log__c logObj = new Integration_log__c();
                         logObj.Integration_Type__c = 'IVR';
