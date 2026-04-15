@@ -12,6 +12,7 @@ public without sharing class AllVehiclesController {
 
                 Id accountId = u.AccountId;
                 String accountType = (u.Account != null) ? u.Account.Type : null;
+                System.debug('Account Id ==>'+u.AccountId);
 
         List<Vehicle> allVehicles = [
             SELECT Id,

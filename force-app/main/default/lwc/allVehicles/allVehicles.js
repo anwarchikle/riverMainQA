@@ -40,6 +40,7 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
             .catch(error => {
                 console.error(error);
             });
+            
     }
 
     handleFilterChange(event) {
