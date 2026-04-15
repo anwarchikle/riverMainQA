@@ -46,22 +46,22 @@ global class IVROzonetelAPI {
                 return;
             }
 
-            // if(!requestMap.containsKey('dailClicked')){
-            //     res.responseBody = responseHandler('dailClicked field is Mantarory',false);    
-            //     res.statusCode = 400;
+            if(!requestMap.containsKey('dailClicked')){
+                res.responseBody = responseHandler('dailClicked field is Mantarory',false);    
+                res.statusCode = 400;
 
-            //     Integration_log__c logObj = new Integration_log__c();
-            //     logObj.Integration_Type__c = 'IVR';
-            //     logObj.Request_Payload__c = requestBody ;
-            //     logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
-            //     logObj.Status__c = 'Failed';
-            //     insert logObj;
+                Integration_log__c logObj = new Integration_log__c();
+                logObj.Integration_Type__c = 'IVR';
+                logObj.Request_Payload__c = requestBody ;
+                logObj.Response_Payload__c = res.responseBody != null ? res.responseBody.toString() : null;
+                logObj.Status__c = 'Failed';
+                insert logObj;
 
-            //     return;
-            // }
+                return;
+            }
             
             PhoneNumber = (String) requestMap.get('leadId');
-            dailClicked = '1'; //(String) requestMap.get('dailClicked');
+            dailClicked = (String) requestMap.get('dailClicked');
             System.debug('PhoneNumber==========> ' + PhoneNumber);
             List<Lead> leadList = [SELECT Id,Status,Phone,Name,Channel__c,PostalCode FROM Lead WHERE Phone=:PhoneNumber AND IsDeleted = false Order BY CreatedDate Desc LIMIT 1];
             system.debug('leadList =======>' +leadList);
