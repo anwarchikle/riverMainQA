@@ -75,12 +75,8 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         
         OrderInvoiceGenerationOTCController.eWAndRSACallout(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
         ExtendedWarrantyForVehicleOrder.punchOTCMethod(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
-<<<<<<< HEAD
-=======
-        OrderStatusHandler.updateVehicle(Trigger.new, Trigger.oldMap);//add by anwar on 15/4/26 ---> vehicle current owner was not getting changed and now it is working
         RSASubscriptionCreation.createSubscription(Trigger.new, Trigger.oldMap);// added by Aniket on 14/04/2026
- 
->>>>>>> 2b8a56d (15th April 2026)
+        OrderStatusHandler.updateVehicle(Trigger.new, Trigger.oldMap);//add by anwar on 15/4/26 ---> vehicle current owner was not getting changed and now it is working
     }
     
     if (Trigger.isAfter && Trigger.isInsert) {
