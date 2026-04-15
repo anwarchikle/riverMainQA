@@ -40,6 +40,10 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
             .catch(error => {
                 console.error(error);
             });
+<<<<<<< HEAD
+=======
+            
+>>>>>>> 2b8a56d (15th April 2026)
     }
 
     handleFilterChange(event) {
