@@ -95,6 +95,8 @@ global with sharing class RSASubscriptionCreationAPI {
 
             Blob responseBody = Blob.valueof(JSON.serializePretty(payload));
 
+            System.debug('responseBody====>'+JSON.serializePretty(payload));
+
             return responseBody;
 
         }catch(Exception e){
