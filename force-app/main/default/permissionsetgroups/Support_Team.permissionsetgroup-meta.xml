@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Support Team</label>
+    <permissionSets>Push_Topic</permissionSets>
+    <permissionSets>TestSF</permissionSets>
+    <permissionSets>TestSF1</permissionSets>
+    <permissionSets>force__AutomotiveFoundationUserPsl</permissionSets>
+    <permissionSets>force__IndustriesServiceExcellence</permissionSets>
+    <permissionSets>force__LifeEventsAccessPSL</permissionSets>
+    <permissionSets>force__OmniStudioExecution</permissionSets>
+    <permissionSets>force__ServiceCatalogAgent</permissionSets>
+    <permissionSets>force__ServiceCatalogBuilder</permissionSets>
+    <permissionSets>force__ServiceCatalogUser</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

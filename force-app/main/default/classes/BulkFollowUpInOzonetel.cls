@@ -9,11 +9,7 @@ global without sharing class BulkFollowUpInOzonetel implements Database.Batchabl
     global Database.QueryLocator start(Database.BatchableContext bc) {
         String query = 'SELECT Id, Follow_Up_Date__c, Lead__r.Phone, FollowUpType__c ' +
             'FROM Follow_Up__c ' +
-<<<<<<< HEAD
-            'WHERE Follow_Up_Date__c = TODAY ' +
-=======
             'WHERE Follow_Up_Date__c = YESTERDAY ' +
->>>>>>> 2b8a56d (15th April 2026)
             'AND FollowUpType__c = \'IVR Failed\'';
         
         System.debug('FollowUp List===>'+Database.query(query));

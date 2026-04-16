@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mode_Of_Payment_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(TEXT(Mode_Of_Payment__c)),
+    ISPICKVAL(Status, &quot;Completed&quot;)
+)</errorConditionFormula>
+    <errorMessage>Please select Mode of Payment before Completing the Job Card.</errorMessage>
+</ValidationRule>

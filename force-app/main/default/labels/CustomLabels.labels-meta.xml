@@ -292,14 +292,14 @@ WHERE MilestoneDate != NULL
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>RSApurchaseThrough</shortDescription>
-        <value>credit</value>
+        <value>wallet</value>
     </labels>
     <labels>
         <fullName>RSAsellerId</fullName>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>RSAsellerId</shortDescription>
-        <value>2298</value>
+        <value>507</value>
     </labels>
     <labels>
         <fullName>RSAvehicleMake</fullName>

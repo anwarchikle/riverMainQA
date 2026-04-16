@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Drop_Out_Sub_Reasons__c</fullName>
+    <label>Drop Out Sub-Reasons</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Drop_Out_Reasons__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer not enquired</fullName>
+                <default>false</default>
+                <label>Customer not enquired</label>
+            </value>
+            <value>
+                <fullName>High expectations on product (not met)</fullName>
+                <default>false</default>
+                <label>High expectations on product (not met)</label>
+            </value>
+            <value>
+                <fullName>RNR</fullName>
+                <default>false</default>
+                <label>RNR</label>
+            </value>
+            <value>
+                <fullName>Retail finance issues</fullName>
+                <default>false</default>
+                <label>Retail finance issues</label>
+            </value>
+            <value>
+                <fullName>Out of delivery area</fullName>
+                <default>false</default>
+                <label>Out of delivery area</label>
+            </value>
+            <value>
+                <fullName>Price is high</fullName>
+                <default>false</default>
+                <label>Price is high</label>
+            </value>
+            <value>
+                <fullName>Others – need reason</fullName>
+                <default>false</default>
+                <label>Others – need reason</label>
+            </value>
+            <value>
+                <fullName>Chose Another Brand / Store</fullName>
+                <default>false</default>
+                <label>Chose Another Brand / Store</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Not Interested / Not Serious Casual enquiry</controllingFieldValue>
+            <valueName>Customer not enquired</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested / Not Serious Casual enquiry</controllingFieldValue>
+            <valueName>High expectations on product (not met)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Interested / Not Serious Casual enquiry</controllingFieldValue>
+            <valueName>RNR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Considering Later / Unable to Proceed</controllingFieldValue>
+            <valueName>Retail finance issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Considering Later / Unable to Proceed</controllingFieldValue>
+            <valueName>Out of delivery area</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Considering Later / Unable to Proceed</controllingFieldValue>
+            <valueName>Price is high</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Considering Later / Unable to Proceed</controllingFieldValue>
+            <valueName>Others – need reason</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chose Another Brand / Store</controllingFieldValue>
+            <valueName>Chose Another Brand / Store</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

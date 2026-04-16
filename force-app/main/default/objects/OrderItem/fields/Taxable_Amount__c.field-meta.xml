@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Taxable_Amount__c</fullName>
+    <formula>IF(
+DATEVALUE(Order.CreatedDate) &gt; DATE(2024, 10, 08),
+(
+(IF(ISBLANK(UnitPrice), 0, UnitPrice)) *
+(IF(ISBLANK(Quantity), 0, Quantity))
+)
+- IF(ISBLANK(Merchandise_Disccount_Amount__c), 0, Merchandise_Disccount_Amount__c)
+- IF(ISBLANK(Discounted_Amount_on_Merchandise__c), 0, Discounted_Amount_on_Merchandise__c)
+
+- IF(
+Order.RecordType.Name &lt;&gt; &quot;OTC&quot;,
+(
+IF(
+TEXT(Product2.Type__c) = &quot;Merchandise&quot;,
+(UnitPrice / NULLVALUE(Order.Total_Merchandise_Unit_Price__c, 1)) *
+NULLVALUE(Order.Merchandise_Additional_Discount__c, 0),
+0
+)
++
+IF(
+AND(
+OR(
+TEXT(Product2.Type__c) = &quot;Accessories&quot;,
+TEXT(Product2.Type__c) = &quot;Parts&quot;
+),
+NOT(Product2.Name = &quot;Road Side Assistance&quot;),
+NOT(CONTAINS(Product2.Name, &quot;River Extended Warranty&quot;))
+),
+(UnitPrice / NULLVALUE(Order.Total_Accessories_Unit_Price__c, 1)) *
+NULLVALUE(Order.Accessories_Discount_Amount__c, 0),
+0
+)
+),
+0
+),
+(
+(IF(ISBLANK(UnitPrice), 0, UnitPrice)) *
+(IF(ISBLANK(Quantity), 0, Quantity))
+)
+- IF(ISBLANK(Merchandise_Disccount_Amount__c), 0, Merchandise_Disccount_Amount__c)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Taxable Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

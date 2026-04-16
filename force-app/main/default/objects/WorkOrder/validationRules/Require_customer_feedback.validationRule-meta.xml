@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_customer_feedback</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &apos;Ready for Delivery&apos;),
+    OR(
+        ISBLANK(RR_Customer_Rating__c),
+        ISBLANK(RR_Customer_Suggestions__c)
+    ),
+ RecordType.Name != &apos;Vehicle PDI&apos;
+
+
+)</errorConditionFormula>
+    <errorMessage>Please enter the customer feedback</errorMessage>
+</ValidationRule>

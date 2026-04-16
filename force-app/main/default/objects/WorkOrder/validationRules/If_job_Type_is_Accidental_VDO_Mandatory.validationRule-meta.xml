@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>If_job_Type_is_Accidental_VDO_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(RR_Job_Type__c, &quot;Accidental&quot;), 
+    ISBLANK(VDO_Vehicle_Delivery_Order_No__c),
+    ISPICKVAL(Status, &quot;Completed&quot;)
+)</errorConditionFormula>
+    <errorMessage>Vehicle Delivery Order No Should not be blank</errorMessage>
+</ValidationRule>

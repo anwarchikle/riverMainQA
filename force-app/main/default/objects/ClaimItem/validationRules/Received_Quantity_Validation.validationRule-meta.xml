@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Received_Quantity_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Received_Quantity__c)),
+    NOT(ISBLANK(Quantity_Formula__c)),
+    Received_Quantity__c &gt; Quantity_Formula__c
+)</errorConditionFormula>
+    <errorMessage>Received Quantity cannot be greater than Sent Quantity.</errorMessage>
+</ValidationRule>

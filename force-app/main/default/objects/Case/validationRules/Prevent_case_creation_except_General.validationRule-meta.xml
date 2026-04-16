@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_case_creation_except_General</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(ISPICKVAL(Case_Type__c, &apos;General Query&apos;))&amp;&amp; ISBLANK( Vehicle_Registration_Number__c) &amp;&amp; ISBLANK(  Vehicle__c )</errorConditionFormula>
+    <errorDisplayField>Vehicle__c</errorDisplayField>
+    <errorMessage>You cannot create case without Vehicle Registration number, Vehicle Identification number &amp; Vehicle</errorMessage>
+</ValidationRule>

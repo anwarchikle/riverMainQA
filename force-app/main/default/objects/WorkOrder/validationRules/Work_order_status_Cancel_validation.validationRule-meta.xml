@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_order_status_Cancel_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(
+TEXT(Status) == &apos;Canceled&apos;,
+TEXT(Status) == &apos;Cancellation Requested&apos;
+),
+ISBLANK(Cancellation_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Cancellation_Reason__c</errorDisplayField>
+    <errorMessage>Please provide Cancellation Reason.</errorMessage>
+</ValidationRule>
