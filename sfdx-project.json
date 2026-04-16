@@ -5,7 +5,11 @@
       "default": true
     }
   ],
+<<<<<<< HEAD
   "name": "ride-river",
+=======
+  "name": "MainQARiverApril",
+>>>>>>> 2b8a56d (15th April 2026)
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "66.0",
