@@ -10,7 +10,7 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
     @track filteredVehicles = [];
     @track searchKey = '';
 
-    pageSize = 10;
+    pageSize = 100;
     pageNumber = 1;
 
     selectedFilter = 'all';

@@ -696,6 +696,57 @@ Attachment Decision Logic
             System.debug('error message ' + e.getMessage() + ' at line number =====> ' + e.getLineNumber());
         }
     }
+
+    //added by anwar on 16/4/26 
+    public static void sendEamilToCustomerOnRTORegistration(List<Order> orderList, Map<Id, Order> oldMap) {
+        try {
+            List<Messaging.SingleEmailMessage> emailList = new List<Messaging.SingleEmailMessage>();
+            
+            EmailTemplate emailTemp = [SELECT Id, Subject, Body FROM EmailTemplate WHERE DeveloperName = 'Battery_care_tips_for_your_Indie' LIMIT 1];
+            
+            Set<Id> setOfAccountIds = new Set<Id>();
+            
+            for (Order ord : orderList) {
+                if (ord.Status == 'RTO Registration' && oldMap.get(ord.Id).Status != ord.Status && ord.RecordTypeId == vehicleRecordTypeId && ord.AccountId != null) {
+                        setOfAccountIds.add(ord.AccountId);
+                    }
+            }
+            
+            if (setOfAccountIds.isEmpty()) return;
+            
+            List<Account> listOfAccount = [SELECT Id, Name, Email__c FROM Account WHERE Id IN :setOfAccountIds];
+            
+            List<Attachment> templateAttachments = [SELECT Id, Name, Body FROM Attachment WHERE ParentId = :emailTemp.Id];
+            List<Messaging.EmailFileAttachment> fileAttachments = new List<Messaging.EmailFileAttachment>();
+            
+            for (Attachment att : templateAttachments) {
+                Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
+                efa.setFileName(att.Name);
+                efa.setBody(att.Body);
+                fileAttachments.add(efa);
+            }
+            
+            for (Account acc : listOfAccount) {
+                
+                if (String.isBlank(acc.Email__c)) continue;
+                Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+                String body = emailTemp.Body.replace('{Customer Name}', acc.Name);
+                mail.setToAddresses(new List<String>{acc.Email__c});
+                mail.setSubject(emailTemp.Subject);
+                mail.setPlainTextBody(body);
+                if (!fileAttachments.isEmpty()) {
+                    mail.setFileAttachments(fileAttachments);
+                }
+                emailList.add(mail);
+            }
+            if (!emailList.isEmpty()) {
+                Messaging.sendEmail(emailList);
+            }
+            
+        } catch (Exception e) {
+            System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
+        }
+    }
     
     public static void addTest3(){
         Integer j=0;

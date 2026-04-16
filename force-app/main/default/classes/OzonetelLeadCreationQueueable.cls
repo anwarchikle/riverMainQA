@@ -10,12 +10,9 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
     public void execute(QueueableContext qc){
         try{
             Id currentLeadId = leadIds.remove(0);
-            
-<<<<<<< HEAD
+
             List<Lead> leadList = [SELECT Id,Status,IsConverted,Phone,Name,Company,PostalCode FROM Lead WHERE IsDeleted = false AND IsConverted = false AND Id=:currentLeadId LIMIT 1];
-=======
-            List<Lead> leadList = [SELECT Id,Status,IsConverted,Phone,Name,Company,PostalCode FROM Lead WHERE Id=:currentLeadId LIMIT 1];
->>>>>>> 2b8a56d (15th April 2026)
+
             if(!leadList.isEmpty()){
                 Lead l = leadList[0];
                 if((l.Status == 'New' || sendAgain == true) && l.IsConverted == false){

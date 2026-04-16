@@ -39,6 +39,7 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(Trigger.new, Trigger.oldMap);//commented by Aniket on 04/02/2026
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoRTORegVehicleOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoInvoiceGenerationOTCOrder(Trigger.new, Trigger.oldMap);
+        NewOrderTriggerHandler.sendEamilToCustomerOnRTORegistration(Trigger.new, Trigger.oldMap);
         
         // OrderTriggerHandler.sendPDFAfterRTO(Trigger.new,Trigger.oldMap);
         
