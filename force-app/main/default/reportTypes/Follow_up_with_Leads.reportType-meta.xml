@@ -703,6 +703,16 @@
             <field>Opportunity__c</field>
             <table>Lead.Follow_Ups__r</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_followup__c</field>
+            <table>Lead.Follow_Ups__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Description__c</field>
+            <table>Lead.Follow_Ups__r</table>
+        </columns>
         <masterLabel>Follow Ups</masterLabel>
     </sections>
 </ReportType>

@@ -2,7 +2,7 @@
 * @description       : 
 * @author            : ChangeMeIn@UserSettingsUnder.SFDoc
 * @group             : 
-* @last modified on  : 11-24-2025
+* @last modified on  : 12-02-2025
 * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 public without sharing class WorkOrderLineItemController {
@@ -272,12 +272,12 @@ public without sharing class WorkOrderLineItemController {
     public static List<WorkOrderLineItem> getRelatedWorkOrderLineItems(Id workOrderId){
         try{
             System.debug('Fetching related Products for Work Order Id: ' + workOrderId);
-            List<WorkOrderLineItem> WorkOrderLineItems = [SELECT WorkOrderId, Id, LineItemNumber,Part__c, PricebookEntryId, PricebookEntry.Product2.Name, Approved_Insurance__c,Approved_Insurance_Amt__c,
+            List<WorkOrderLineItem> WorkOrderLineItems = [SELECT WorkOrderId, Id, LineItemNumber,Part__c, PricebookEntryId, PricebookEntry.Product2.Name, Approved_Insurance__c,
                                                           Quantity, RR_Parts_Category__c, Status,WorkOrder.Status,WorkOrder.Vehicle_Identification_Number__c,Replacement_Type__c,
-                                                          PricebookEntry.Product2.ProductCode, PricebookEntry.UnitPrice, CreatedDate,WorkOrder.WorkOrderNumber, PricebookEntry.Product2Id,Labour_Code__c,Labour_Code__r.Name, Product2.ProductCode
+                                                          PricebookEntry.Product2.ProductCode,CreatedDate,WorkOrder.WorkOrderNumber, PricebookEntry.Product2Id,Labour_Code__c,Labour_Code__r.Name, Product2.ProductCode
                                                           FROM WorkOrderLineItem
                                                           WHERE WorkOrderId=: workOrderId
-                                                          ORDER BY CreatedDate ASC limit 20];
+                                                          ORDER BY CreatedDate ASC];
             System.debug('Retrieved related WorkOrderLineItems: ' + WorkOrderLineItems);
             
             RETURN WorkOrderLineItems;
@@ -478,7 +478,23 @@ public static void insertWorkOrderLineItems(Id workOrderId, List<Map<String, Obj
     }
     
 }
-
+//This Method is Added By Aniket to Replace Lightning-Record-Picker Which was not picking the active products
+@AuraEnabled
+public static List<Map<String,String>> getAllTheProducts(){
+    try {
+        List<Map<String, String>> products = new List<Map<String, String>>();
+        List<Product2> productList = [SELECT Id,Name,ProductCode,IsActive FROM Product2 WHERE IsActive = true];
+        for(Product2 p : productList){
+            products.add(new Map<String,String>{'label'=>p.Name + ' '+p.ProductCode,'value'=>p.Id});
+        }
+        System.debug('productList returned from Apex===>'+products);
+        System.debug('Size of Products==>'+products.size());
+        return products;
+        
+    } catch (Exception e) {
+        return null;
+    }
+}
     
     
 }

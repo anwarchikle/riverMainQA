@@ -30,7 +30,7 @@ public without sharing class RSASubscriptionCreationQueueable implements Queueab
             
     }
     }
-    public static Integer getPlanList(){
+    public static Integer getPlanList(String token){
             RSA_Client_Creds__c r = RSA_Client_Creds__c.getInstance('RSA Creds');
 
             String base_url = r.Base_URL__c;
@@ -47,7 +47,7 @@ public without sharing class RSASubscriptionCreationQueueable implements Queueab
             req.setMethod('GET');
             req.setHeader('Content-Type','application/json');
             req.setHeader('key-id',key_id);
-            req.setHeader('Authorization','Bearer '+RSATokenManager.generateToken());
+            req.setHeader('Authorization','Bearer '+token);
 
             HttpResponse res = http.send(req);
             if(res.getStatusCode() == 200 || res.getStatusCode() == 201){
@@ -79,13 +79,23 @@ public without sharing class RSASubscriptionCreationQueueable implements Queueab
             String client_id = r.Client_Id__c;
             String client_secret = r.Client_Secret__c;
             String key_id = r.Key_Id__c;
+     
+             RSA_Token_Manager__c tokenRec = [
+                 SELECT Id, Access_Token__c, Refresh_Token__c,
+                 Last_Access_Token_Generation_Time__c,
+                 Last_Refresh_Token_Generation_Time__c
+                 FROM RSA_Token_Manager__c LIMIT 1
+             ];
+
+            String token = RSATokenManager.generateToken(tokenRec);
+            System.debug('Token===>'+token);
     try{
         Http http = new Http();
         HttpRequest req = new HttpRequest();
 
         Map<String,Object> payload = new Map<String,Object>();
         payload.put('purchaseThrough',System.Label.RSApurchaseThrough);
-        payload.put('planId',getPlanList());
+        payload.put('planId',getPlanList(token));
         payload.put('sellerId',Integer.valueof(System.Label.RSAsellerId));
         payload.put('vehicleRegNo',c.get(currentOrderId).vrn);
         payload.put('vehicleChassisNo',c.get(currentOrderId).vin);
@@ -102,7 +112,7 @@ public without sharing class RSASubscriptionCreationQueueable implements Queueab
         req.setMethod('POST');
         req.setHeader('key-id',key_id);
         req.setHeader('Content-Type','application/json');
-        req.setHeader('Authorization','Bearer '+RSATokenManager.generateToken());
+        req.setHeader('Authorization','Bearer '+token);
         req.setEndpoint(base_url+'/api/order/client/tieup/subscription-creation-new');
 
         HttpResponse res = http.send(req);
@@ -122,6 +132,15 @@ public without sharing class RSASubscriptionCreationQueueable implements Queueab
                 v.RSA_Subscription_ID__c = dataMap.containsKey('subscriptionId') ? (Integer)dataMap.get('subscriptionId') : null;
                 v.RSA_Certificate__c = dataMap.containsKey('certificateUrl') ? (String)dataMap.get('certificateUrl') : 'No PDF Found';
                 update v;
+                
+                List<Order> ordList = [SELECT Id,RSA_Subscription_Creation_Status__c FROM Order WHERE Id=:currentOrderId LIMIT 1];
+                Order ord = ordList[0];
+                ord.RSA_Subscription_Creation_Status__c = 'Success';
+                update ord;
+                
+                if(tokenRec != null){
+                    update tokenRec;
+                }
 
                 System.debug('Certificate===>'+dataMap.get('certificateUrl'));
             }

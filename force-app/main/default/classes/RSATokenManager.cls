@@ -10,11 +10,11 @@ public without sharing class RSATokenManager {
     private static final Long SEVEN_DAYS_MS = 7L * 24 * 60 * 60 * 1000;
     private static final Long THIRTY_DAYS_MS = 30L * 24 * 60 * 60 * 1000;
 
-    public static String generateToken(){
+    public static String generateToken(RSA_Token_Manager__c r){
 
         try{
             
-            RSA_Token_Manager__c r = [SELECT Id, Access_Token__c, Refresh_Token__c,Last_Access_Token_Generation_Time__c,Last_Refresh_Token_Generation_Time__c FROM RSA_Token_Manager__c LIMIT 1];
+            /*RSA_Token_Manager__c r = [SELECT Id, Access_Token__c, Refresh_Token__c,Last_Access_Token_Generation_Time__c,Last_Refresh_Token_Generation_Time__c FROM RSA_Token_Manager__c LIMIT 1];*/
 
             if(r == null){
                 return 'error';
@@ -25,7 +25,7 @@ public without sharing class RSATokenManager {
             
             if(String.isBlank(r.Access_Token__c)){
                 System.debug('Creating New Token as Field is Blank');
-                return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateBothAccessAndRefreshToken');
+                return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateBothAccessAndRefreshToken',r);
             }
 
             
@@ -43,12 +43,12 @@ public without sharing class RSATokenManager {
             
             if(refreshTokenAge < THIRTY_DAYS_MS){
                 System.debug('Using Refresh Token to generate Access Token');
-                return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateOnlyAccessToken');
+                return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateOnlyAccessToken',r);
             }
 
             
             System.debug('Generating Both Tokens as Refresh Token Expired');
-            return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateBothAccessAndRefreshToken');
+            return RSAAccessTokenGenerator.generateAccessAndRefreshToken('generateBothAccessAndRefreshToken',r);
 
         }catch(Exception e){
             System.debug('Error ===> ' + e.getMessage() + ' Line: ' + e.getLineNumber());

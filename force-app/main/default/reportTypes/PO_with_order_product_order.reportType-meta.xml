@@ -1452,6 +1452,16 @@
             <field>Delete__c</field>
             <table>ProductRequest.Orders__r</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Battery_Email__c</field>
+            <table>ProductRequest.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Subscription_Creation_Status__c</field>
+            <table>ProductRequest.Orders__r</table>
+        </columns>
         <masterLabel>Orders</masterLabel>
     </sections>
     <sections>

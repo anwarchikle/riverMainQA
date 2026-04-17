@@ -13,6 +13,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>AddFailureCodeControllerNew</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>AdditionalJobsRecommendedController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -693,6 +697,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>TFRManagement</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>TaskLeadController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -795,6 +803,10 @@
     <classAccesses>
         <apexClass>oppoOrdPaymentHelper</apexClass>
         <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>resubmitRSASubscriptionController</apexClass>
+        <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
         <apexClass>testComponentController</apexClass>
@@ -1976,6 +1988,16 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Follow_Up__c.Call_Notes__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Follow_Up__c.DMS_followup__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Follow_Up__c.Description__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -3274,6 +3296,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>Order.Battery_Email__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>Order.Battery_Number__c</field>
         <readable>true</readable>
@@ -3885,6 +3912,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Order.RSA_Subscription_Creation_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Order.RTO_Charges__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -4382,6 +4414,11 @@
         <editable>true</editable>
         <field>RSA_Token_Manager__c.Refresh_Token__c</field>
         <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Test_Drive__c.DMS_Test_Drive__c</field>
+        <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
@@ -5809,6 +5846,9 @@
     </layoutAssignments>
     <layoutAssignments>
         <layout>Duplicate_Lead__c-Duplicate Lead Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Follow_Up__c-Follow Up Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
         <layout>Integration_Log__c-Integration Log Layout</layout>
