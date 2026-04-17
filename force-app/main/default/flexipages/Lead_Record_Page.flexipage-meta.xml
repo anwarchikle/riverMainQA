@@ -347,6 +347,24 @@
                 <identifier>RecordFollowUpDate__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.IVR_triggered__c</fieldItem>
+                <identifier>RecordIVR_triggered__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.IVR_Repsonse__c</fieldItem>
+                <identifier>RecordIVR_Repsonse__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Converted_Date__c</fieldItem>
+                <identifier>RecordConverted_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-098d2c66-da2a-4da7-8081-d7055618fce9</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Edit_If_Completed</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Completed&quot;),
+    ISCHANGED(Status) = FALSE
+)</errorConditionFormula>
+    <errorMessage>You cannot edit this record because the Jobcard is Completed</errorMessage>
+</ValidationRule>

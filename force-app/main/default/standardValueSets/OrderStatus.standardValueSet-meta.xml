@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <groupingStringEnum>OrderStatusCode</groupingStringEnum>
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Back Order</fullName>
+        <default>false</default>
+        <label>Back Order</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>New</fullName>
+        <default>false</default>
+        <label>New</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Draft</fullName>
+        <default>false</default>
+        <label>Draft</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Activated</fullName>
+        <default>false</default>
+        <label>Activated</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Processing</fullName>
+        <default>false</default>
+        <label>Processing</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Payment Pending</fullName>
+        <default>false</default>
+        <label>Payment Pending</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Allotment in Process</fullName>
+        <default>false</default>
+        <label>Allotment in Process</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Pre Invoice</fullName>
+        <default>false</default>
+        <label>Pre Invoice</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>RTO Registration</fullName>
+        <default>false</default>
+        <label>RTO Registration</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Ready For Delivery</fullName>
+        <default>false</default>
+        <label>Ready For Delivery</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Vehicle Delivered</fullName>
+        <default>false</default>
+        <label>Vehicle Delivered</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>PO Payment Pending</fullName>
+        <default>false</default>
+        <label>PO Payment Pending</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Submitted to Finance</fullName>
+        <default>false</default>
+        <label>Submitted to Finance</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Packing</fullName>
+        <default>false</default>
+        <label>Packing</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Invoice Generation</fullName>
+        <default>false</default>
+        <label>Invoice Generation</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Preparing Dispatch</fullName>
+        <default>false</default>
+        <label>Preparing Dispatch</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Dispatch</fullName>
+        <default>false</default>
+        <label>Dispatch</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Delivered</fullName>
+        <default>false</default>
+        <label>Delivered</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Cancellation Requested</fullName>
+        <default>false</default>
+        <label>Cancellation Requested</label>
+        <groupingString>Draft</groupingString>
+    </standardValue>
+    <standardValue>
+        <fullName>Order Cancelled</fullName>
+        <default>false</default>
+        <label>Order Cancelled</label>
+        <groupingString>Activated</groupingString>
+    </standardValue>
+</StandardValueSet>

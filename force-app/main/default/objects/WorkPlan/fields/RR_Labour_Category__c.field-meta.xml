@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Labour_Category__c</fullName>
+    <label>Labour Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Paid</fullName>
+                <default>false</default>
+                <label>Paid</label>
+            </value>
+            <value>
+                <fullName>River Warranty</fullName>
+                <default>false</default>
+                <label>River Warranty</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>EW(Extended Warranty)</fullName>
+                <default>false</default>
+                <label>EW(Extended Warranty)</label>
+            </value>
+            <value>
+                <fullName>Goodwill Warranty</fullName>
+                <default>false</default>
+                <label>Goodwill Warranty</label>
+            </value>
+            <value>
+                <fullName>River Warranty: Field Fix</fullName>
+                <default>false</default>
+                <label>River Warranty: Field Fix</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

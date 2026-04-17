@@ -48,7 +48,7 @@ public without sharing class OrderStatusHandler {
                 objVehicle.Tenure__c = objOrder.Tenure__c;
                 objVehicle.Tenure_Type__c = objOrder.Tenure_Type__c;
                 objVehicle.CurrentOwnerId = objOrder.AccountId;
-                objVehicle.Purchased_Date__c = System.today();
+                // objVehicle.Purchased_Date__c = System.today();
                 objVehicle.Status = 'Sold to Customer';
                 vehiclesToUpdate.add(objVehicle);
                 

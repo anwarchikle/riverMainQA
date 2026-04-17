@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>require_for_FI_stage</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status, &quot;Ready for Delivery&quot;),
+
+OR(
+ISPICKVAL(RR_Check_all_requested_work_completed__c, &quot;&quot;),
+ISPICKVAL(RR_Pending_Field_Fix__c, &quot;&quot;),
+ISPICKVAL(RR_Status_of_Side_Stand_switch_in_parked__c, &quot;&quot;),
+ISPICKVAL(RR_Electrical_Component_Functioning__c, &quot;&quot;),
+ISPICKVAL(RR_Check_for_outstanding_Fault_Codes__c, &quot;&quot;),
+ISPICKVAL(RR_Washing_Polishing__c, &quot;&quot;)
+)
+)</errorConditionFormula>
+    <errorMessage>Please ensure  all the FI stage has value</errorMessage>
+</ValidationRule>

@@ -1088,6 +1088,13 @@
         <relatedList>Warranty_Prior__c.Job_Card__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>Account</fields>
+        <fields>ClaimReasonType</fields>
+        <fields>Status</fields>
+        <relatedList>Claim.Job_Card__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>NAME</fields>
         <fields>Job_Status__c</fields>
         <fields>VOR_Reason__c</fields>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Cancelletion__c</fullName>
+    <label>Order Cancelletion</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Cancelled</fullName>
+                <default>false</default>
+                <label>Customer Cancelled</label>
+            </value>
+            <value>
+                <fullName>Customer Placed Duplicate Order</fullName>
+                <default>false</default>
+                <label>Customer Placed Duplicate Order</label>
+            </value>
+            <value>
+                <fullName>Customer Requested Change</fullName>
+                <default>false</default>
+                <label>Customer Requested Change</label>
+            </value>
+            <value>
+                <fullName>Customer Unreachable</fullName>
+                <default>false</default>
+                <label>Customer Unreachable</label>
+            </value>
+            <value>
+                <fullName>Customer Found Alternative Product</fullName>
+                <default>false</default>
+                <label>Customer Found Alternative Product</label>
+            </value>
+            <value>
+                <fullName>Payment Failed</fullName>
+                <default>false</default>
+                <label>Payment Failed</label>
+            </value>
+            <value>
+                <fullName>Payment Timeout</fullName>
+                <default>false</default>
+                <label>Payment Timeout</label>
+            </value>
+            <value>
+                <fullName>Billing Information Invalid</fullName>
+                <default>false</default>
+                <label>Billing Information Invalid</label>
+            </value>
+            <value>
+                <fullName>Fraud Suspected</fullName>
+                <default>false</default>
+                <label>Fraud Suspected</label>
+            </value>
+            <value>
+                <fullName>Insufficient Funds</fullName>
+                <default>false</default>
+                <label>Insufficient Funds</label>
+            </value>
+            <value>
+                <fullName>Item Out of Stock</fullName>
+                <default>false</default>
+                <label>Item Out of Stock</label>
+            </value>
+            <value>
+                <fullName>Item Discontinued</fullName>
+                <default>false</default>
+                <label>Item Discontinued</label>
+            </value>
+            <value>
+                <fullName>Backorder Delay</fullName>
+                <default>false</default>
+                <label>Backorder Delay</label>
+            </value>
+            <value>
+                <fullName>Product Not Available</fullName>
+                <default>false</default>
+                <label>Product Not Available</label>
+            </value>
+            <value>
+                <fullName>Incorrect SKU Ordered</fullName>
+                <default>false</default>
+                <label>Incorrect SKU Ordered</label>
+            </value>
+            <value>
+                <fullName>Pricing Error</fullName>
+                <default>false</default>
+                <label>Pricing Error</label>
+            </value>
+            <value>
+                <fullName>Shipping Delay</fullName>
+                <default>false</default>
+                <label>Shipping Delay</label>
+            </value>
+            <value>
+                <fullName>Internal System Issue</fullName>
+                <default>false</default>
+                <label>Internal System Issue</label>
+            </value>
+            <value>
+                <fullName>Wrong Order Details</fullName>
+                <default>false</default>
+                <label>Wrong Order Details</label>
+            </value>
+            <value>
+                <fullName>Fulfillment Error</fullName>
+                <default>false</default>
+                <label>Fulfillment Error</label>
+            </value>
+            <value>
+                <fullName>Supplier Cancelled</fullName>
+                <default>false</default>
+                <label>Supplier Cancelled</label>
+            </value>
+            <value>
+                <fullName>Vendor Out of Stock</fullName>
+                <default>false</default>
+                <label>Vendor Out of Stock</label>
+            </value>
+            <value>
+                <fullName>Vendor Delay</fullName>
+                <default>false</default>
+                <label>Vendor Delay</label>
+            </value>
+            <value>
+                <fullName>Supplier Unable to Fulfill</fullName>
+                <default>false</default>
+                <label>Supplier Unable to Fulfill</label>
+            </value>
+            <value>
+                <fullName>Third-Party System Error</fullName>
+                <default>false</default>
+                <label>Third-Party System Error</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Labour_Only_Claim__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Labour Only Claim</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

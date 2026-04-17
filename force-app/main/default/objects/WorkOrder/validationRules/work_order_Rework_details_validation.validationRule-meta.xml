@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>work_order_Rework_details_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(TEXT(Status) == &apos;Re-Work&apos;,ISBLANK( Re_Work_Details__c))</errorConditionFormula>
+    <errorDisplayField>Re_Work_Details__c</errorDisplayField>
+    <errorMessage>Please provide a Re-work Details when the Status is set to &apos;Re-Work&apos;</errorMessage>
+</ValidationRule>

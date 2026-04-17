@@ -6,7 +6,7 @@
  * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 @RestResource(urlMapping = '/createSubscription/*')
-global with sharing class RSASubscriptionCreationAPI {
+global without sharing class RSASubscriptionCreationAPI {
     @HttpPost
     global static void createSubscription(){
          RestRequest req = RestContext.request;

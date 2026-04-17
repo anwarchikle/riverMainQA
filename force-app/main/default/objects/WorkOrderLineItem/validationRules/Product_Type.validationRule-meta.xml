@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Type</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(ISPICKVAL(PricebookEntry.Product2.Type__c, &quot;Parts&quot;)) &amp;&amp; 
+NOT(ISPICKVAL(PricebookEntry.Product2.Type__c, &quot;Accessories&quot;))</errorConditionFormula>
+    <errorDisplayField>PricebookEntryId</errorDisplayField>
+    <errorMessage>Don&apos;t Choose the product with the type &apos;Accessories&apos; or &apos;Parts.&apos;</errorMessage>
+</ValidationRule>

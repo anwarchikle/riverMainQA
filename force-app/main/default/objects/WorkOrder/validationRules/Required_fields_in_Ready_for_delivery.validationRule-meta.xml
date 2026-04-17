@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_fields_in_Ready_for_delivery</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status, &quot;Ready for Delivery&quot;),
+ISCHANGED(Status),
+OR(
+NOT(ISPICKVAL(PRIORVALUE(Status), &quot;In Progress&quot;)),
+ISBLANK(RR_Customer_Suggestions__c),
+ISBLANK(RR_Technician__c),
+ISPICKVAL(RR_Check_all_requested_work_completed__c, &quot;&quot;),
+ISPICKVAL(RR_Pending_Field_Fix__c, &quot;&quot;),
+ISPICKVAL(RR_Status_of_Side_Stand_switch_in_parked__c, &quot;&quot;),
+ISPICKVAL(RR_Electrical_Component_Functioning__c, &quot;&quot;),
+ISPICKVAL(RR_Check_for_outstanding_Fault_Codes__c, &quot;&quot;),
+ISPICKVAL(RR_Washing_Polishing__c, &quot;&quot;),
+NOT(RR_SOC_Level__c),
+NOT(RR_Brake_Play__c),
+NOT(RR_Front_Axle_Nut__c),
+NOT(RR_Tyre_Pressure__c),
+NOT(RR_GUI_Checks__c),
+NOT(RR_Tyre_Condition__c),
+NOT(RR_Socket_Cover_Opening__c),
+NOT(RR_Tank_Badge__c),
+NOT(RR_Suspnsion_Play__c),
+NOT(RR_Fork_Seal__c),
+NOT(RR_Brake_Oil_Level__c),
+NOT(RR_Rear_Axle_Nut__c),
+NOT(RR_Brake_Pads__c),
+NOT(RR_Steering_Top_Nut__c),
+NOT(RR_Brake_Sponginess__c),
+ISBLANK(RR_Customer_Rating__c),
+ISBLANK(RR_Customer_Suggestions__c),
+RecordType.Name != &apos;Vehicle PDI&apos;
+)
+)</errorConditionFormula>
+    <errorMessage>Please ensure all sections, including Technician, checkpoints, FI Section and Customer Feedback are completed  and prior status was In Progress to proceed</errorMessage>
+</ValidationRule>

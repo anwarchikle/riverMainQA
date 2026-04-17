@@ -1,0 +1,24 @@
+Dear Team,
+
+This is to inform you that a new case has been successfully created in the system.
+
+Case Number: {!Case.CaseNumber}
+Case Subject: {!Case.Subject__c}
+Query Raised: {!Case.Description}
+Customer Name: {!Case.Account}
+Customer Phone: {!Case.Subject}
+
+Please review the case at your earliest convenience.
+
+
+
+Regards,
+Team River
+
+River Mobility Private Limited
+No. 25/3, KIADB EPIP Zone
+Hoodi Road, Seetharampalya
+Bengaluru, Bengaluru Urban
+Karnataka, 560048
+Email: support@rideriver.com
+Customer Care No - 9731158443

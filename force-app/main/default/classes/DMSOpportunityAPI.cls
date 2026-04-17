@@ -23,7 +23,7 @@ global with sharing class DMSOpportunityAPI {
 
     global class Address {
         public String countryCode;
-        public String stateCode;
+        public String stateName;
         public String pinCode;
     }
 
@@ -152,9 +152,9 @@ global with sharing class DMSOpportunityAPI {
                 
                 opp = oppList[0];
                 
-                opp.Name = 'DMS - ' + req.dmsOpportunityId;
+                opp.Name = req.customer.firstName + ' ' + req.customer.lastName;
                 opp.AccountId = acc.Id;
-                opp.StageName = 'Prospecting';
+                opp.StageName = 'New';
                 opp.CloseDate = Date.today().addDays(30);
                 opp.LeadSource = req.lead.primarySourceCode;
                 opp.Lead_Secondary_Source__c = req.lead.secondarySourceCode;
@@ -164,9 +164,9 @@ global with sharing class DMSOpportunityAPI {
             } else {
                 
                 opp = new Opportunity();
-                opp.Name = 'DMS - ' + req.dmsOpportunityId;
+                opp.Name = req.customer.firstName + ' ' + req.customer.lastName;
                 opp.AccountId = acc.Id;
-                opp.StageName = 'Prospecting';
+                opp.StageName = 'New';
                 opp.CloseDate = Date.today().addDays(30);
                 opp.DMS_Opportunity_Id__c = req.dmsOpportunityId;
                 opp.LeadSource = req.lead.primarySourceCode;

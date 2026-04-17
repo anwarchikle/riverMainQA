@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Job_Type__c</fullName>
+    <label>Job Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Paid Service</fullName>
+                <default>true</default>
+                <label>Paid Service</label>
+            </value>
+            <value>
+                <fullName>Running Repairs</fullName>
+                <default>false</default>
+                <label>Running Repairs</label>
+            </value>
+            <value>
+                <fullName>Warranty</fullName>
+                <default>false</default>
+                <label>Warranty</label>
+            </value>
+            <value>
+                <fullName>Accidental</fullName>
+                <default>false</default>
+                <label>Accidental</label>
+            </value>
+            <value>
+                <fullName>Periodic maintenance</fullName>
+                <default>false</default>
+                <label>Periodic maintenance</label>
+            </value>
+            <value>
+                <fullName>PDI</fullName>
+                <default>false</default>
+                <label>PDI</label>
+            </value>
+            <value>
+                <fullName>Insurance</fullName>
+                <default>false</default>
+                <label>Insurance</label>
+            </value>
+            <value>
+                <fullName>VAS Purchase</fullName>
+                <default>false</default>
+                <label>VAS Purchase</label>
+            </value>
+            <value>
+                <fullName>Scheduled Service</fullName>
+                <default>false</default>
+                <label>Scheduled Service</label>
+            </value>
+            <value>
+                <fullName>Campaign</fullName>
+                <default>false</default>
+                <label>Campaign</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
