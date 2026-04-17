@@ -231,109 +231,9 @@ public class NewOrderTriggerHandler {
         }
     }
     
-    /*public static void sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(List<Order> newList,Map<Id, Order> oldMap) {
-try {
-
-List<ContentVersion> listOfContentVersion = [SELECT Id, Title, VersionData FROM ContentVersion WHERE Title IN (
-'River-Indie- RSA -Terms and Conditions (2)',
-'River-20250924-Indie-UserManual-V3 (2) (2)',
-'River Indie - Warranty Terms & Conditions',
-'Extended Warranty- Terms & Conditions-River Indie (2)') AND IsLatest = true];
-
-OrgWideEmailAddress[] orgWideEmail = [SELECT Id FROM OrgWideEmailAddress WHERE Address = 'support@rideriver.com' LIMIT 1];//added by Aniket on 04/02/2026 
-
-List<Messaging.EmailFileAttachment> emailAttachments = new List<Messaging.EmailFileAttachment>();
-List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
-set<Id> setOfAccountIds = new set<Id>();
-set<Id> setOfOrderIds = new set<Id>();
-for(Order ord : newList){
-if(ord.AccountId != null ){
-setOfAccountIds.add(ord.AccountId);
-setOfOrderIds.add(ord.Id);
-}
-}
-
-if(!setOfAccountIds.isEmpty()){
-Map<Id,Account> mapOfAccount = new Map<Id,Account>([Select Id,Email__c from Account where Id IN: setOfAccountIds]);
-List<OrderItem> listOfOrderProducts = [Select Id,Product2.productCode,OrderId from OrderItem Where OrderId IN:setOfOrderIds ];
-
-Map<Id,List<OrderItem>> mapOfOrderItem = new Map<Id,List<OrderItem>>();
-for(OrderItem oiRec : listOfOrderProducts){
-if(!mapOfOrderItem.ContainsKey(oiRec.OrderId)){
-mapOfOrderItem.put(oiRec.OrderId, new List<OrderItem>());
-}else{
-if(oiRec.Product2.productCode.startsWith('RV-EW')){
-mapOfOrderItem.get(oiRec.OrderId).add(oiRec);
-}
-}
-}
-
-for (ContentVersion cv : listOfContentVersion) {
-Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
-efa.setFileName(cv.Title + '.pdf');
-efa.setBody(cv.VersionData);
-emailAttachments.add(efa);
-}
-
-for (Order ord : newList) {
-
-if (ord.Status == 'Vehicle Delivered' && ord.RecordTypeId == vehicleRecordTypeId && oldMap.get(ord.Id).Status != ord.Status && ord.AccountId != null) {
-Account acc = mapOfAccount.get(ord.AccountId);
-
-if (String.isBlank(acc.Email__c)) {
-continue;
-}
-
-Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-
-mail.setToAddresses(new List<String>{ acc.Email__c });
-mail.setSubject('Your Vehicle Has Been Delivered');
-mail.setPlainTextBody(
-'Dear Customer,\n\n' +
-'Congratulations! Your vehicle has been successfully delivered.\n\n' +
-'Please find attached important documents for your reference.\n\n' +
-'Thank you for choosing River.\n\n' +
-'Regards,\nRiver Team'
-);
-mail.setOrgWideEmailAddressId(orgWideEmail[0].Id);
-
-if(!mapOfOrderItem.isEmpty()){
-List<OrderItem> ordItemList = mapOfOrderItem.get(ord.Id);
-if (ordItemList == null || ordItemList.isEmpty()) {
-List<Messaging.EmailFileAttachment> tempList = new List<Messaging.EmailFileAttachment>();
-for (Messaging.EmailFileAttachment efa : emailAttachments) {
-if (efa.getFileName() != 'River Indie - Warranty Terms & Conditions.pdf') {
-tempList.add(efa);
-}
-}
-mail.setFileAttachments(tempList);
-}else{
-mail.setFileAttachments(emailAttachments);
-}
-}
-emails.add(mail);
-}
-}
-}
-
-if (!emails.isEmpty()) {
-Messaging.sendEmail(emails);
-}
-
-} catch (Exception e) {
-System.debug(
-'Error message ====> ' + e.getMessage() +
-' at line number ====> ' + e.getLineNumber()
-);
-}
-}*/
-    
     public static void sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(List<Order> newList,Map<Id, Order> oldMap) {
         try {
             
-            /* -----------------------------
-Fetch Content Versions
-------------------------------*/
             List<ContentVersion> listOfContentVersion = [
                 SELECT Id, Title, VersionData
                 FROM ContentVersion
@@ -348,9 +248,6 @@ Fetch Content Versions
             
             System.debug('listOfContentVersion==>'+listOfContentVersion);
             
-            /* -----------------------------
-Org Wide Email
-------------------------------*/
             OrgWideEmailAddress[] orgWideEmail = [
                 SELECT Id
                 FROM OrgWideEmailAddress
@@ -360,9 +257,6 @@ Org Wide Email
             
             System.debug('orgWideEmail===>'+orgWideEmail);
             
-            /* -----------------------------
-Collect Account & Order IDs
-------------------------------*/
             Set<Id> accountIds = new Set<Id>();
             Set<Id> orderIds   = new Set<Id>();
             
@@ -375,22 +269,13 @@ Collect Account & Order IDs
             
             if (accountIds.isEmpty()) return;
             
-            /* -----------------------------
-Fetch Accounts
-------------------------------*/
             Map<Id, Account> accountMap = new Map<Id, Account>(
                 [SELECT Id, Email__c FROM Account WHERE Id IN :accountIds]
             );
             
-            /* -----------------------------
-Fetch Order Items
-------------------------------*/
             List<OrderItem> orderItems = [SELECT Id, Product2.ProductCode, Product2.Name, OrderId FROM OrderItem WHERE OrderId IN :orderIds];
             System.debug('orderItems==>'+orderItems);
             
-            /* -----------------------------
-Map Order → Product Codes
-------------------------------*/
             Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
             Map<Id, Set<String>> orderToProductNames = new Map<Id, Set<String>>();
             
@@ -411,10 +296,6 @@ Map Order → Product Codes
                 }
             }
             
-            
-            /* -----------------------------
-Prepare Attachments
-------------------------------*/
             Messaging.EmailFileAttachment rsaAttachment;
             Messaging.EmailFileAttachment ewAttachment;
             List<Messaging.EmailFileAttachment> commonAttachments = new List<Messaging.EmailFileAttachment>();
@@ -436,9 +317,6 @@ Prepare Attachments
                 }
             }
             
-            /* -----------------------------
-Build & Send Emails
-------------------------------*/
             List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
             
             for (Order ord : newList) {
@@ -460,9 +338,6 @@ Build & Send Emails
                     );
                     mail.setOrgWideEmailAddressId(orgWideEmail[0].Id);
                     
-                    /* -----------------------------
-Attachment Decision Logic
-------------------------------*/
                     List<Messaging.EmailFileAttachment> finalAttachments =
                         new List<Messaging.EmailFileAttachment>();
                     finalAttachments.addAll(commonAttachments);
@@ -507,7 +382,6 @@ Attachment Decision Logic
             );
         }
     }
-    
     
     public static void updateOrderAddressFromAccount(List<Order> newList){
         try{
@@ -701,22 +575,55 @@ Attachment Decision Logic
     public static void sendEamilToCustomerOnRTORegistration(List<Order> orderList, Map<Id, Order> oldMap) {
         try {
             List<Messaging.SingleEmailMessage> emailList = new List<Messaging.SingleEmailMessage>();
+            Map<Id, Order> orderMapToUpdate = new Map<Id, Order>();
             
-            EmailTemplate emailTemp = [SELECT Id, Subject, Body FROM EmailTemplate WHERE DeveloperName = 'Battery_care_tips_for_your_Indie' LIMIT 1];
+            EmailTemplate emailTemp = [
+                SELECT Id, Subject, Body 
+                FROM EmailTemplate 
+                WHERE DeveloperName = 'Battery_care_tips_for_your_Indie' 
+                LIMIT 1
+            ];
+
+            OrgWideEmailAddress[] orgWideEmail = [
+                                                    SELECT Id
+                                                    FROM OrgWideEmailAddress
+                                                    WHERE Address = 'support@rideriver.com'
+                                                    LIMIT 1
+                                                ];
             
             Set<Id> setOfAccountIds = new Set<Id>();
+            Map<Id, Id> accountToOrderMap = new Map<Id, Id>();
             
             for (Order ord : orderList) {
-                if (ord.Status == 'RTO Registration' && oldMap.get(ord.Id).Status != ord.Status && ord.RecordTypeId == vehicleRecordTypeId && ord.AccountId != null) {
-                        setOfAccountIds.add(ord.AccountId);
-                    }
+                
+                Order oldOrd = oldMap.get(ord.Id);
+
+                if (
+                    ord.Status == 'RTO Registration' &&
+                    ord.Battery_Email__c == false &&
+                    oldOrd.Status != ord.Status &&
+                    ord.RecordTypeId == vehicleRecordTypeId &&
+                    ord.AccountId != null
+                ) {
+                    setOfAccountIds.add(ord.AccountId);
+                    accountToOrderMap.put(ord.AccountId, ord.Id);
+                }
             }
             
             if (setOfAccountIds.isEmpty()) return;
             
-            List<Account> listOfAccount = [SELECT Id, Name, Email__c FROM Account WHERE Id IN :setOfAccountIds];
+            List<Account> listOfAccount = [
+                SELECT Id, Name, Email__c 
+                FROM Account 
+                WHERE Id IN :setOfAccountIds
+            ];
             
-            List<Attachment> templateAttachments = [SELECT Id, Name, Body FROM Attachment WHERE ParentId = :emailTemp.Id];
+            List<Attachment> templateAttachments = [
+                SELECT Id, Name, Body 
+                FROM Attachment 
+                WHERE ParentId = :emailTemp.Id
+            ];
+            
             List<Messaging.EmailFileAttachment> fileAttachments = new List<Messaging.EmailFileAttachment>();
             
             for (Attachment att : templateAttachments) {
@@ -729,18 +636,42 @@ Attachment Decision Logic
             for (Account acc : listOfAccount) {
                 
                 if (String.isBlank(acc.Email__c)) continue;
+                
                 Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+                
                 String body = emailTemp.Body.replace('{Customer Name}', acc.Name);
+                
                 mail.setToAddresses(new List<String>{acc.Email__c});
                 mail.setSubject(emailTemp.Subject);
                 mail.setPlainTextBody(body);
+
+                if (!orgWideEmail.isEmpty()) {
+                    mail.setOrgWideEmailAddressId(orgWideEmail[0].Id);
+                }
+                
                 if (!fileAttachments.isEmpty()) {
                     mail.setFileAttachments(fileAttachments);
                 }
+                
                 emailList.add(mail);
+
+                if (accountToOrderMap.containsKey(acc.Id)) {
+                    orderMapToUpdate.put(
+                        accountToOrderMap.get(acc.Id),
+                        new Order(
+                            Id = accountToOrderMap.get(acc.Id),
+                            Battery_Email__c = true
+                        )
+                    );
+                }
             }
+            
             if (!emailList.isEmpty()) {
                 Messaging.sendEmail(emailList);
+            }
+
+            if (!orderMapToUpdate.isEmpty()) {
+                update orderMapToUpdate.values();
             }
             
         } catch (Exception e) {

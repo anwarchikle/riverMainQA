@@ -11,7 +11,7 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         System.debug('Inside Order Insert or Updadte Trigger');
         OrderTriggerHandler.maintainOrderCounter(Trigger.new);
         NewOrderTriggerHandler.updateCityOnOrderFromPrefferedSeller(Trigger.new, Trigger.oldMap);
-        
+        System.debug('Inside Order Insert or Updadte Trigger');
     }
     
     if (Trigger.isBefore && Trigger.isInsert) {
@@ -40,6 +40,8 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoRTORegVehicleOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoInvoiceGenerationOTCOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.sendEamilToCustomerOnRTORegistration(Trigger.new, Trigger.oldMap);
+        NewOrderTriggerHandler.updateVehicleOwnerOnStatusReadyForDelivery(Trigger.new, Trigger.oldMap);
+        
         
         // OrderTriggerHandler.sendPDFAfterRTO(Trigger.new,Trigger.oldMap);
         

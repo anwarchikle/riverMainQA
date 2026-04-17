@@ -11,6 +11,7 @@ trigger OrderItemTrigger on OrderItem (before insert, after insert, after delete
         //  OrderItemTriggerHandler.calculateRollupValues(Trigger.new);
         OrderItemTriggerHandler.preventAddingOrderItemForInvoicedOrders(Trigger.new);
         ValidationOfEWForVehicleOrder.preventEWForCertainCriteria(Trigger.new);
+        OrderItemTriggerHandler.updateOrderStatusIfNewOrderItemRecordIsInserted(Trigger.new);
     }
     
     if (Trigger.isBefore && Trigger.IsUpdate) {
@@ -24,6 +25,7 @@ trigger OrderItemTrigger on OrderItem (before insert, after insert, after delete
             OrderItemTriggerHandler.createProductOnWebsite(Trigger.new);//added by Aniket on 14/05/2025
         }
         OrderInventoryManagementHandler.manageInventory(Trigger.new);//added by Aniket on 13/08/2025     
+        
         
     }
     if (Trigger.isAfter && Trigger.isDelete) {
