@@ -88,15 +88,11 @@ public without sharing class OrderPaymentTriggerHandler {
                         orderObj.Id = order.Id;
                         orderObj.Payment_Status__c = 'Completed';
                         If(order.Assigned_Vehicle__c != null || (!itemTypes.contains('Vehicle'))){
-                            
-                            OrderObj.Status = 'Pre Invoice';
-                        	
+                            //updated the status value for validation payment must be completed before moving to Allotment In process
+                            OrderObj.Status = 'Payment Pending';
                         }else{
-                            
                             //OrderObj.Status = 'Allotment in Process';
                         }
-                        
-                        
                         orderToUpate.add(orderObj);
                     }else{
                         orderObj.Id = order.Id;
@@ -116,7 +112,7 @@ public without sharing class OrderPaymentTriggerHandler {
         }
         system.debug('updated Orders are>>'+orderToUpate);
                
-        //Database.update(orderToUpate,false);
+        Database.update(orderToUpate,false);
         System.debug('Updated Orders Are From OrderPaymentTriggerHandler===>'+orderToUpate);
         
     }

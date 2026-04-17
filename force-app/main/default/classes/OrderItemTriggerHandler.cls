@@ -464,6 +464,37 @@ public class OrderItemTriggerHandler {
         }
         
     }
+
+    public static void updateOrderStatusIfNewOrderItemRecordIsInserted(List<OrderItem> orderItemList) {
+        try {
+            Set<Id> orderIds = new Set<Id>();
+
+            for (OrderItem oi : orderItemList) {
+                if (oi.OrderId != null) {
+                    orderIds.add(oi.OrderId);
+                }
+            }
+
+            if (orderIds.isEmpty()) return;
+
+            List<Order> ordersToUpdate = new List<Order>();
+
+            for (Order ord : [SELECT Id, Status FROM Order WHERE Id IN :orderIds]) {
+                if (ord.Status != 'Payment Pending') {
+                    ord.Status = 'Payment Pending';
+                    ordersToUpdate.add(ord);
+                }
+            }
+
+            if (!ordersToUpdate.isEmpty()) {
+                update ordersToUpdate;
+            }
+
+        } catch (Exception e) {
+            System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
+        }
+    }
+
     public static void methodToCoverTest(){
         Integer i=0;
         i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;
