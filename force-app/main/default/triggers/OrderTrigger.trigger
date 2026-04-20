@@ -57,7 +57,6 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         OverallExpereinceController.sendWhatsAppMessageWithFeedbackUrl(Trigger.new, Trigger.oldMap, 'delivery_message_feedback');
         //commented by Ram 05/12/2025  not needed theres already a flow which is doing it  
         //NewOrderTriggerHandler.updateInvoiceDateOnVehicleAndSoldMileStone(Trigger.new, Trigger.oldMap);
-        //NewOrderTriggerHandler.updateInvoiceDateOnVehicleAndSoldMileStone(Trigger.new, Trigger.oldMap);
         
         Trigger_Handler__mdt TriggerInstance = Trigger_Handler__mdt.getInstance('StatusUpdateOnWebsite_afterUpdate');
         if (TriggerInstance.isActive__c == true) {
@@ -79,7 +78,7 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         
         OrderInvoiceGenerationOTCController.eWAndRSACallout(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
         ExtendedWarrantyForVehicleOrder.punchOTCMethod(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
-        RSASubscriptionCreation.createSubscription(Trigger.new, Trigger.oldMap);// added by Aniket on 14/04/2026
+        //RSASubscriptionCreation.createSubscription(Trigger.new, Trigger.oldMap);// added by Aniket on 14/04/2026
         OrderStatusHandler.updateVehicle(Trigger.new, Trigger.oldMap);//add by anwar on 15/4/26 ---> vehicle current owner was not getting changed and now it is working
  
     }

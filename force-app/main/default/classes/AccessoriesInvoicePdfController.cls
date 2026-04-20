@@ -6,7 +6,6 @@ public class AccessoriesInvoicePdfController {
     Public string invoiceId{get;set;}
     Public Contact contact{get;set;}
     Public string DealerName{get;set;}
-     Public string test{get;set;}
     public Company_Details__mdt compDetails{ get;set; }
     Public string state{get;set;}
     Public Decimal calcValue { get; set; }
@@ -57,6 +56,7 @@ public class AccessoriesInvoicePdfController {
     public String getFormattedAccountBillingStreet() {
         return order.Account.BillingStreet != null ? order.Account.BillingStreet.replace('\n', '<br/>') : '';
     }
+    
     public String getFormattedIRN() {
         if (order.IRN_No__c != null) {
             Integer midPoint = Math.ceil(order.IRN_No__c.length() / 2).intValue();
@@ -89,7 +89,7 @@ public class AccessoriesInvoicePdfController {
                     Dealer__r.CIN__c, Dealer__r.RR_Customer_Care_Email__c, Dealer__r.RR_Customer_HelpLine_Number__c, Dealer__r.Email__c,  Dealer__r.GSTIN_Number__c,  Dealer__r.Phone,
                     Dealer__r.Beneficiary_Name__c, Dealer__r.Account_Number__c, Dealer__r.Bank_Name__c, Dealer__r.Swift_Code__c, Dealer__r.IFSC__c, Dealer__r.PAN_Number__c,
                     IRN_No__c,Account.GSTIN_Number__c, Dealer__r.Store_Type__c  FROM Order  WHERE Id=:orderId ]; 
-            System.debug('test');
+            
             if (order.Dealer__r.Store_Type__c != null) {
                 if (order.Dealer__r.Store_Type__c == 'DODO') {
                     storeType = 'DODO';
