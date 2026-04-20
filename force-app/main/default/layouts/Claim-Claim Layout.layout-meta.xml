@@ -189,6 +189,12 @@
         <relatedList>ClaimCoverages</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>ParticipantAccount</fields>
+        <fields>ParticipantContact</fields>
+        <relatedList>ClaimParticipants</relatedList>
+    </relatedLists>
+    <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <relatedLists>

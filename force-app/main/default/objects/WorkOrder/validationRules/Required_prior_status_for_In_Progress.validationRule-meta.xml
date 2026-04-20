@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_prior_status_for_In_Progress</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;In Progress&quot;),ISCHANGED(Status),
+    NOT(
+        OR(
+            ISPICKVAL(PRIORVALUE(Status), &quot;Re-Work&quot;),
+            ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
+            ISPICKVAL(PRIORVALUE(Status), &quot;New&quot;)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Status cannot be set to In Progress unless the prior status was Re-Work, On Hold or New.</errorMessage>
+</ValidationRule>

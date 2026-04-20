@@ -38,8 +38,8 @@
         <permissionSet>Lead_and_Order_View_access</permissionSet>
         <profile>Partner Community User Custom</profile>
         <profile>Admin</profile>
-        <profile>Partner Community User</profile>
-        <profile>Partner Community Login User</profile>
+        <profile>partner community user</profile>
+        <profile>partner community login user</profile>
         <profile>Sales Manager %28Partner%29</profile>
         <profile>Tele%2FCRE</profile>
         <profile>Service Advisor DMS</profile>

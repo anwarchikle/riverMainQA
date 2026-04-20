@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>required_prior_status_for_Re_work</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Re-Work&quot;), ISCHANGED(Status), 
+    NOT(
+        
+            ISPICKVAL(PRIORVALUE(Status), &quot;Ready for Delivery&quot;) 
+    )
+)</errorConditionFormula>
+    <errorMessage>You can assign to Re-work  only from Ready for Delivery</errorMessage>
+</ValidationRule>

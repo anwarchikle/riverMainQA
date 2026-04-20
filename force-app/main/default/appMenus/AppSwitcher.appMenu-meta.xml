@@ -93,6 +93,10 @@
         <type>CustomApplication</type>
     </appMenuItems>
     <appMenuItems>
+        <name>standard__BranchManagementConsole</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
         <name>Chatter_Desktop</name>
         <type>ConnectedApp</type>
     </appMenuItems>
@@ -290,6 +294,10 @@
     </appMenuItems>
     <appMenuItems>
         <name>MainQA_Website</name>
+        <type>ExternalClientApplication</type>
+    </appMenuItems>
+    <appMenuItems>
+        <name>Mulesoft_to_Salesforce_Connected_APP</name>
         <type>ExternalClientApplication</type>
     </appMenuItems>
 </AppMenu>

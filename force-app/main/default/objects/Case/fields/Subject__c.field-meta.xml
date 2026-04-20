@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subject__c</fullName>
+    <label>Subject</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Parts concern</fullName>
+                <default>false</default>
+                <label>Parts concern</label>
+            </value>
+            <value>
+                <fullName>Accessories concern</fullName>
+                <default>false</default>
+                <label>Accessories concern</label>
+            </value>
+            <value>
+                <fullName>Price concern</fullName>
+                <default>false</default>
+                <label>Price concern</label>
+            </value>
+            <value>
+                <fullName>Product concern</fullName>
+                <default>false</default>
+                <label>Product concern</label>
+            </value>
+            <value>
+                <fullName>Customer Handling concern</fullName>
+                <default>false</default>
+                <label>Customer Handling concern</label>
+            </value>
+            <value>
+                <fullName>Amenities concern</fullName>
+                <default>false</default>
+                <label>Amenities concern</label>
+            </value>
+            <value>
+                <fullName>Service Quality concern</fullName>
+                <default>false</default>
+                <label>Service Quality concern</label>
+            </value>
+            <value>
+                <fullName>General Query</fullName>
+                <default>false</default>
+                <label>General Query</label>
+            </value>
+            <value>
+                <fullName>Service Request</fullName>
+                <default>false</default>
+                <label>Service Request</label>
+            </value>
+            <value>
+                <fullName>App Concerns</fullName>
+                <default>false</default>
+                <label>App Concerns</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

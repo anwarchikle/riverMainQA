@@ -86,6 +86,14 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>hideNewActionPlanQuickAction</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>useCmpForLifeEventTimeline</name>
+                    <value>false</value>
+                </componentInstanceProperties>
                 <componentName>builder_industries_insurance:lifeEvents</componentName>
                 <identifier>builder_industries_insurance_lifeEvents</identifier>
             </componentInstance>
@@ -276,8 +284,18 @@
         </itemInstances>
         <itemInstances>
             <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Phone__c</fieldItem>
                 <identifier>RecordPhone__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.RSA_Certificate__c</fieldItem>
+                <identifier>RecordRSA_Certificate__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-0fa63349-a75e-419a-8895-fd73a15bb8b4</name>

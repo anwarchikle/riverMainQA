@@ -459,6 +459,11 @@
             <field>Phone__c</field>
             <table>Vehicle</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Certificate__c</field>
+            <table>Vehicle</table>
+        </columns>
         <masterLabel>Vehicles</masterLabel>
     </sections>
     <sections>
@@ -1215,6 +1220,16 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Delete__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Battery_Email__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Subscription_Creation_Status__c</field>
             <table>Vehicle.Orders__r</table>
         </columns>
         <masterLabel>Orders</masterLabel>

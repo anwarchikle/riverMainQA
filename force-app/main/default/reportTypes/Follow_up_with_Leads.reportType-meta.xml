@@ -560,6 +560,21 @@
             <field>Adset_id__c</field>
             <table>Lead</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>IVR_triggered__c</field>
+            <table>Lead</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>IVR_Repsonse__c</field>
+            <table>Lead</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Converted_Date__c</field>
+            <table>Lead</table>
+        </columns>
         <masterLabel>Leads</masterLabel>
     </sections>
     <sections>
@@ -686,6 +701,16 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Opportunity__c</field>
+            <table>Lead.Follow_Ups__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_followup__c</field>
+            <table>Lead.Follow_Ups__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Description__c</field>
             <table>Lead.Follow_Ups__r</table>
         </columns>
         <masterLabel>Follow Ups</masterLabel>

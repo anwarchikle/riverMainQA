@@ -140,6 +140,16 @@
                 <default>false</default>
                 <label>Lucep</label>
             </value>
+            <value>
+                <fullName>IVR</fullName>
+                <default>false</default>
+                <label>IVR</label>
+            </value>
+            <value>
+                <fullName>IVR WhatsApp</fullName>
+                <default>false</default>
+                <label>IVR WhatsApp</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

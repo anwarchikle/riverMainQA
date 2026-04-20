@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date_Should_Not_In_Past</fullName>
+    <active>false</active>
+    <description>The Start Date Should Not In Past It Should Be In Current Time.</description>
+    <errorConditionFormula>AND(
+  
+    OR(ISBLANK(PRIORVALUE(StartDate)),  ISCHANGED(StartDate) ),
+    StartDate &lt;= NOW()
+  
+)</errorConditionFormula>
+    <errorDisplayField>StartDate</errorDisplayField>
+    <errorMessage>The Start Date Should Not In Past It Should Be In Current Time.</errorMessage>
+</ValidationRule>

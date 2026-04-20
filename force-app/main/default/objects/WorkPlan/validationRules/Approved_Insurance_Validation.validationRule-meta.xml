@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Insurance_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(
+    Approved_Insurance__c &gt; 1,
+    Approved_Insurance__c &lt; 0
+)</errorConditionFormula>
+    <errorMessage>Approved Insurance cannot be greater than 100 and less than 0 - Validation Rule</errorMessage>
+</ValidationRule>

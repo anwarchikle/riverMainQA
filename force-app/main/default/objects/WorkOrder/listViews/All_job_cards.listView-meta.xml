@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_job_cards</fullName>
+    <columns>StartDate</columns>
+    <columns>Name</columns>
+    <columns>Account</columns>
+    <columns>Dealer_Contact__c</columns>
+    <columns>Vehicle_Registration_Number__c</columns>
+    <columns>Status</columns>
+    <columns>Service_Center__c</columns>
+    <columns>EndDate</columns>
+    <columns>Labour_Charge__c</columns>
+    <columns>CreatedDate</columns>
+    <columns>Vehicle_Identification_Number__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Job Cards</label>
+</ListView>

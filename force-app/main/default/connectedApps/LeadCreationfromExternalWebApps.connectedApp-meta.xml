@@ -3,13 +3,13 @@
     <contactEmail>prathap@rideriver.com</contactEmail>
     <label>LeadCreationfromExternalWebApps</label>
     <oauthConfig>
-        <callbackUrl>https://login.salesforce.com/services/oauth2/success</callbackUrl>
+        <callbackUrl>https://test.salesforce.com/services/oauth2/success</callbackUrl>
         <consumerKey>3MVG9D6vJTURvMyuFsT602v5noexMfUrm7LZg1B8KFD1J0F_lhmC2LrEptcn5sAwOipkLrFsX0_Spwf3gzg2z</consumerKey>
         <isAdminApproved>false</isAdminApproved>
         <isClientCredentialEnabled>false</isClientCredentialEnabled>
-        <isCodeCredentialEnabled>false</isCodeCredentialEnabled>
+        <isCodeCredentialEnabled>true</isCodeCredentialEnabled>
         <isCodeCredentialPostOnly>false</isCodeCredentialPostOnly>
-        <isConsumerSecretOptional>false</isConsumerSecretOptional>
+        <isConsumerSecretOptional>true</isConsumerSecretOptional>
         <isIntrospectAllTokens>false</isIntrospectAllTokens>
         <isNamedUserJwtEnabled>false</isNamedUserJwtEnabled>
         <isPkceRequired>false</isPkceRequired>

@@ -247,6 +247,24 @@
                 <identifier>RecordAdset_id__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.IVR_triggered__c</fieldItem>
+                <identifier>RecordIVR_triggered__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.IVR_Repsonse__c</fieldItem>
+                <identifier>RecordIVR_Repsonse__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Converted_Date__c</fieldItem>
+                <identifier>RecordConverted_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-272a5ac2-ac74-4b13-8873-c0a89a800d30</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Status_of_Side_Stand_switch_in_parked__c</fullName>
+    <inlineHelpText>Status of Side Stand switch in parked condition.</inlineHelpText>
+    <label>Status of Side Stand switch in parked co</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>RR_Status</valueSetName>
+    </valueSet>
+</CustomField>

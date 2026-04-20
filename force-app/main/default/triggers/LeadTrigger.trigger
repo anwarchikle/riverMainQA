@@ -10,7 +10,9 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         //LeadTriggerHandler.callQueableMethodForNewLead(Trigger.new);commented by Aniket
         String ApexClass = System.label.ApexClass;
         if(ApexClass == 'true'){
+            //Commented this code on 8/4/26 sachethana asked to send all the lead to HQ Queue on Insert
             LeadTriggerHandler.checkLeadStatus(trigger.new); 
+            
             //LeadTriggerHandler.LeadDuplicationLogic(trigger.new); 05/03/2026
             //LeadTriggerHandler.createTestRideIftheCreateTestRideCheckboxIsTicked(trigger.new); 
             //LeadTriggerHandler.convertLeadOnConversionIfTheBookRideIsChecked(trigger.new);
@@ -26,7 +28,10 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
             FeedbackResponseController.generateFeedbackUrl(Trigger.new, Trigger.oldMap);
             FeedbackResponseController.sendWhatsAppMessageWithFeedbackUrl(Trigger.new, Trigger.oldMap);    
         }
-        
+        if(LeadTriggerHandler.isFirstTime == true){
+            LeadTriggerHandler.isFirstTime = false;
+            LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);
+        }
     }
     if(Trigger.isBefore && Trigger.isUpdate){
         System.debug('Lead Trigger Before Update');
@@ -42,5 +47,6 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         LeadTriggerHandler.phoneNumberValidation(Trigger.new);
         LeadTriggerHandler.updateLeadSourceForDMSUser(trigger.new,trigger.oldMap);
         LeadTriggerHandler.pincodeIsMandatory(Trigger.new);
+        LeadTriggerHandler.sendAllTheLeadToQueue(Trigger.new);        
     }
 }

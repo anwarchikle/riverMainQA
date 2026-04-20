@@ -164,6 +164,12 @@
                 <identifier>RecordInvoice_Sequence_Service_Insurance__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.DMS_Customer_Id__c</fieldItem>
+                <identifier>RecordDMS_Customer_Id__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-e7585119-d910-4e4f-9294-55ea6fb6762a</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Same_State__c</fullName>
+    <formula>IF((Vehicle__r.CurrentOwner.BillingState ==  Service_Center__r.BillingState),true,false )</formula>
+    <label>Same State?</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Est_Delivery_Time_Not_In_Past</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+
+OR(ISBLANK(PRIORVALUE(RR_Estimated_Delivery_Time__c)), ISCHANGED(RR_Estimated_Delivery_Time__c) ),
+RR_Estimated_Delivery_Time__c &lt;= NOW()
+
+)</errorConditionFormula>
+    <errorDisplayField>RR_Estimated_Delivery_Time__c</errorDisplayField>
+    <errorMessage>Estimated Delivery Time Should not In Past Date</errorMessage>
+</ValidationRule>

@@ -231,6 +231,13 @@
         <relatedList>RelatedNoteList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>Account</fields>
+        <fields>ClaimReasonType</fields>
+        <fields>Status</fields>
+        <relatedList>Claim.Create_Batch__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <relatedList>RelatedFileList</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
