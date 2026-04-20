@@ -97,6 +97,18 @@
                 <identifier>RecordOpportunity__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.DMS_followup__c</fieldItem>
+                <identifier>RecordDMS_followup__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Description__c</fieldItem>
+                <identifier>RecordDescription__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-b5e85e40-451a-486a-b26f-1b3432da3579</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppGlobalOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <callbackUrl>https://rivermobilityprivatelimited2--mainqa.sandbox.lightning.force.com</callbackUrl>
+    <certificate>MIIDWzCCAkOgAwIBAgIINCZERlwEOFYwDQYJKoZIhvcNAQEMBQAwXDELMAkGA1UE
+BhMCSU4xCzAJBgNVBAgTAktBMRIwEAYDVQQHEwlCYW5nYWxvcmUxDTALBgNVBAoT
+BFV0aWwxDjAMBgNVBAsTBVJpdmVyMQ0wCwYDVQQDEwRVdGlsMB4XDTI2MDQxMDEz
+MjI0NloXDTM2MDQwNzEzMjI0NlowXDELMAkGA1UEBhMCSU4xCzAJBgNVBAgTAktB
+MRIwEAYDVQQHEwlCYW5nYWxvcmUxDTALBgNVBAoTBFV0aWwxDjAMBgNVBAsTBVJp
+dmVyMQ0wCwYDVQQDEwRVdGlsMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC
+AQEAuQU5hI8zyL0l4e7lHS7byq9fPQQfRbNfP9M2DBhhf+m2X4F0I5w3XDD5LhxJ
+w6+F4Zkh7nOvnQLcJlEnT9NT1Gqb+b71OUKq/uYggKbUDWUiHH0nnN2vqpIfLVhx
+jlDyw4LPS7XOesmxt9DPI9ZA7VWwhadgvyllqXbjiMFZNfPSlRvJb2gBH8MHSLW4
+gUtpBvbN5Ka/b1ov5ipGsMZ7+/LDh2yI8SmAOy+vzbk9rtCLedWZeG51WwmHQlhV
+fZAEmurC5mAxUED754VpU5jXwkZpIo+yTtqNKUtpqMGqVDgMZhmXMh1ijL0NhVYu
+9f07ZoXbCr1NfE/tt5qj1C0d8QIDAQABoyEwHzAdBgNVHQ4EFgQUtgaOFRXNypv5
+9FTw04dpnxXsP20wDQYJKoZIhvcNAQEMBQADggEBACIeUx0dw5TYVo/C1ThR+HlX
+X/w+kJRv67TI/KfcNXz0sYgO+vyZnbSuqyXbe/0Qr4E5YS8Ct/UVyGayICJIkqyJ
+rHjTFU72RF+Nl+FnCz1W0djcZKscyoJ6S7MSQGNNfzGh4CXZyx4HKtPcxBnX8TFp
+K2dApCzjfuPeSqInPT3c6MTCmhwLAYmMqO5e4N7FctjICmOEfVtHUnB6dYJbXiJ0
+dssjgS78HT5Lrfib3UraNs/EpoamY0+r0LLV4UmvpMnuqUo6+hk2leIPOXvGX0w8
+p/+79z0vw2XRabbIt5MtvYnLyP/uIpshNO7KRwDhBnFqWwNzkOcmXvfrCNCBLAU=</certificate>
+    <consumerKey>3MVG9D6vJTURvMyvbOmSZq_RBpqhOIZrHl_lot7KL9LYMV5yEkCG2xg3tDC3EWfRGh3cQ1dwboN2Qt8lXDc.9</consumerKey>
+    <externalClientApplication>Mulesoft_to_Salesforce_Connected_APP</externalClientApplication>
+    <isClientCredentialsFlowEnabled>false</isClientCredentialsFlowEnabled>
+    <isCodeCredFlowEnabled>false</isCodeCredFlowEnabled>
+    <isCodeCredPostOnly>false</isCodeCredPostOnly>
+    <isConsumerSecretOptional>false</isConsumerSecretOptional>
+    <isDeviceFlowEnabled>false</isDeviceFlowEnabled>
+    <isIntrospectAllTokens>false</isIntrospectAllTokens>
+    <isNamedUserJwtEnabled>false</isNamedUserJwtEnabled>
+    <isPkceRequired>true</isPkceRequired>
+    <isRefreshTokenRotationEnabled>false</isRefreshTokenRotationEnabled>
+    <isSecretRequiredForRefreshToken>true</isSecretRequiredForRefreshToken>
+    <isSecretRequiredForTokenExchange>true</isSecretRequiredForTokenExchange>
+    <isTokenExchangeEnabled>false</isTokenExchangeEnabled>
+    <label>Mulesoft_to_Salesforce_Connected_APP_glbloauth</label>
+    <shouldRotateConsumerKey>false</shouldRotateConsumerKey>
+    <shouldRotateConsumerSecret>false</shouldRotateConsumerSecret>
+</ExtlClntAppGlobalOauthSettings>

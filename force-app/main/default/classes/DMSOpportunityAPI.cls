@@ -42,11 +42,23 @@ global with sharing class DMSOpportunityAPI {
         public List<String> errorList;
         public Data data;
     }
-
+    
+    global class UpdateResponseWrapper {
+        public Boolean isSuccess;
+        public List<String> errorList;
+        public UpdateData data;
+    }
+    
+    
     global class Data {
         public String dmsOpportunityId;
         public Id sfAccountId;
         public Id sfContactId;
+        public Id sfOpportunityId;
+    }
+    
+    global class UpdateData {
+        public String dmsOpportunityId;
         public Id sfOpportunityId;
     }
 
@@ -189,6 +201,86 @@ global with sharing class DMSOpportunityAPI {
     
         }
         catch(Exception e) {
+    
+            response.isSuccess = false;
+            response.errorList.add(e.getMessage());
+        }
+    
+        return response;
+    }
+    
+    
+    @HttpPatch
+    global static UpdateResponseWrapper updateOpportunity() {
+    
+        UpdateResponseWrapper response = new UpdateResponseWrapper();
+        response.errorList = new List<String>();
+    
+        try {
+    
+            // 1. Parse request body
+            String requestBody = RestContext.request.requestBody.toString();
+            
+            System.debug('Request body -- '+requestBody);
+    
+            if (String.isBlank(requestBody)) {
+                response.isSuccess = false;
+                response.errorList.add('Request body cannot be empty');
+                return response;
+            }
+    
+            Map<String, Object> reqMap =
+                (Map<String, Object>) JSON.deserializeUntyped(requestBody);
+    
+            // 2. Get dmsOpportunityId from body
+            String dmsOppId = (String) reqMap.get('dmsOpportunityId');
+    
+            if (String.isBlank(dmsOppId)) {
+                response.isSuccess = false;
+                response.errorList.add('dmsOpportunityId is required');
+                return response;
+            }
+    
+            // 3. Fetch Opportunity
+            List<Opportunity> oppList = [
+                SELECT Id, StageName
+                FROM Opportunity
+                WHERE DMS_Opportunity_Id__c = :dmsOppId
+                LIMIT 1
+            ];
+    
+            if (oppList.isEmpty()) {
+                response.isSuccess = false;
+                response.errorList.add('Opportunity not found');
+                return response;
+            }
+    
+            Opportunity opp = oppList[0];
+            Boolean isUpdated = false;
+    
+            // 4. PATCH logic
+    
+            if (reqMap.containsKey('stage') && reqMap.get('stage') != null) {
+                opp.StageName = (String) reqMap.get('stage');
+                isUpdated = true;
+            }
+    
+            // 5. Avoid empty updates
+            if (!isUpdated) {
+                response.isSuccess = false;
+                response.errorList.add('No valid fields provided for update');
+                return response;
+            }
+    
+            update opp;
+    
+            // 6. Response
+            response.isSuccess = true;
+            response.data = new UpdateData();
+            response.data.dmsOpportunityId = dmsOppId;
+            response.data.sfOpportunityId = opp.Id;
+    
+        } catch (Exception e) {
     
             response.isSuccess = false;
             response.errorList.add(e.getMessage());

@@ -446,6 +446,18 @@
                 <identifier>RecordDelete__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Battery_Email__c</fieldItem>
+                <identifier>RecordBattery_Email__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.RSA_Subscription_Creation_Status__c</fieldItem>
+                <identifier>RecordRSA_Subscription_Creation_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-bd7b21a3-4622-42ae-9f3c-6a9ace814155</name>
         <type>Facet</type>
     </flexiPageRegions>

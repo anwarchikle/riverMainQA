@@ -838,6 +838,11 @@
             <field>Test_Drive_Completed_Date__c</field>
             <table>Lead.Test_Drives__r</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Test_Drive__c</field>
+            <table>Lead.Test_Drives__r</table>
+        </columns>
         <masterLabel>Test Drives</masterLabel>
     </sections>
 </ReportType>

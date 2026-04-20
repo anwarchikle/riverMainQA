@@ -13,6 +13,7 @@ import getFailureCodeUpdated from '@salesforce/apex/AddFailureCodeControllerNew.
 import checkTFRValidation from '@salesforce/apex/TFRManagement.checkTFRValidation';
 import LightningAlert from 'lightning/alert';
 import insertWorkOrderLineItems from '@salesforce/apex/WorkOrderLineItemController.insertWorkOrderLineItems';//added by Aniket on 05/11/2025
+import getAllTheProducts from '@salesforce/apex/WorkOrderLineItemController.getAllTheProducts';//added by Aniket on 02/12/2025
 
 const STATUS_FIELD = 'WorkOrder.Status';
 const VIN_FIELD = 'WorkOrder.Vehicle_Identification_Number__c';
@@ -42,105 +43,131 @@ export default class BulkInsertJCProductsCustomNew extends NavigationMixin(Light
     @track refreshResultData;
 
     //added by Aniket on 05/11/2025
-    selectedProduct='';
+    selectedProduct = '';
     @track isLoadingForPopUp = false;
     @track isPopupOpen = false;
-@track selectedPart;
-@track partsFromPopUp=[];//added by Aniket on 05/11/2025
-@track rows = [];
- @track rows = [{ id: 1 }]; 
+    @track selectedPart;
+    @track partsFromPopUp = [];//added by Aniket on 05/11/2025
+    @track rows = [];
+    @track rows = [{ id: 1 }];
     nextId = 2;
 
-     async handleProductChangeFromPopup(event) {
-        debugger;
-    const index = event.target.dataset.index;
-    const productId = event.detail.recordId;
-    if (!productId) return;
+    filter = {};
 
-    
+    allProducts=[];//added by Aniket on 02/12/2025
+    allProductOptions=[];//added by Aniket on 02/12/2025
 
-    try {
+    //Added by Aniket on 02/12/2025
+    isListening = false;
 
-        //const alreadyExist = this.rows.some((f, i) => i !== index && f.productId === productId);
-        const alreadyExist = this.existingWorkOrderLineItems.some(p=>p.productId == productId)
-console.log('alreadyExist==>', alreadyExist);
+    pickListOrdered;
+    searchResults;
+    selectedSearchResult;
 
-// if (alreadyExist) {
-//     this.showToast('Error', 'This Product Already Exists', 'error');
-//     return;
-// }
-
-        const productData = await getPricebookEntry({ productId });
-        const { returnPriceBook } = productData;
-
-        const availableQty = await getAvailableQuantity({
-            productId,
-            workOrderId: this.recordId
-        });
-
-        const updatedRows = [...this.rows];
-        updatedRows[index] = {
-            ...updatedRows[index],
-            productId,
-            productCode: returnPriceBook?.Product2?.ProductCode || '',
-            availableQuantity: availableQty || 0
-        };
-        this.rows = updatedRows;
-    } catch (error) {
-        this.showToast('Error fetching product details',
-            error.body?.message || error.message,
-            'error');
+    get selectedValue() {
+        return this.selectedSearchResult?.label ?? null;
     }
-}
+    //upto here 
+    async handleProductChangeFromPopup(event) {
+        debugger;
+        const index = event.currentTarget.dataset.index;
 
-handleQuantityChangeForPopup(event) {
-    debugger;
-    const index = event.target.dataset.id;
-    const value = parseFloat(event.target.value);
-    const inputField = this.template.querySelector(`lightning-input[data-id="${index}"].quantity-input`);
+        const selectedValue = event.currentTarget.dataset.value;
+        const productId = event.currentTarget.dataset.value;
+        //const index = event.currentTarget.dataset.id;
 
-
-    
-    inputField.setCustomValidity('');
-    inputField.reportValidity();
-   
-    this.rows[index].quantity = value;
-
-    // Validation logic
-    // if (!value || value <= 0) {
-    //     inputField.setCustomValidity('Quantity cannot be zero or blank');
-    // } else if (value > this.rows[index].availableQuantity) {
-    //     inputField.setCustomValidity('Quantity cannot exceed available quantity');
-    // }
-
-    // // Show validation message immediately
-    // inputField.reportValidity();
-}
+        this.selectedSearchResult = this.pickListOrdered.find(
+            (pickListOption) => pickListOption.value === selectedValue
+        );
+        this.clearSearchResults();
 
 
-validateQuantityForPopup(index){
-    
-}
-//upto here
+        if (!productId) return;
 
-//added by Aniket on 05/11/2025
-showPopup(row) {
-    debugger;
-    this.selectedPart = row;
-    this.isPopupOpen = true;
 
-    console.log('Row id==>',row.Id);
-    //this.addChildProduct(row);
-}
-closePopup() {
-    this.isPopupOpen = false;
-}
 
-addRowPopup() {
+        try {
+
+            //const alreadyExist = this.rows.some((f, i) => i !== index && f.productId === productId);
+            const alreadyExist = this.existingWorkOrderLineItems.some(p => p.productId == productId)
+            console.log('alreadyExist==>', alreadyExist);
+
+            // if (alreadyExist) {
+            //     this.showToast('Error', 'This Product Already Exists', 'error');
+            //     return;
+            // }
+
+            const productData = await getPricebookEntry({ productId });
+            const { returnPriceBook } = productData;
+
+            const availableQty = await getAvailableQuantity({
+                productId,
+                workOrderId: this.recordId
+            });
+
+            const updatedRows = [...this.rows];
+            updatedRows[index] = {
+                ...updatedRows[index],
+                productId,
+                productCode: returnPriceBook?.Product2?.ProductCode || '',
+                availableQuantity: availableQty || 0
+            };
+            this.rows = updatedRows;
+        } catch (error) {
+            this.showToast('Error fetching product details',
+                error.body?.message || error.message,
+                'error');
+        }
+    }
+
+    handleQuantityChangeForPopup(event) {
+        debugger;
+        const index = event.target.dataset.id;
+        const value = parseFloat(event.target.value);
+        const inputField = this.template.querySelector(`lightning-input[data-id="${index}"].quantity-input`);
+
+
+
+        inputField.setCustomValidity('');
+        inputField.reportValidity();
+
+        this.rows[index].quantity = value;
+
+        // Validation logic
+        // if (!value || value <= 0) {
+        //     inputField.setCustomValidity('Quantity cannot be zero or blank');
+        // } else if (value > this.rows[index].availableQuantity) {
+        //     inputField.setCustomValidity('Quantity cannot exceed available quantity');
+        // }
+
+        // // Show validation message immediately
+        // inputField.reportValidity();
+    }
+
+
+    validateQuantityForPopup(index) {
+
+    }
+    //upto here
+
+    //added by Aniket on 05/11/2025
+    showPopup(row) {
+        debugger;
+        this.selectedPart = row;
+        this.isPopupOpen = true;
+
+        console.log('Row id==>', row.Id);
+        //this.addChildProduct(row);
+    }
+    closePopup() {
+        this.isPopupOpen = false;
+    }
+
+    addRowPopup() {
         this.rows = [...this.rows, { id: this.nextId++ }];
     }
 
-    
+
     removeRowPopup(event) {
         const index = event.target.dataset.index;
         this.rows.splice(index, 1);
@@ -148,105 +175,97 @@ addRowPopup() {
     }
 
 
-//upto here
+    //upto here
 
-async handleAddChildFromPopup() {
-    debugger;
-    this.isLoadingForPopUp=true;
-    try {
-        let isValid = true;
+    async handleAddChildFromPopup() {
+        debugger;
+        this.isLoadingForPopUp = true;
+        try {
+            let isValid = true;
 
-        let duplicate = true;
+            let duplicate = true;
 
-        
-        this.rows.forEach((row, index) => {
-            const inputField = this.template.querySelector(`lightning-input[data-id="${index}"].quantity-input`);
-            inputField.setCustomValidity(''); 
 
-            if (!row.quantity || row.quantity <= 0) {
-                inputField.setCustomValidity('Quantity cannot be zero or blank');
-                isValid = false;
-            } else if (row.quantity > row.availableQuantity) {
-                inputField.setCustomValidity('Quantity cannot exceed available quantity');
-                isValid = false;
-            } else if(this.existingWorkOrderLineItems.some(s=>s.productId == row.productId)){
-                this.showToast('Warning',`Product ${row.productCode} is already added`,'warning');
-                duplicate = false;
+            this.rows.forEach((row, index) => {
+                const inputField = this.template.querySelector(`lightning-input[data-id="${index}"].quantity-input`);
+                inputField.setCustomValidity('');
+
+                if (!row.quantity || row.quantity <= 0) {
+                    inputField.setCustomValidity('Quantity cannot be zero or blank');
+                    isValid = false;
+                } else if (row.quantity > row.availableQuantity) {
+                    inputField.setCustomValidity('Quantity cannot exceed available quantity');
+                    isValid = false;
+                } else if (this.existingWorkOrderLineItems.some(s => s.productId == row.productId)) {
+                    this.showToast('Warning', `Product ${row.productCode} is already added`, 'warning');
+                    duplicate = false;
+                }
+
+
+                inputField.reportValidity();
+            });
+
+
+            if (!isValid) {
+                this.showToast('Error', 'Please fix the invalid quantities before submitting.', 'error');
+                return;
+            } else if (!duplicate) {
+                this.showToast('Error', 'Please Remove the duplicate products', 'error');
+                return;
             }
 
-            
-            inputField.reportValidity();
-        });
 
-        
-        if (!isValid) {
-            this.showToast('Error', 'Please fix the invalid quantities before submitting.', 'error');
-            return;
-        }else if(!duplicate){
-            this.showToast('Error', 'Please Remove the duplicate products', 'error');
-            return;
-        }
+            const validRows = this.rows.filter(row =>
+                row.productId &&
+                row.quantity > 0 &&
+                row.quantity <= row.availableQuantity
+            );
 
-        
-        const validRows = this.rows.filter(row =>
-            row.productId &&
-            row.quantity > 0 &&
-            row.quantity <= row.availableQuantity
-        );
+            if (validRows.length === 0) {
+                this.showToast('Error', 'Please select at least one valid product with quantity.', 'error');
+                return;
+            }
 
-        if (validRows.length === 0) {
-            this.showToast('Error', 'Please select at least one valid product with quantity.', 'error');
-            return;
-        }
+            await insertWorkOrderLineItems({
+                workOrderId: this.recordId,
+                lineItemsData: validRows,
+                partId: this.selectedPart.Id
+            });
 
-        await insertWorkOrderLineItems({
-            workOrderId: this.recordId,
-            lineItemsData: validRows,
-            partId: this.selectedPart.Id
-        });
+            this.showToast('Success', 'Work Order Line Items created successfully!', 'success');
+            this.isPopupOpen = false;
+            this.rows = [{ id: 1 }];
+            this.nextId = 2;
 
-        this.showToast('Success', 'Work Order Line Items created successfully!', 'success');
-        this.isPopupOpen = false;
-        this.rows = [{ id: 1 }];
-        this.nextId = 2;
-
-        await refreshApex(this.refreshResultData);
-    } catch (error) {
-        console.error('Error inserting WorkOrderLineItems:', error);
-        this.showToast('Error', error.body?.message || error.message, 'error');
-    }finally {
-        this.isLoadingForPopUp = false; 
-    }
-}
-
-
-
-handleRowAction(event) {
-    debugger;
-    const actionName = event.detail.action.name;
-    const row = event.detail.row;
-    const idOf = row.Id;
-    console.log('Row==>',row);
-
-    console.log('idOf==>',idOf);
-    if (actionName === 'select_part') {
-        if (row.Replacement_Type__c === 'Causal') {
-            // Show popup here
-            this.showPopup(row);
+            await refreshApex(this.refreshResultData);
+        } catch (error) {
+            console.error('Error inserting WorkOrderLineItems:', error);
+            this.showToast('Error', error.body?.message || error.message, 'error');
+        } finally {
+            this.isLoadingForPopUp = false;
         }
     }
-}
 
 
 
+    handleRowAction(event) {
+        debugger;
+        const actionName = event.detail.action.name;
+        const row = event.detail.row;
+        const idOf = row.Id;
+        console.log('Row==>', row);
 
-    activeProductFilter = [
-        {
-            fieldName: 'IsActive',
-            operator: 'eq',
-            value: true
+        console.log('idOf==>', idOf);
+        if (actionName === 'select_part') {
+            if (row.Replacement_Type__c === 'Causal') {
+                // Show popup here
+                this.showPopup(row);
+            }
         }
-    ];
+    }
+
+
+
 
     filteredReplacementTypeOptions = [
         { label: 'Paid', value: 'Paid' },
@@ -275,23 +294,31 @@ handleRowAction(event) {
         { type: 'number', fieldName: 'Quantity', label: 'Quantity', initialWidth: 120 },
         { type: 'text', fieldName: 'RR_Parts_Category__c', label: 'Parts Category' },
         { type: 'text', fieldName: 'Status', label: 'Status' },
-            {
+        {
             type: 'button',
             typeAttributes: {
                 //label: 'Add Consequential Part',
                 name: 'select_part',
                 variant: 'brand',
-                iconName:'utility:add',
-                disabled: { fieldName: 'disableButton' } 
+                iconName: 'utility:add',
+                disabled: { fieldName: 'disableButton' }
             },
             cellAttributes: { alignment: 'center' }
         }
     ];
 
     connectedCallback() {
+        this.filter = {
+            criteria: [{
+                fieldPath: 'IsActive',
+                operator: 'eq',
+                value: true,
+            }],
+        };
         this.fetchWarranty();
         this.addParentRow();
         this.VeripartWithActionWithPlan(this.recordId);
+        this.getAllTheProductsMethod();//added by Aniket on 02/12/2025
     }
 
     @wire(getRecord, { recordId: "$recordId", fields: [STATUS_FIELD, VIN_FIELD] })
@@ -312,6 +339,67 @@ handleRowAction(event) {
         }
         else if (result.error) this.handleError('Error loading existing line items', result.error);
     }
+    //this method is added by Aniket on 02/12/2025 to fetch all Products in one go
+    getAllTheProductsMethod(){
+        getAllTheProducts()
+        .then(result=>{
+            this.pickListOrdered = result.sort((a, b) =>
+                a.label.localeCompare(b.label)
+            );
+        })
+        .catch(error=>{
+            console.log('Error Occured==>',error);
+            console.log('Error Occured in String Format==>',JSON.stringify(error));
+        })
+    }
+    renderedCallback() {
+        if (this.isListening) return;
+
+        window.addEventListener("click", (event) => {
+            this.hideDropdown(event);
+        });
+        this.isListening = true;
+    }
+    hideDropdown(event) {
+        const cmpName = this.template.host.tagName;
+        const clickedElementSrcName = event.target.tagName;
+        const isClickedOutside = cmpName !== clickedElementSrcName;
+        if (this.searchResults && isClickedOutside) {
+            this.clearSearchResults();
+        }
+    }
+
+    search(event) {
+        const input = event.detail.value.toLowerCase();
+        const result = this.pickListOrdered.filter((pickListOption) =>
+            pickListOption.label.toLowerCase().includes(input)
+        );
+        this.searchResults = result;
+    }
+
+    selectSearchResult(event) {
+        debugger;
+        
+
+
+
+        const selectedValue = event.currentTarget.dataset.value;
+        this.selectedSearchResult = this.pickListOrdered.find(
+            (pickListOption) => pickListOption.value === selectedValue
+        );
+        this.clearSearchResults();
+    }
+
+    clearSearchResults() {
+        this.searchResults = null;
+    }
+
+    showPickListOptions() {
+        if (!this.searchResults) {
+            this.searchResults = this.pickListOrdered;
+        }
+    }
+    ////////////////////upto Here//////////////////////////////////////
 
     processExistingItems(rawItems) {
         const items = JSON.parse(JSON.stringify(rawItems));
@@ -346,25 +434,27 @@ handleRowAction(event) {
         });
 
         console.log('rootItems :  ' + rootItems);
+        console.log('rootItems=====>', JSON.stringify(rootItems));
+        console.log('Length is==>', rootItems.length);
         this.existingWorkOrderLineItems = rootItems;
         this.expandedRows = rootItems.map(item => item.Id);
 
 
         //added by Aniket 
         this.existingWorkOrderLineItems = rootItems.map(item => {
-    return {
-        ...item,
-        disableButton: item.Replacement_Type__c !== 'Causal' 
-    };
-});
+            return {
+                ...item,
+                disableButton: item.Replacement_Type__c !== 'Causal'
+            };
+        });
 
-//upto here on 05/11/2025
+        //upto here on 05/11/2025
     }
-    
-    
 
 
-    
+
+
+
 
     addParentRow() {
         this.keyIndex++;
@@ -379,19 +469,19 @@ handleRowAction(event) {
         const parentIndex = parseInt(event.target.dataset.id, 10);
         const parentItem = this.itemList[parentIndex];
 
-        
+
 
         if (!parentItem.productId) {
             this.showError(parentIndex, 'Please select a product before adding consequential products');
             return;
         }
 
-        
-           this.clearError(parentIndex);
-           this.addChildRow(parentIndex);
-        
 
-        
+        this.clearError(parentIndex);
+        this.addChildRow(parentIndex);
+
+
+
     }
 
     addChildRow(parentIndex) {
@@ -441,8 +531,8 @@ handleRowAction(event) {
             failureCodeOptions: [],
             tfrMessage: '',
             isLabourCode: false,
-            IsInsurance:false,
-            Without_VIN__c:'',
+            IsInsurance: false,
+            Without_VIN__c: '',
         };
     }
 
@@ -519,16 +609,89 @@ handleRowAction(event) {
         return lastIndex;
     }
 
+    // handleProductChange(event) {
+    //     debugger;
+    //     const index = event.target.dataset.id;
+    //     //const productId = event.detail.recordId;
+    //     const productId = event.detail.value;//replaced by Aniket on 02/12/2025
+    //     const indexed = this.itemList[index];
+
+
+    //     if (this.checkActionPlansWithProducts(productId).length > 0) {
+    //         this.showError(index, `same part found in Action Plans Please check and update`);
+    //         return;
+    //     }
+
+
+    //     if (this.itemList[index].RR_Parts_Category__c == '' || this.itemList[index].RR_Parts_Category__c == null) {
+    //         setTimeout(() => {
+    //             const inputEl = this.template.querySelector(`lightning-record-picker[data-id="${index}"]`);
+    //             if (inputEl) {
+    //                 inputEl.value = null;
+    //                 this.showError(index, `You can not add parts without Parts Category`);
+    //             }
+    //         }, 100);
+    //         return;
+    //     }
+
+    //     let foundDuplicateProductInChild = false;
+    //     for (let i = 0; i < this.itemList.length; i++) {
+    //         if (this.itemList[i].productId == productId && this.itemList[i].isChild) {
+    //             foundDuplicateProductInChild = true
+    //             this.showError(index, `You can not add duplicate parts`);
+    //             return;
+    //         }
+    //         if (this.itemList[i].productId == productId && this.itemList[i].RR_Parts_Category__c == this.itemList[index].RR_Parts_Category__c && !this.itemList[index].isChild) {
+    //             foundDuplicateProductInChild = true
+    //             this.showError(index, `You can not add duplicate parts in :`);
+    //             return;
+    //         }
+    //     }
+
+    //     if (foundDuplicateProductInChild) {
+    //         this.showToast('Error', 'You can not add duplicate parts in same Causal', 'error');
+    //         this.showError(index, `You can not add duplicate parts in same Causal:`);
+    //         return
+    //     }
+
+    //     this.itemList[index].productId = productId;
+    //     const rules = [
+    //         { fields: ["productId", "RR_Parts_Category__c"] }
+    //     ];
+    //      let tempMergedList = []
+    //      tempMergedList = [...this.existingWorkOrderLineItems, ...this.itemList];
+    //      let foundDuplucatesRecords = this.applyDuplicateRules(tempMergedList, rules);
+    //      if (foundDuplucatesRecords.productId_RR_Parts_Category__c.length > 0) {
+    //          this.showError(index, 'you can not repeat same product with same categories')
+    //          return;
+    //      } 
+
+    //     productId ? this.fetchProductDetails(index, productId) : this.clearProductDetails(index);
+    // }
+
     handleProductChange(event) {
         debugger;
-        const index = event.target.dataset.id;
-        const productId = event.detail.recordId;
+        
+        const selectedValue = event.currentTarget.dataset.value;
+        const productId = event.currentTarget.dataset.value;
+        this.selectedSearchResult = this.pickListOrdered.find(
+            (pickListOption) => pickListOption.value === selectedValue
+        );
+        this.clearSearchResults();
+
+
+
+
+        // const index = event.target.dataset.id;
+        const index = event.currentTarget.dataset.id; // FIXED
+        //const productId = event.detail.recordId;
+        //const productId = event.detail.value;//replaced by Aniket on 02/12/2025
         const indexed = this.itemList[index];
 
 
-         if(this.checkActionPlansWithProducts(productId).length>0){
-           this.showError(index, `same part found in Action Plans Please check and update`);
-           return;
+        if (this.checkActionPlansWithProducts(productId).length > 0) {
+            this.showError(index, `same part found in Action Plans Please check and update`);
+            return;
         }
 
 
@@ -567,13 +730,13 @@ handleRowAction(event) {
         const rules = [
             { fields: ["productId", "RR_Parts_Category__c"] }
         ];
-        let tempMergedList = []
-        tempMergedList = [...this.existingWorkOrderLineItems, ...this.itemList];
-        let foundDuplucatesRecords = this.applyDuplicateRules(tempMergedList, rules);
-        if (foundDuplucatesRecords.productId_RR_Parts_Category__c.length > 0) {
-            this.showError(index, 'you can not repeat same product with same categories')
-            return;
-        }
+         let tempMergedList = []
+         tempMergedList = [...this.existingWorkOrderLineItems, ...this.itemList];
+         let foundDuplucatesRecords = this.applyDuplicateRules(tempMergedList, rules);
+         if (foundDuplucatesRecords.productId_RR_Parts_Category__c.length > 0) {
+             this.showError(index, 'you can not repeat same product with same categories')
+             return;
+         } 
 
         productId ? this.fetchProductDetails(index, productId) : this.clearProductDetails(index);
     }
@@ -644,16 +807,19 @@ handleRowAction(event) {
 
     validateQuantity(index) {
         debugger;
-        const item = this.itemList[index];
-        let error = '';
 
-        if (item.quantity <= 0) error = 'Quantity must be greater than 0';
-        else if (item.quantity > item.availableQuantity) {
-            error = `Quantity exceeds available stock (${item.availableQuantity})`;
-            this.itemList[index].isDisbaledProductQuantity = true;
-        }
-        else this.itemList[index].isDisbaledProductQuantity = false;
-        error ? this.showError(index, error) : this.clearError(index);
+        this.itemList[index].isDisbaledProductQuantity = false;
+
+        // const item = this.itemList[index];
+        // let error = '';
+
+        // if (item.quantity <= 0) error = 'Quantity must be greater than 0';
+        // else if (item.quantity > item.availableQuantity) {
+        //     error = `Quantity exceeds available stock (${item.availableQuantity})`;
+        //     this.itemList[index].isDisbaledProductQuantity = true;
+        // }
+        // else this.itemList[index].isDisbaledProductQuantity = false;
+        // error ? this.showError(index, error) : this.clearError(index);
     }
 
     handlePicklistChange(event) {
@@ -670,7 +836,7 @@ handleRowAction(event) {
             this.itemList[index].isElectricalValueRequired = false;
             this.itemList[index]['partsCategory'] = this.itemList[index]['RR_Parts_Category__c']
             this.itemList[index].isDisbaledProduct = false;
-            this.itemList[index].IsInsurance= this.itemList[index]['RR_Parts_Category__c']=='Insurance';
+            this.itemList[index].IsInsurance = this.itemList[index]['RR_Parts_Category__c'] == 'Insurance';
         }
 
         if (fieldName === 'Replacement_Type__c') {
@@ -688,9 +854,9 @@ handleRowAction(event) {
     async getFailureCodes(tfrPEId, index) {
         try {
             console.log('tfrPEId : ' + tfrPEId);
-            
+
             //const data = await getFailureCode({ tfrPEId:tfrPEId });
-            const data = await getFailureCodeUpdated({ productId:tfrPEId, newVIN: this.currentVinNo }); // this.currentVinNo
+            const data = await getFailureCodeUpdated({ productId: tfrPEId, newVIN: this.currentVinNo }); // this.currentVinNo
 
             this.itemList[index].failureCodeOptions = data.map(item => ({
                 label: item.Name,
@@ -720,21 +886,23 @@ handleRowAction(event) {
             this.itemList[index].Post_Vin_cutt_off__c = false;
             this.itemList[index].tfrMessage = 'No VIN available for validation';
         }
+
+        this.validateFormWithTFR();
     }
 
     async checkTFRApplicable(VINno, FailureCodeId, index) {
         try {
-            const returndata = await checkTFRValidation({ 
-                VINno, 
+            const returndata = await checkTFRValidation({
+                VINno,
                 FailureCodeId,
                 productCode: this.itemList[index].productCode,
-                isLabour:false
+                isLabour: false
             });
-            
+
             console.log(JSON.stringify(returndata))
             this.itemList[index].TFR_Required__c = returndata.isTFRApplicable;
             this.itemList[index].Post_Vin_cutt_off__c = returndata.isPostVinCuttoff;
-            
+
             // Update UI based on TFR requirements
             this.updateTFRUI(index, returndata);
         }
@@ -749,102 +917,56 @@ handleRowAction(event) {
     updateTFRUI(index, tfrData) {
         const item = this.itemList[index];
 
-        
+
         // if (tfrData.isTFRApplicable) {
-            // Apply visual indicators for TFR required
-            item.cssClass += ' tfr-required';
-            
-            // Show appropriate message based on pre/post VIN status
-            if (tfrData.isPostVinCuttoff) {
-                item.tfrMessage = 'Post-VIN cutoff - special handling required';
-            }else if (!tfrData.isPostVinCuttoff && tfrData.message !='No VIN cutoff defined for this failure code') {
-                item.tfrMessage = 'Pre Cutoff';
-            } else {
-                item.tfrMessage = 'No VIN cutoff defined for this failure code';
-                this.itemList[index].Without_VIN__c=true;
-            }
+        // Apply visual indicators for TFR required
+        item.cssClass += ' tfr-required';
+
+        // Show appropriate message based on pre/post VIN status
+        if (tfrData.isPostVinCuttoff) {
+            item.tfrMessage = 'Post-VIN cutoff - special handling required';
+        } else if (!tfrData.isPostVinCuttoff && tfrData.message != 'No VIN cutoff defined for this failure code') {
+            item.tfrMessage = 'Pre Cutoff';
+        } else {
+            item.tfrMessage = 'No VIN cutoff defined for this failure code';
+            this.itemList[index].Without_VIN__c = true;
+        }
         // } else {
         //     // Remove TFR visual indicators
         //     item.cssClass = item.cssClass.replace(' tfr-required', '');
         //     item.tfrMessage = tfrData.message;
         // }
-        
+
         // Update the item in the list
-        this.itemList[index] = {...item};
+        this.itemList[index] = { ...item };
     }
 
     handleInputChange(event) {
-    debugger;
-    const index = event.target.dataset.id;
-    const fieldName = event.target.dataset.fieldname;
-    const value = event.target.value;
+        debugger;
+        const index = event.target.dataset.id;
+        const fieldName = event.target.dataset.fieldname;
+        this.itemList[index][fieldName] = event.target.value;
 
-    this.itemList[index][fieldName] = value;
-    console.log(JSON.stringify(this.itemList[index]));
-    console.log(JSON.stringify(this.itemList));
-
-    const percentVal = this.itemList[index].Approved_Insurance__c;
-    const amountVal  = this.itemList[index].Approved_Insurance_Amt__c;
-
-    // % validation
-    if (fieldName === 'Approved_Insurance__c') {
-        if ( value !== null && value !== undefined && value !== '' && (value > 100 || value <= 0)) {
-            this.showError(index, 'Approved Insurance (%) can not be more than 100 and less than 0');
-            this.showToast('Error', 'Approved Insurance (%) can not be more than 100 and less than 0', 'error');
-            return;
-        }else {
-            this.clearError(index);
+        if (fieldName == 'Approved_Insurance__c') {
+            if (event.target.value > 100 || event.target.value <= 0) {
+                this.showError(index, `Approved Insurance (%) can not be more then 100`);
+                this.showToast('Error', 'Please enter valid value', 'error');
+                // this.showToast
+                return;
+            } else {
+                this.clearError(index);
+            }
         }
     }
-    if (fieldName === 'Approved_Insurance_Amt__c') {
-
-    // less than 0
-    if (value < 0) {
-        this.showError(index, 'Approved Insurance Amount can not be less than 0');
-        this.showToast('Error', 'Approved Insurance Amount can not be less than 0', 'error');
-        return;
-    }
-
-    // greater than Unit Price
-    const unitPrice = this.itemList[index].price;
-    if (unitPrice && value > unitPrice) {
-        this.showError(
-            index,
-            `Approved Insurance Amount can not be greater than (${unitPrice})`
-        );
-        this.showToast(
-            'Error',
-            `Approved Insurance Amount can not be greater than (${unitPrice})`,
-            'error'
-        );
-        return;
-    }
-}
-
-
-    if (
-        percentVal && percentVal > 0 &&
-        amountVal && amountVal > 0
-    ) {
-        this.showError(
-            index,
-            'Please fill either Approved Insurance (%) OR Approved Insurance Amount, not both'
-        );
-        this.showToast('Error', 'Please fill either Approved Insurance (%) OR Approved Insurance Amount, not both', 'error');
-        return;
-    }
-
-    this.clearError(index);
-}
-
 
     async handleSubmit() {
+        debugger;
         this.isLoading = true;
-        
+
         if (!this.validateFormWithTFR()) {
-            this.isLoading = false;
-            return;
-        }
+                this.isLoading = false;
+                return;
+            }
 
         let tempMergedList = []
         const rules = [
@@ -856,7 +978,7 @@ handleRowAction(event) {
             this.isLoading = false;
             this.showToast('Error', 'you can not repeat same product with same categories', 'error');
             return;
-        }
+        } 
 
         try {
             const lineItems = this.prepareLineItems();
@@ -875,6 +997,7 @@ handleRowAction(event) {
     }
 
     validateFormWithTFR() {
+        debugger;
         let isValid = true;
 
         this.itemList.forEach((item, index) => {
@@ -887,16 +1010,25 @@ handleRowAction(event) {
             else if (item.isChild && !item.parentId) {
                 error = 'Consequential product missing parent';
             }
-            
+
             // Additional TFR-specific validation
             // if (item.TFR_Required__c && !item.Failure_Code__c) {
             //     error = 'TFR required part must have a failure code selected';
             // }
+            if (
+                item.RR_Parts_Category__c === 'River Warranty' &&
+                (item.Replacement_Type__c === 'Causal' || item.replacementType === 'Causal') &&
+                !item.Failure_Code__c
+            ) {
+                error = 'Failure Code is mandatory for River Warranty with Causal';
+            }
 
             if (error) {
                 this.showError(index, error);
                 isValid = false;
-            }
+            }else {
+                    this.clearError(index);
+                }
         });
 
         if (!isValid) {
@@ -915,17 +1047,7 @@ handleRowAction(event) {
 
         sortedItems.forEach((item, index) => {
             idToSequence[item.id] = index + 1;
-
-        const unitPrice = Number(item.price || 0);
-        const amount = Number(item.Approved_Insurance_Amt__c || 0);
-        const percent = Number(item.Approved_Insurance__c || 0);
-
-        if (amount > 0 && (!percent || percent <= 0) && unitPrice > 0) {
-            
-            item.Approved_Insurance__c = (amount / unitPrice) * 100;
-        }
         });
-        
 
         return sortedItems.map(item => {
             const isAddWP = WARRANTY_PRIOR_APPLICABLE.has(item.RR_Parts_Category__c);
@@ -945,8 +1067,7 @@ handleRowAction(event) {
                 Warranty_Prior__c: isAddWP ? this.warrantyId : null,
                 Post_Vin_cutt_off__c: item.Post_Vin_cutt_off__c,
                 Approved_Insurance__c: item.Approved_Insurance__c,
-                Approved_Insurance_Amt__c : item.Approved_Insurance_Amt__c,
-                Without_VIN__c:item.Without_VIN__c,
+                Without_VIN__c: item.Without_VIN__c,
                 ...(!item.isChild && {
                     Electrical_Value__c: item.Electrical_Value__c,
                     Part_Description__c: item.Part_Description__c
@@ -1025,11 +1146,15 @@ handleRowAction(event) {
     }
 
     findDuplicatesByFields(list, fields) {
+        debugger;
         const seen = new Set();
         const duplicates = [];
 
         for (const item of list) {
             const key = fields.map(f => item[f]).join("|");
+            if (!item.productId || !item.RR_Parts_Category__c) {
+            continue;
+        }
             if (seen.has(key)) {
                 duplicates.push(item);
             } else {
@@ -1051,10 +1176,10 @@ handleRowAction(event) {
     }
 
     checkActionPlansWithProducts(productId) {
-    debugger;
-    const matchedProducts = this.ActionPlanProducts.filter(
-        item => item.Product__c === productId
-    );
-    return matchedProducts;   // returns [] if not found
-}
+        debugger;
+        const matchedProducts = this.ActionPlanProducts.filter(
+            item => item.Product__c === productId
+        );
+        return matchedProducts;   // returns [] if not found
+    }
 }

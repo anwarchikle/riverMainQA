@@ -1,0 +1,31 @@
+<div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <!-- Header -->
+    <div style="background-color: #007bff; color: #ffffff; padding: 20px; text-align: center;">
+      <h1 style="margin: 0; font-size: 24px;">Cancellation Requested</h1>
+    </div>
+    <!-- Body -->
+    <div style="padding: 20px;">
+      <p style="font-size: 16px; margin-bottom: 10px;">Dear ASM,</p>
+      <p style="font-size: 14px; margin-bottom: 20px;">We are notifying you that an Order has been moved to the <b>Cancellation Request</b> stage. Please review the details of the Order below:</p>
+      <div style="padding: 15px; background-color: #e9f7ea; border-radius: 5px; margin-bottom: 20px; border: 1px solid #007bff;">
+        <h3 style="margin: 0; font-size: 18px; color: #007bff;">Order Details</h3>
+        <p style="margin: 5px 0; font-size: 14px;">Order Number: <b>{!Order.OrderNumber}</b></p>
+        <p style="margin: 5px 0; font-size: 14px;">Order Status: <b>{!Order.Status}</b></p>
+        <p style="margin: 5px 0; font-size: 14px;">Total Amount: <b>{!Order.TotalAmount}</b></p>
+       
+        <p style="margin: 5px 0; font-size: 14px;">Date Created: <b>{!Order.CreatedDate}</b></p>
+      </div>
+      <p style="font-size: 14px; margin-bottom: 20px;">For further action, you can view the details of this Order using the link below:</p>
+      <!-- Button -->
+      <div style="text-align: center; margin-bottom: 20px;">
+        <a href="https://rivermobilityprivatelimited2--mainqa.sandbox.lightning.force.com/lightning/r/Order/{!Order.Id}/view" style="display: inline-block; background-color: #007bff; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 5px; font-size: 16px;">View Order</a>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div style="background-color: #f9f9f9; padding: 10px; text-align: center; color: #555555; font-size: 12px;">
+      <p style="margin: 0;">Thank you for your attention.</p>
+      <p style="margin: 0;">Ride River</p>
+    </div>
+  </div>
+</div>
