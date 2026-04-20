@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Approved_Amount__c</fullName>
+    <label>Total Approved Amount</label>
+    <summarizedField>ClaimItem.Approved_Amount_With_GST__c</summarizedField>
+    <summaryFilterItems>
+        <field>ClaimItem.Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </summaryFilterItems>
+    <summaryForeignKey>ClaimItem.ClaimId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

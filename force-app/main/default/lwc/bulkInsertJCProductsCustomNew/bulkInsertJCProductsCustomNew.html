@@ -2,7 +2,7 @@
   @description       : 
   @author            : ChangeMeIn@UserSettingsUnder.SFDoc
   @group             : 
-  @last modified on  : 11-06-2025
+  @last modified on  : 12-02-2025
   @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
 <template>
@@ -74,14 +74,75 @@
 
                         <!-- Product Search -->
                         <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
-                            <lightning-record-picker 
+                            <!--Custom Combobox input combination added by Aniket-->
+                            <!-- <lightning-record-picker 
                                 label="Product" 
                                 placeholder="Search Products..." 
                                 object-api-name="Product2"
                                 data-id={index}
                                 data-index={index}
                                 onchange={handleProductChangeFromPopup}>
-                            </lightning-record-picker>
+                            </lightning-record-picker> -->
+                            <!--Custom Combobox input combination added by Aniket-->
+                            <div class="slds-form-element">
+            <div class="slds-form-element__control">
+                <lightning-input
+                    label="Search Products..."
+                    onchange={search}
+                    onfocus={showPickListOptions}
+                    type="search"
+                    placeholder="Search Products..." 
+                                        class="productpicker" 
+                                        object-api-name="Product2" 
+                                        data-id={index} 
+                                        data-index={index}
+                                        
+                    value={selectedValue}
+                >
+                </lightning-input>
+                <div
+                    if:true={searchResults}
+                    class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                    role="listbox"
+                >
+                    <ul
+                        class="slds-listbox slds-listbox_vertical"
+                        role="presentation"
+                    >
+                        <template
+                            for:each={searchResults}
+                            for:item="searchResult"
+                        >
+                            <li
+                                key={searchResult.value}
+                                data-value={searchResult.value}
+                                role="presentation"
+                                onclick={handleProductChangeFromPopup}
+                                class="slds-listbox__item"
+                                
+                                object-api-name="Product2" 
+                                data-id={index}
+                                data-index={index}
+                            >
+                                <div
+                                    class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                    role="option"
+                                >
+                                    <span class="slds-media__body">
+                                        <span
+                                            class="slds-truncate"
+                                            title={searchResult.label}
+                                        >
+                                            {searchResult.label}
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+        </div>
                         </div>
 
                         <!-- Product Code -->
@@ -243,7 +304,7 @@
 
                                 <!-- Product Selection -->
                                 <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_3-of-12">
-                                    <lightning-record-picker 
+                                    <!-- <lightning-record-picker 
                                         label="Product" 
                                         placeholder="Search Products..." 
                                         class="productpicker" 
@@ -254,9 +315,81 @@
                                         variant="label-stacked" 
                                         data-id={index} 
                                         onchange={handleProductChange} 
-                                        filters={activeProductFilter}
+                                        filters={filter}
                                         required>
-                                    </lightning-record-picker>
+                                    </lightning-record-picker> -->
+                                   <!---Custom Searchable Combobox-->
+                                    <!-- <lightning-combobox
+                                    label="Product" 
+                                        placeholder="Search Products..." 
+                                        class="productpicker" 
+                                        disabled={item.isDisbaledProduct}
+                                        object-api-name="Product2" 
+                                        data-id={index} 
+                                        value={item.productId}
+                                        options={allProductOptions}
+                                        onchange={handleProductChange} 
+                                        >
+                                    </lightning-combobox> -->
+                                    <div class="slds-form-element">
+            <div class="slds-form-element__control">
+                <lightning-input
+                    label="Search Products..."
+                    onchange={search}
+                    onfocus={showPickListOptions}
+                    type="search"
+                    placeholder="Search Products..." 
+                                        class="productpicker" 
+                                        disabled={item.isDisbaledProduct}
+                                        object-api-name="Product2" 
+                                        data-id={index} 
+                                        
+                    value={selectedValue}
+                >
+                </lightning-input>
+                <div
+                    if:true={searchResults}
+                    class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                    role="listbox"
+                >
+                    <ul
+                        class="slds-listbox slds-listbox_vertical"
+                        role="presentation"
+                    >
+                        <template
+                            for:each={searchResults}
+                            for:item="searchResult"
+                        >
+                            <li
+                                key={searchResult.value}
+                                data-value={searchResult.value}
+                                role="presentation"
+                                onclick={handleProductChange}
+                                class="slds-listbox__item"
+                                disabled={item.isDisbaledProduct}
+                                object-api-name="Product2" 
+                                data-id={index}
+                            >
+                                <div
+                                    class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                    role="option"
+                                >
+                                    <span class="slds-media__body">
+                                        <span
+                                            class="slds-truncate"
+                                            title={searchResult.label}
+                                        >
+                                            {searchResult.label}
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+        </div>
+                                    <!--Custom Searchable Combobox-->
                                 </div>
 
                                 <!-- Product Code -->
@@ -290,12 +423,14 @@
                                         type="number" 
                                         label="Quantity" 
                                         value={item.quantity} 
-                                        min="1"
                                         onchange={handleQuantityChange} 
                                         data-id={index} 
+                                        min="0.1"
+                                        max="8"
+                                        step=".1"
                                         required 
                                         disabled={item.isDisbaledProductQuantity}
-                                        message-when-range-underflow="Quantity must be at least 1">
+                                        >
                                     </lightning-input>
                                 </div>
 
@@ -355,8 +490,7 @@
                                             </lightning-input>
                                         </div>
                                         <!--Approved Insurence %-->
-                                        
-                                    <template if:true={item.IsInsurance}>
+                                        <template if:true={item.IsInsurance}>
                                         <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_3-of-12">
                                             <lightning-input 
                                                 type="text" 
@@ -367,19 +501,7 @@
                                                 data-fieldname="Approved_Insurance__c">
                                             </lightning-input>
                                         </div>
-
-                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_3-of-12">
-                                            <lightning-input 
-                                                type="text" 
-                                                label="Approved Insurance (Amount)"
-                                                value={item.Approved_Insurance_Amt__c} 
-                                                onchange={handleInputChange}
-                                                data-id={index} 
-                                                data-fieldname="Approved_Insurance_Amt__c">
-                                            </lightning-input>
-                                        </div>
-                                    </template>
-
+                                        </template>
                                     </template>
                                 </template>
                             </div>

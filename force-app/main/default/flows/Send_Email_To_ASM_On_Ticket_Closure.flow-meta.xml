@@ -10,17 +10,23 @@
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>$Record.Owner:User.Manager.Email</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -39,6 +45,7 @@
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Dear ASM,&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;&amp;nbsp;&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;The following ticket has been Closed.&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;&amp;nbsp;&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Ticket Number- &lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102);&quot;&gt;&lt;em&gt;{!$Record.Name}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Job Card Number -&lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102);&quot;&gt;&lt;em&gt;{!$Record.Job_Card_Number__c}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Created By- &lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102);&quot;&gt;&lt;em&gt;{!$Record.CreatedBy.LastName}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Service Center- &lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102);&quot;&gt;&lt;em&gt;{!$Record.Service_Center__r.Name}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102);&quot;&gt;Query-&lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102);&quot;&gt;&lt;em&gt;{!$Record.Query__c}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102); background-color: rgb(255, 255, 255);&quot;&gt;Resolution -&lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102); background-color: rgb(255, 255, 255);&quot;&gt;&lt;em&gt;{!$Record.Resolution__c}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;color: rgb(102, 102, 102); background-color: rgb(255, 255, 255);&quot;&gt;Resolution Date time-&lt;/em&gt;&lt;strong style=&quot;color: rgb(102, 102, 102); background-color: rgb(255, 255, 255);&quot;&gt;&lt;em&gt;{!$Record.Resolution_Time__c}&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</stringValue>
             </value>
         </inputParameters>

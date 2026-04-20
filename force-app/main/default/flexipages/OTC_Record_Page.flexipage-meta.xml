@@ -366,6 +366,12 @@
                 <identifier>RecordDelete__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.RSA_Subscription_Creation_Status__c</fieldItem>
+                <identifier>RecordRSA_Subscription_Creation_Status__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-c2e7519b-7a66-4328-b4bd-c776a6ce4532</name>
         <type>Facet</type>
     </flexiPageRegions>

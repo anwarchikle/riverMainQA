@@ -320,6 +320,16 @@
             <field>Invoice_Sequence_Service_Insurance__c</field>
             <table>Account</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Dealer_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Customer_Id__c</field>
+            <table>Account</table>
+        </columns>
         <masterLabel>Accounts</masterLabel>
     </sections>
     <sections>
@@ -746,6 +756,21 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Adset_id__c</field>
+            <table>Account.Leads__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>IVR_triggered__c</field>
+            <table>Account.Leads__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>IVR_Repsonse__c</field>
+            <table>Account.Leads__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Converted_Date__c</field>
             <table>Account.Leads__r</table>
         </columns>
         <masterLabel>Leads</masterLabel>

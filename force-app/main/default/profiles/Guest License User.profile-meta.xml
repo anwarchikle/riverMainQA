@@ -277,6 +277,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>AllVehiclesController</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>AppointmentCancellationScheduler</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -382,6 +386,14 @@
     </classAccesses>
     <classAccesses>
         <apexClass>CSVUploadQueueable</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CampaignLandingPage</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CampaignLandingPageTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
@@ -914,6 +926,10 @@
     </classAccesses>
     <classAccesses>
         <apexClass>IVRFailedWhatsAppQueueable</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>IVRFailedWhatsAppQueueableTest</apexClass>
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
@@ -2041,6 +2057,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>ScheuuleLeadCreationOnOzonetelTest</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>SendBulkEmailOnOrderStageNotMoved</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -2429,6 +2449,10 @@
         <enabled>false</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>VehicleRecordSharing</apexClass>
+        <enabled>false</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>VorListViewDMSController</apexClass>
         <enabled>false</enabled>
     </classAccesses>
@@ -2786,6 +2810,11 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.Company_GSTIN_name__c</field>
+        <readable>false</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.DMS_Dealer_Id__c</field>
         <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -14827,6 +14856,10 @@
     <flowAccesses>
         <enabled>false</enabled>
         <flow>Case_Emails_Generator</flow>
+    </flowAccesses>
+    <flowAccesses>
+        <enabled>false</enabled>
+        <flow>Case_Share_With_Partner_Users</flow>
     </flowAccesses>
     <flowAccesses>
         <enabled>false</enabled>

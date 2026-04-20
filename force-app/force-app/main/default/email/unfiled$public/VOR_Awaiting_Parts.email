@@ -1,0 +1,37 @@
+<div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+
+    <!-- Header -->
+    <div style="background-color: #dc3545; color: #ffffff; padding: 20px; text-align: center;">
+      <h1 style="margin: 0; font-size: 24px;">VOR – Awaiting Parts</h1>
+    </div>
+
+    <!-- Body -->
+    <div style="padding: 20px;">
+      <p style="font-size: 16px; margin-bottom: 10px;">Dear User,</p>
+
+      <p style="font-size: 14px; margin-bottom: 20px;">
+        VIN No. <b>{!VOR__c.Vehicle__r.VehicleIdentificationNumber}</b> has been marked as awaiting parts in the VOR report.
+        Please click on the link below for further details.
+      </p>
+
+      <!-- Link to VOR Record -->
+      <div style="text-align: center; margin-bottom: 20px;">
+        <a href="https://rivermobilityprivatelimited2--mainqa.sandbox.lightning.force.com/lightning/r/VOR__c/{!VOR__c.Id}/view"
+           style="display: inline-block; background-color: #dc3545; color: #ffffff;
+                  text-decoration: none; padding: 10px 20px; border-radius: 5px;
+                  font-size: 16px;">
+          View VOR Record
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <div style="background-color: #f9f9f9; padding: 10px; text-align: center; color: #555555; font-size: 12px;">
+        <p style="margin: 0;">Regards,</p>
+        <p style="margin: 0;">Team Salesforce</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>

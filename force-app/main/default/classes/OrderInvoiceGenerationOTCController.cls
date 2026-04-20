@@ -15,7 +15,6 @@ public without sharing class OrderInvoiceGenerationOTCController {
             Set<Id> vehicleIds = new Set<Id>();
             Map<Id,wrapperForEWIntegration> mapWhenAssignedVehicle = new Map<Id,wrapperForEWIntegration>();
             List<Id> orderIdsToProcessWhenAssignedVehicle = new List<Id>();
-            
             List<OrderItem> ordeProductList;
             
             if(!newOrderList.isEmpty()){
@@ -50,7 +49,7 @@ public without sharing class OrderInvoiceGenerationOTCController {
             if(vehicleMap!=null || !vehicleMap.isEmpty()){
                 ordeProductList = [Select Id,Type__c,Product2Id,Product2.Name,OrderId,Product2.ProductCode from OrderItem WHERE OrderId IN:orderIds];
             }
-           
+            
             System.debug('Order Product List==>'+ordeProductList);
             if(!ordeProductList.isEmpty()){
                 for(OrderItem oi : ordeProductList){

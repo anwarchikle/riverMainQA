@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>aniket.k@utilitarianlabs.com</contactEmail>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>OTC Integration App</label>
+    <orgScopedExternalApp>00DC3000002cfYs:OTC_Integration_App</orgScopedExternalApp>
+</ExternalClientApplication>

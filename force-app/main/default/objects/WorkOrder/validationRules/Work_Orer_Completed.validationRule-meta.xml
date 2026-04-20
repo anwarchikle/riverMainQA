@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Orer_Completed</fullName>
+    <active>false</active>
+    <description>Work order status cannot be changed once it&apos;s completed</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(PRIORVALUE(Status), &quot;Completed&quot;),
+    NOT(ISPICKVAL(Status, &quot;Completed&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>The status cannot be changed once it is set to &quot;Completed&quot;.</errorMessage>
+</ValidationRule>

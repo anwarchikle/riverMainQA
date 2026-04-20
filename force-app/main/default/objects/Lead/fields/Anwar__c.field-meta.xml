@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Anwar__c</fullName>
+    <label>Anwar</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Testing</fullName>
+                <default>false</default>
+                <label>Testing</label>
+            </value>
+            <value>
+                <fullName>Testing 1</fullName>
+                <default>false</default>
+                <label>Testing 1</label>
+            </value>
+            <value>
+                <fullName>Testing 2</fullName>
+                <default>false</default>
+                <label>Testing 2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

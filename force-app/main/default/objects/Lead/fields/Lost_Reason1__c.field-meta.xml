@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Reason1__c</fullName>
+    <label>Lost reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Changed Vehicle Preference</fullName>
+                <default>false</default>
+                <label>Changed Vehicle Preference</label>
+            </value>
+            <value>
+                <fullName>Financial Constraints</fullName>
+                <default>false</default>
+                <label>Financial Constraints</label>
+            </value>
+            <value>
+                <fullName>Found Better Deal Elsewhere</fullName>
+                <default>false</default>
+                <label>Found Better Deal Elsewhere</label>
+            </value>
+            <value>
+                <fullName>Unavailability of Desired Features</fullName>
+                <default>false</default>
+                <label>Unavailability of Desired Features</label>
+            </value>
+            <value>
+                <fullName>Delayed Delivery</fullName>
+                <default>false</default>
+                <label>Delayed Delivery</label>
+            </value>
+            <value>
+                <fullName>Change in Personal Circumstances</fullName>
+                <default>false</default>
+                <label>Change in Personal Circumstances</label>
+            </value>
+            <value>
+                <fullName>Displeased with Test Drive- Not satisfied with the performance or comfort of the vehicle after a test drive</fullName>
+                <default>false</default>
+                <label>Displeased with Test Drive- Not satisfied with the performance or comfort of the vehicle after a test drive</label>
+            </value>
+            <value>
+                <fullName>Mechanical or Quality Concerns-Discovered issues with the vehicle&apos;s quality or mechanical condition</fullName>
+                <default>false</default>
+                <label>Mechanical or Quality Concerns-Discovered issues with the vehicle&apos;s quality or mechanical condition</label>
+            </value>
+            <value>
+                <fullName>Poor customer service or unprofessional behavior from the dealership staff</fullName>
+                <default>false</default>
+                <label>Poor customer service or unprofessional behavior from the dealership staff</label>
+            </value>
+            <value>
+                <fullName>Decision to Buy Used Instead- Decides to purchase a used vehicle instead of a new one</fullName>
+                <default>false</default>
+                <label>Decision to Buy Used Instead- Decides to purchase a used vehicle instead of a new one</label>
+            </value>
+            <value>
+                <fullName>Vehicle not needed anymore</fullName>
+                <default>false</default>
+                <label>Vehicle not needed anymore</label>
+            </value>
+            <value>
+                <fullName>Lost via IVR</fullName>
+                <default>false</default>
+                <label>Lost via IVR</label>
+            </value>
+            <value>
+                <fullName>Others - need reason</fullName>
+                <default>false</default>
+                <label>Others - need reason</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

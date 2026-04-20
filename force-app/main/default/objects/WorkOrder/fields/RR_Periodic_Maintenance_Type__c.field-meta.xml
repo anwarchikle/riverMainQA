@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Periodic_Maintenance_Type__c</fullName>
+    <label>Periodic Maintenance Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>RR_Job_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1st Service</fullName>
+                <default>false</default>
+                <label>1st Service</label>
+            </value>
+            <value>
+                <fullName>2nd Service</fullName>
+                <default>false</default>
+                <label>2nd Service</label>
+            </value>
+            <value>
+                <fullName>3rd Service</fullName>
+                <default>false</default>
+                <label>3rd Service</label>
+            </value>
+            <value>
+                <fullName>4th Service</fullName>
+                <default>false</default>
+                <label>4th Service</label>
+            </value>
+            <value>
+                <fullName>5th Service</fullName>
+                <default>false</default>
+                <label>5th Service</label>
+            </value>
+            <value>
+                <fullName>6th Service</fullName>
+                <default>false</default>
+                <label>6th Service</label>
+            </value>
+            <value>
+                <fullName>7th Service</fullName>
+                <default>false</default>
+                <label>7th Service</label>
+            </value>
+            <value>
+                <fullName>8th Service</fullName>
+                <default>false</default>
+                <label>8th Service</label>
+            </value>
+            <value>
+                <fullName>9th Service</fullName>
+                <default>false</default>
+                <label>9th Service</label>
+            </value>
+            <value>
+                <fullName>10th Service</fullName>
+                <default>false</default>
+                <label>10th Service</label>
+            </value>
+            <value>
+                <fullName>11th Service</fullName>
+                <default>false</default>
+                <label>11th Service</label>
+            </value>
+            <value>
+                <fullName>12th Service</fullName>
+                <default>false</default>
+                <label>12th Service</label>
+            </value>
+            <value>
+                <fullName>13th Service</fullName>
+                <default>false</default>
+                <label>13th Service</label>
+            </value>
+            <value>
+                <fullName>14th Service</fullName>
+                <default>false</default>
+                <label>14th Service</label>
+            </value>
+            <value>
+                <fullName>15th Service</fullName>
+                <default>false</default>
+                <label>15th Service</label>
+            </value>
+            <value>
+                <fullName>16th Service</fullName>
+                <default>false</default>
+                <label>16th Service</label>
+            </value>
+            <value>
+                <fullName>17th Service</fullName>
+                <default>false</default>
+                <label>17th Service</label>
+            </value>
+            <value>
+                <fullName>18th Service</fullName>
+                <default>false</default>
+                <label>18th Service</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>1st Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>2nd Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>3rd Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>4th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>5th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>6th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>7th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>8th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>9th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>10th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>11th Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic maintenance</controllingFieldValue>
+            <valueName>12th Service</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

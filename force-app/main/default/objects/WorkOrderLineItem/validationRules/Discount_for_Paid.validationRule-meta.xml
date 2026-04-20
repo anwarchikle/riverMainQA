@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Discount_for_Paid</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(RR_Parts_Category__c, &quot;River Warranty&quot;),
+        ISPICKVAL(RR_Parts_Category__c, &quot;Insurance&quot;),
+        ISPICKVAL(RR_Parts_Category__c, &quot;EW(Extended Warranty)&quot;),
+        ISPICKVAL(RR_Parts_Category__c, &quot;Goodwill Warranty&quot;)
+    ),
+      Discount  &gt; 0 
+)</errorConditionFormula>
+    <errorDisplayField>Discount</errorDisplayField>
+    <errorMessage>Discount cannot be applied when the Parts Category is River Warranty, Insurance, Extended Warranty or Goodwill Warranty</errorMessage>
+</ValidationRule>

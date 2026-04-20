@@ -3,8 +3,8 @@ public class QueueableForImageTemplateMsgTest {
     
     @isTest
     static void testQueueableForImageTemplateMsg() {
-        Lead testLead1 = new Lead(FirstName = 'Test 1', LastName = 'lastName 1', Company = 'Test Company 1', LeadSource = 'Google', Dealer_Code__c = '292001', Phone = '1234567890');
-        Lead testLead2 = new Lead(FirstName = 'Test 2', LastName = 'lastName 2', Company = 'Test Company 2', LeadSource = 'Facebook', Dealer_Code__c = '292002', Phone = '0987654321');
+        Lead testLead1 = new Lead(FirstName = 'Test 1', LastName = 'lastName 1', Company = 'Test Company 1', LeadSource = 'Google', Dealer_Code__c = '292001', Phone = '1234567890',PostalCode='560068');
+        Lead testLead2 = new Lead(FirstName = 'Test 2', LastName = 'lastName 2', Company = 'Test Company 2', LeadSource = 'Facebook', Dealer_Code__c = '292002', Phone = '0987654321',PostalCode='560068');
         
         insert new List<Lead>{testLead1, testLead2};
             

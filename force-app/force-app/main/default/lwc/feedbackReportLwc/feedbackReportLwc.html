@@ -1,0 +1,80 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 12-01-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+     <lightning-card title="Feedback Summary Report" icon-name="custom:custom63">
+        <div class="filterArea">
+            <div class="firstInput">
+               <lightning-combobox name="progress"
+            label="Select Filter..."
+            value={filterValues}
+            placeholder="Select Filtere..."
+            options={filterOptions}
+            onchange={handleFilterChange}></lightning-combobox>
+
+            </div>
+           
+            <div class="secondInput">
+              <template if:true={rangeFilter}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_6-of-12"><lightning-input type="date" value={startDate} onchange={handleStartDateChange} label="Enter Start Date"></lightning-input></div>
+                    <div class="slds-col slds-size_6-of-12"><lightning-input type="date" value={endDate} onchange={handleEndDateChange} label="Enter End Date"></lightning-input></div>
+                </div>
+            </template>
+
+               <template if:true={monthFilter}>
+                   <lightning-combobox name="progress"
+                    label="Select Month..."
+                    value={monthValue}
+                    placeholder="Select Month..."
+                    options={monthOptions}
+                    onchange={handleMonthChange}></lightning-combobox>
+               </template>
+
+            </div>
+            
+        
+            
+        </div>
+        <div class="searchButtonArea">
+            <lightning-button label="Search" onclick={handleSearchForFeedback}></lightning-button>
+        </div>
+        
+        <div class="slds-p-around_medium">
+            <lightning-datatable
+                key-field="feedbackId"
+                data={reportData}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+        <!--Pagination Button-->
+        <div class="slds-p-around_medium slds-text-align_center">
+    <lightning-button 
+        label="Previous" 
+        onclick={handlePrevious}
+        disabled={disablePrevious}>
+    </lightning-button>
+
+    <span class="slds-p-horizontal_medium">
+        Page {page} of {totalPages}
+    </span>
+
+    <lightning-button 
+        label="Next" 
+        onclick={handleNext}
+        disabled={disableNext}>
+    </lightning-button>
+</div>
+        <!--Upto Here-->
+
+
+        <div class="slds-p-around_medium slds-text-align_right">
+            <lightning-button label="Download CSV" variant="brand" onclick={handleDownload}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales Manager Partner</label>
+    <permissionSets>AutomotiveInExperienceCloudPsl</permissionSets>
+    <permissionSets>Partner_Community_Permission_Set_Custom</permissionSets>
+    <permissionSets>force__AutomotiveSchedulerInExprcCloudPsl</permissionSets>
+    <permissionSets>force__FleetManagementInExprncCloudPsl</permissionSets>
+    <permissionSets>force__LeadInspectionForPartnersPartnerCommunityUser</permissionSets>
+    <permissionSets>force__LeadMngmntInExperienceCloudPsl</permissionSets>
+    <permissionSets>force__ManufacturingAdvAccForecastForCmtyPsl</permissionSets>
+    <permissionSets>force__ManufacturingSalesAgreementsForCmtyPsl</permissionSets>
+    <permissionSets>force__PRMForSlackPartnerCommunityUser</permissionSets>
+    <permissionSets>force__PerfMngmntInExperienceCloudPsl</permissionSets>
+    <permissionSets>force__PipelineInspectionForPartnersPartnerCommunityUser</permissionSets>
+    <permissionSets>force__ProductCatalogManagementPCUser</permissionSets>
+    <permissionSets>force__VisitMgmntInExperienceCloudPsl</permissionSets>
+    <permissionSets>force__WarrantyMgmtForExprcCloudPsl</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

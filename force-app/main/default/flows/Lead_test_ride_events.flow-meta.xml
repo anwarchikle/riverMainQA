@@ -230,6 +230,9 @@
         <label>Create Records 3</label>
         <locationX>314</locationX>
         <locationY>647</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Update_Lead</targetReference>
+        </connector>
         <inputAssignments>
             <field>Lead__c</field>
             <value>
@@ -274,6 +277,9 @@
         <label>Create Records 5</label>
         <locationX>578</locationX>
         <locationY>647</locationY>
+        <connector>
+            <targetReference>Copy_3_of_Update_Lead</targetReference>
+        </connector>
         <inputAssignments>
             <field>Lead__c</field>
             <value>
@@ -398,10 +404,39 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Copy_1_of_Update_Lead</name>
+        <label>Copy 1 of Update Lead</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Test Ride</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_2_of_Update_Lead</name>
+        <label>Copy 2 of Update Lead</label>
+        <locationX>1106</locationX>
+        <locationY>863</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Test Ride</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Copy_2_of_Update_Records_3</name>
         <label>Copy 2 of Update Records 3</label>
         <locationX>1106</locationX>
         <locationY>755</locationY>
+        <connector>
+            <targetReference>Copy_2_of_Update_Lead</targetReference>
+        </connector>
         <inputAssignments>
             <field>Name</field>
             <value>
@@ -435,6 +470,32 @@
         <inputReference>$Record.Test_Drives__r</inputReference>
     </recordUpdates>
     <recordUpdates>
+        <name>Copy_3_of_Update_Lead</name>
+        <label>Copy 3 of Update Lead</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Test Ride</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>842</locationX>
+        <locationY>863</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Test Ride</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>update_Lead_Status</name>
         <label>update Lead Status</label>
         <locationX>50</locationX>
@@ -442,7 +503,7 @@
         <inputAssignments>
             <field>Status</field>
             <value>
-                <stringValue>Awaiting Qualification</stringValue>
+                <stringValue>Follow Up</stringValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -452,6 +513,9 @@
         <label>Update Records 3</label>
         <locationX>842</locationX>
         <locationY>755</locationY>
+        <connector>
+            <targetReference>Update_Lead</targetReference>
+        </connector>
         <inputAssignments>
             <field>Name</field>
             <value>

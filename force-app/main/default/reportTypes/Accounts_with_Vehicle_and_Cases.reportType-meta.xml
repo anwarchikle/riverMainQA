@@ -424,6 +424,16 @@
             <field>Invoice_Sequence_Service_Insurance__c</field>
             <table>Account</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Dealer_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Customer_Id__c</field>
+            <table>Account</table>
+        </columns>
         <masterLabel>Accounts</masterLabel>
     </sections>
     <sections>
@@ -1281,6 +1291,11 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Phone__c</field>
+            <table>Account.Vehicles1__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Certificate__c</field>
             <table>Account.Vehicles1__r</table>
         </columns>
         <masterLabel>Vehicles</masterLabel>

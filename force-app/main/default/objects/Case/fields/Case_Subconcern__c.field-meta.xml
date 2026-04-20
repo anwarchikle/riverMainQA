@@ -1,0 +1,2529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Subconcern__c</fullName>
+    <label>Case Subconcern</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Concern__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Visor Damage</fullName>
+                <default>false</default>
+                <label>Visor Damage</label>
+            </value>
+            <value>
+                <fullName>Visor Fitment</fullName>
+                <default>false</default>
+                <label>Visor Fitment</label>
+            </value>
+            <value>
+                <fullName>Floor Mat Damage</fullName>
+                <default>false</default>
+                <label>Floor Mat Damage</label>
+            </value>
+            <value>
+                <fullName>Floor Mat Fitment</fullName>
+                <default>false</default>
+                <label>Floor Mat Fitment</label>
+            </value>
+            <value>
+                <fullName>Ladies Footrest Damage</fullName>
+                <default>false</default>
+                <label>Ladies Footrest Damage</label>
+            </value>
+            <value>
+                <fullName>Ladies Footrest Fitment</fullName>
+                <default>false</default>
+                <label>Ladies Footrest Fitment</label>
+            </value>
+            <value>
+                <fullName>Seat Replacement</fullName>
+                <default>false</default>
+                <label>Seat Replacement</label>
+            </value>
+            <value>
+                <fullName>Seat Cover Replace</fullName>
+                <default>false</default>
+                <label>Seat Cover Replace</label>
+            </value>
+            <value>
+                <fullName>Seat Cover Fitment</fullName>
+                <default>false</default>
+                <label>Seat Cover Fitment</label>
+            </value>
+            <value>
+                <fullName>Mobile mount Damage</fullName>
+                <default>false</default>
+                <label>Mobile mount Damage</label>
+            </value>
+            <value>
+                <fullName>Mobile mount Adjustment</fullName>
+                <default>false</default>
+                <label>Mobile mount Adjustment</label>
+            </value>
+            <value>
+                <fullName>Mobile mount Fitment</fullName>
+                <default>false</default>
+                <label>Mobile mount Fitment</label>
+            </value>
+            <value>
+                <fullName>LH Mirror Damage</fullName>
+                <default>false</default>
+                <label>LH Mirror Damage</label>
+            </value>
+            <value>
+                <fullName>LH Mirror Fitment</fullName>
+                <default>false</default>
+                <label>LH Mirror Fitment</label>
+            </value>
+            <value>
+                <fullName>RH Mirror Damage</fullName>
+                <default>false</default>
+                <label>RH Mirror Damage</label>
+            </value>
+            <value>
+                <fullName>RH Mirror Fitment</fullName>
+                <default>false</default>
+                <label>RH Mirror Fitment</label>
+            </value>
+            <value>
+                <fullName>Panier Mount LH Damage</fullName>
+                <default>false</default>
+                <label>Panier Mount LH Damage</label>
+            </value>
+            <value>
+                <fullName>Panier Mount LH Fitment</fullName>
+                <default>false</default>
+                <label>Panier Mount LH Fitment</label>
+            </value>
+            <value>
+                <fullName>Panier Mount RH Damage</fullName>
+                <default>false</default>
+                <label>Panier Mount RH Damage</label>
+            </value>
+            <value>
+                <fullName>Panier Mount RH Fitment</fullName>
+                <default>false</default>
+                <label>Panier Mount RH Fitment</label>
+            </value>
+            <value>
+                <fullName>Belt Noise</fullName>
+                <default>false</default>
+                <label>Belt Noise</label>
+            </value>
+            <value>
+                <fullName>Snap</fullName>
+                <default>false</default>
+                <label>Snap</label>
+            </value>
+            <value>
+                <fullName>Brakes Stuck</fullName>
+                <default>false</default>
+                <label>Brakes Stuck</label>
+            </value>
+            <value>
+                <fullName>Brakes Noise</fullName>
+                <default>false</default>
+                <label>Brakes Noise</label>
+            </value>
+            <value>
+                <fullName>Sponginess</fullName>
+                <default>false</default>
+                <label>Sponginess</label>
+            </value>
+            <value>
+                <fullName>Master Cylinder oil leak</fullName>
+                <default>false</default>
+                <label>Master Cylinder oil leak</label>
+            </value>
+            <value>
+                <fullName>Caliper oil leak</fullName>
+                <default>false</default>
+                <label>Caliper oil leak</label>
+            </value>
+            <value>
+                <fullName>Disc bent FR</fullName>
+                <default>false</default>
+                <label>Disc bent FR</label>
+            </value>
+            <value>
+                <fullName>Disc bent RR</fullName>
+                <default>false</default>
+                <label>Disc bent RR</label>
+            </value>
+            <value>
+                <fullName>Disc Rust FR</fullName>
+                <default>false</default>
+                <label>Disc Rust FR</label>
+            </value>
+            <value>
+                <fullName>Disc Rust RR</fullName>
+                <default>false</default>
+                <label>Disc Rust RR</label>
+            </value>
+            <value>
+                <fullName>FR Wheel Part Wornout</fullName>
+                <default>false</default>
+                <label>FR Wheel Part Wornout</label>
+            </value>
+            <value>
+                <fullName>RR Wheel Part Wornout</fullName>
+                <default>false</default>
+                <label>RR Wheel Part Wornout</label>
+            </value>
+            <value>
+                <fullName>Play Adjust</fullName>
+                <default>false</default>
+                <label>Play Adjust</label>
+            </value>
+            <value>
+                <fullName>Oil Top Up</fullName>
+                <default>false</default>
+                <label>Oil Top Up</label>
+            </value>
+            <value>
+                <fullName>Jerking</fullName>
+                <default>false</default>
+                <label>Jerking</label>
+            </value>
+            <value>
+                <fullName>MC Damage</fullName>
+                <default>false</default>
+                <label>MC Damage</label>
+            </value>
+            <value>
+                <fullName>Bootlamp Not working</fullName>
+                <default>false</default>
+                <label>Bootlamp Not working</label>
+            </value>
+            <value>
+                <fullName>Bootlamp Damaged</fullName>
+                <default>false</default>
+                <label>Bootlamp Damaged</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Stuck</fullName>
+                <default>false</default>
+                <label>Centre Stand Stuck</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Damaged</fullName>
+                <default>false</default>
+                <label>Centre Stand Damaged</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Fitment</fullName>
+                <default>false</default>
+                <label>Centre Stand Fitment</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Bent</fullName>
+                <default>false</default>
+                <label>Centre Stand Bent</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Loose</fullName>
+                <default>false</default>
+                <label>Centre Stand Loose</label>
+            </value>
+            <value>
+                <fullName>Centre Stand Rusting</fullName>
+                <default>false</default>
+                <label>Centre Stand Rusting</label>
+            </value>
+            <value>
+                <fullName>Lid Stuck</fullName>
+                <default>false</default>
+                <label>Lid Stuck</label>
+            </value>
+            <value>
+                <fullName>Lid Broken</fullName>
+                <default>false</default>
+                <label>Lid Broken</label>
+            </value>
+            <value>
+                <fullName>not charging</fullName>
+                <default>false</default>
+                <label>not charging</label>
+            </value>
+            <value>
+                <fullName>Unable to remove the charger</fullName>
+                <default>false</default>
+                <label>Unable to remove the charger</label>
+            </value>
+            <value>
+                <fullName>Solenoid Latching (no latch sound)</fullName>
+                <default>false</default>
+                <label>Solenoid Latching (no latch sound)</label>
+            </value>
+            <value>
+                <fullName>Crash Guard Damaged</fullName>
+                <default>false</default>
+                <label>Crash Guard Damaged</label>
+            </value>
+            <value>
+                <fullName>Crash Guard Rusting</fullName>
+                <default>false</default>
+                <label>Crash Guard Rusting</label>
+            </value>
+            <value>
+                <fullName>Crash Guard Loose</fullName>
+                <default>false</default>
+                <label>Crash Guard Loose</label>
+            </value>
+            <value>
+                <fullName>Crash Guard Fitment</fullName>
+                <default>false</default>
+                <label>Crash Guard Fitment</label>
+            </value>
+            <value>
+                <fullName>Regen Fault</fullName>
+                <default>false</default>
+                <label>Regen Fault</label>
+            </value>
+            <value>
+                <fullName>Missing Pixels</fullName>
+                <default>false</default>
+                <label>Missing Pixels</label>
+            </value>
+            <value>
+                <fullName>Time Delay</fullName>
+                <default>false</default>
+                <label>Time Delay</label>
+            </value>
+            <value>
+                <fullName>Display Flickering</fullName>
+                <default>false</default>
+                <label>Display Flickering</label>
+            </value>
+            <value>
+                <fullName>Cracks</fullName>
+                <default>false</default>
+                <label>Cracks</label>
+            </value>
+            <value>
+                <fullName>Faded</fullName>
+                <default>false</default>
+                <label>Faded</label>
+            </value>
+            <value>
+                <fullName>Warning Symbol</fullName>
+                <default>false</default>
+                <label>Warning Symbol</label>
+            </value>
+            <value>
+                <fullName>Delay Turn OFF</fullName>
+                <default>false</default>
+                <label>Delay Turn OFF</label>
+            </value>
+            <value>
+                <fullName>Not turning ON</fullName>
+                <default>false</default>
+                <label>Not turning ON</label>
+            </value>
+            <value>
+                <fullName>Charging time</fullName>
+                <default>false</default>
+                <label>Charging time</label>
+            </value>
+            <value>
+                <fullName>Blank</fullName>
+                <default>false</default>
+                <label>Blank</label>
+            </value>
+            <value>
+                <fullName>Vibration</fullName>
+                <default>false</default>
+                <label>Vibration</label>
+            </value>
+            <value>
+                <fullName>Fog formation</fullName>
+                <default>false</default>
+                <label>Fog formation</label>
+            </value>
+            <value>
+                <fullName>Spot/Airbubble</fullName>
+                <default>false</default>
+                <label>Spot/Airbubble</label>
+            </value>
+            <value>
+                <fullName>Foot Peg LH Broken</fullName>
+                <default>false</default>
+                <label>Foot Peg LH Broken</label>
+            </value>
+            <value>
+                <fullName>Foot Peg LH Loose</fullName>
+                <default>false</default>
+                <label>Foot Peg LH Loose</label>
+            </value>
+            <value>
+                <fullName>Foot Peg RH Broken</fullName>
+                <default>false</default>
+                <label>Foot Peg RH Broken</label>
+            </value>
+            <value>
+                <fullName>Foot Peg RH Loose</fullName>
+                <default>false</default>
+                <label>Foot Peg RH Loose</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Flickering</fullName>
+                <default>false</default>
+                <label>HeadLamp Flickering</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Led Fuse</fullName>
+                <default>false</default>
+                <label>HeadLamp Led Fuse</label>
+            </value>
+            <value>
+                <fullName>Focus issue</fullName>
+                <default>false</default>
+                <label>Focus issue</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Water entry</fullName>
+                <default>false</default>
+                <label>HeadLamp Water entry</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Rattling Noise</fullName>
+                <default>false</default>
+                <label>HeadLamp Rattling Noise</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Broken</fullName>
+                <default>false</default>
+                <label>HeadLamp Broken</label>
+            </value>
+            <value>
+                <fullName>HeadLamp Dim</fullName>
+                <default>false</default>
+                <label>HeadLamp Dim</label>
+            </value>
+            <value>
+                <fullName>Height Adjustment</fullName>
+                <default>false</default>
+                <label>Height Adjustment</label>
+            </value>
+            <value>
+                <fullName>Horn Not working</fullName>
+                <default>false</default>
+                <label>Horn Not working</label>
+            </value>
+            <value>
+                <fullName>Improper sound</fullName>
+                <default>false</default>
+                <label>Improper sound</label>
+            </value>
+            <value>
+                <fullName>Front Not Working</fullName>
+                <default>false</default>
+                <label>Front Not Working</label>
+            </value>
+            <value>
+                <fullName>Front Damage</fullName>
+                <default>false</default>
+                <label>Front Damage</label>
+            </value>
+            <value>
+                <fullName>Rear Not Working</fullName>
+                <default>false</default>
+                <label>Rear Not Working</label>
+            </value>
+            <value>
+                <fullName>Rear Damage</fullName>
+                <default>false</default>
+                <label>Rear Damage</label>
+            </value>
+            <value>
+                <fullName>Seat Fault</fullName>
+                <default>false</default>
+                <label>Seat Fault</label>
+            </value>
+            <value>
+                <fullName>Glovebox Fault</fullName>
+                <default>false</default>
+                <label>Glovebox Fault</label>
+            </value>
+            <value>
+                <fullName>Lockset Water entry</fullName>
+                <default>false</default>
+                <label>Lockset Water entry</label>
+            </value>
+            <value>
+                <fullName>Key Stuck</fullName>
+                <default>false</default>
+                <label>Key Stuck</label>
+            </value>
+            <value>
+                <fullName>Steering Fault</fullName>
+                <default>false</default>
+                <label>Steering Fault</label>
+            </value>
+            <value>
+                <fullName>Key lost</fullName>
+                <default>false</default>
+                <label>Key lost</label>
+            </value>
+            <value>
+                <fullName>Key bent</fullName>
+                <default>false</default>
+                <label>Key bent</label>
+            </value>
+            <value>
+                <fullName>Key loose</fullName>
+                <default>false</default>
+                <label>Key loose</label>
+            </value>
+            <value>
+                <fullName>Unable to change</fullName>
+                <default>false</default>
+                <label>Unable to change</label>
+            </value>
+            <value>
+                <fullName>Switch stuck</fullName>
+                <default>false</default>
+                <label>Switch stuck</label>
+            </value>
+            <value>
+                <fullName>Mode Broken</fullName>
+                <default>false</default>
+                <label>Mode Broken</label>
+            </value>
+            <value>
+                <fullName>Fade</fullName>
+                <default>false</default>
+                <label>Fade</label>
+            </value>
+            <value>
+                <fullName>Crack</fullName>
+                <default>false</default>
+                <label>Crack</label>
+            </value>
+            <value>
+                <fullName>Paint peel off</fullName>
+                <default>false</default>
+                <label>Paint peel off</label>
+            </value>
+            <value>
+                <fullName>Scratch</fullName>
+                <default>false</default>
+                <label>Scratch</label>
+            </value>
+            <value>
+                <fullName>Pannel Rattling Noise</fullName>
+                <default>false</default>
+                <label>Pannel Rattling Noise</label>
+            </value>
+            <value>
+                <fullName>Damaged/Broken</fullName>
+                <default>false</default>
+                <label>Damaged/Broken</label>
+            </value>
+            <value>
+                <fullName>Gap</fullName>
+                <default>false</default>
+                <label>Gap</label>
+            </value>
+            <value>
+                <fullName>Unable to reach top speed</fullName>
+                <default>false</default>
+                <label>Unable to reach top speed</label>
+            </value>
+            <value>
+                <fullName>Pickup Low</fullName>
+                <default>false</default>
+                <label>Pickup Low</label>
+            </value>
+            <value>
+                <fullName>PRCD Not Working</fullName>
+                <default>false</default>
+                <label>PRCD Not Working</label>
+            </value>
+            <value>
+                <fullName>PRCD Broken</fullName>
+                <default>false</default>
+                <label>PRCD Broken</label>
+            </value>
+            <value>
+                <fullName>SOC Drop</fullName>
+                <default>false</default>
+                <label>SOC Drop</label>
+            </value>
+            <value>
+                <fullName>Hyb. mode SOC drop</fullName>
+                <default>false</default>
+                <label>Hyb. mode SOC drop</label>
+            </value>
+            <value>
+                <fullName>Insufficient</fullName>
+                <default>false</default>
+                <label>Insufficient</label>
+            </value>
+            <value>
+                <fullName>Improper range display</fullName>
+                <default>false</default>
+                <label>Improper range display</label>
+            </value>
+            <value>
+                <fullName>During Ride</fullName>
+                <default>false</default>
+                <label>During Ride</label>
+            </value>
+            <value>
+                <fullName>Sudden cut OFF</fullName>
+                <default>false</default>
+                <label>Sudden cut OFF</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+            <value>
+                <fullName>Damage</fullName>
+                <default>false</default>
+                <label>Damage</label>
+            </value>
+            <value>
+                <fullName>Side stand Stuck</fullName>
+                <default>false</default>
+                <label>Side stand Stuck</label>
+            </value>
+            <value>
+                <fullName>Side stand Bent</fullName>
+                <default>false</default>
+                <label>Side stand Bent</label>
+            </value>
+            <value>
+                <fullName>Broken</fullName>
+                <default>false</default>
+                <label>Broken</label>
+            </value>
+            <value>
+                <fullName>Side stand Rusting</fullName>
+                <default>false</default>
+                <label>Side stand Rusting</label>
+            </value>
+            <value>
+                <fullName>Side stand Warning Symbol</fullName>
+                <default>false</default>
+                <label>Side stand Warning Symbol</label>
+            </value>
+            <value>
+                <fullName>Sensor Error</fullName>
+                <default>false</default>
+                <label>Sensor Error</label>
+            </value>
+            <value>
+                <fullName>Steering Loose</fullName>
+                <default>false</default>
+                <label>Steering Loose</label>
+            </value>
+            <value>
+                <fullName>Wobbling</fullName>
+                <default>false</default>
+                <label>Wobbling</label>
+            </value>
+            <value>
+                <fullName>Tight</fullName>
+                <default>false</default>
+                <label>Tight</label>
+            </value>
+            <value>
+                <fullName>Steering Noise</fullName>
+                <default>false</default>
+                <label>Steering Noise</label>
+            </value>
+            <value>
+                <fullName>Handlebar bent</fullName>
+                <default>false</default>
+                <label>Handlebar bent</label>
+            </value>
+            <value>
+                <fullName>Handlebar vibration</fullName>
+                <default>false</default>
+                <label>Handlebar vibration</label>
+            </value>
+            <value>
+                <fullName>Suspension Noise FR</fullName>
+                <default>false</default>
+                <label>Suspension Noise FR</label>
+            </value>
+            <value>
+                <fullName>Suspension Noise RR</fullName>
+                <default>false</default>
+                <label>Suspension Noise RR</label>
+            </value>
+            <value>
+                <fullName>Oil leak FR</fullName>
+                <default>false</default>
+                <label>Oil leak FR</label>
+            </value>
+            <value>
+                <fullName>Oil leak RR</fullName>
+                <default>false</default>
+                <label>Oil leak RR</label>
+            </value>
+            <value>
+                <fullName>Hard FR</fullName>
+                <default>false</default>
+                <label>Hard FR</label>
+            </value>
+            <value>
+                <fullName>Hard RR</fullName>
+                <default>false</default>
+                <label>Hard RR</label>
+            </value>
+            <value>
+                <fullName>Switch Gear LH Loose</fullName>
+                <default>false</default>
+                <label>Switch Gear LH Loose</label>
+            </value>
+            <value>
+                <fullName>Switch Gear LH Not working</fullName>
+                <default>false</default>
+                <label>Switch Gear LH Not working</label>
+            </value>
+            <value>
+                <fullName>Switch Gear LH Stuck</fullName>
+                <default>false</default>
+                <label>Switch Gear LH Stuck</label>
+            </value>
+            <value>
+                <fullName>Switch Gear LH Broken</fullName>
+                <default>false</default>
+                <label>Switch Gear LH Broken</label>
+            </value>
+            <value>
+                <fullName>Hard</fullName>
+                <default>false</default>
+                <label>Hard</label>
+            </value>
+            <value>
+                <fullName>Switch Gear RH Loose</fullName>
+                <default>false</default>
+                <label>Switch Gear RH Loose</label>
+            </value>
+            <value>
+                <fullName>Switch Gear RH Broken</fullName>
+                <default>false</default>
+                <label>Switch Gear RH Broken</label>
+            </value>
+            <value>
+                <fullName>Kill Switch Not working</fullName>
+                <default>false</default>
+                <label>Kill Switch Not working</label>
+            </value>
+            <value>
+                <fullName>Tailamp Not Working</fullName>
+                <default>false</default>
+                <label>Tailamp Not Working</label>
+            </value>
+            <value>
+                <fullName>Tailamp Flickering</fullName>
+                <default>false</default>
+                <label>Tailamp Flickering</label>
+            </value>
+            <value>
+                <fullName>Tailamp Led Fuse</fullName>
+                <default>false</default>
+                <label>Tailamp Led Fuse</label>
+            </value>
+            <value>
+                <fullName>Tailamp Water entry</fullName>
+                <default>false</default>
+                <label>Tailamp Water entry</label>
+            </value>
+            <value>
+                <fullName>Tailamp Rattling Noise</fullName>
+                <default>false</default>
+                <label>Tailamp Rattling Noise</label>
+            </value>
+            <value>
+                <fullName>Tailamp Broken</fullName>
+                <default>false</default>
+                <label>Tailamp Broken</label>
+            </value>
+            <value>
+                <fullName>Tailamp Dim</fullName>
+                <default>false</default>
+                <label>Tailamp Dim</label>
+            </value>
+            <value>
+                <fullName>Adjustment</fullName>
+                <default>false</default>
+                <label>Adjustment</label>
+            </value>
+            <value>
+                <fullName>Puncture</fullName>
+                <default>false</default>
+                <label>Puncture</label>
+            </value>
+            <value>
+                <fullName>Air Leak</fullName>
+                <default>false</default>
+                <label>Air Leak</label>
+            </value>
+            <value>
+                <fullName>Replacement</fullName>
+                <default>false</default>
+                <label>Replacement</label>
+            </value>
+            <value>
+                <fullName>USB Not working</fullName>
+                <default>false</default>
+                <label>USB Not working</label>
+            </value>
+            <value>
+                <fullName>USB Damaged</fullName>
+                <default>false</default>
+                <label>USB Damaged</label>
+            </value>
+            <value>
+                <fullName>Wheels Noise FR</fullName>
+                <default>false</default>
+                <label>Wheels Noise FR</label>
+            </value>
+            <value>
+                <fullName>Wheels Noise RR</fullName>
+                <default>false</default>
+                <label>Wheels Noise RR</label>
+            </value>
+            <value>
+                <fullName>Rim bent FR</fullName>
+                <default>false</default>
+                <label>Rim bent FR</label>
+            </value>
+            <value>
+                <fullName>Rim bent RR</fullName>
+                <default>false</default>
+                <label>Rim bent RR</label>
+            </value>
+            <value>
+                <fullName>Wobbling FR</fullName>
+                <default>false</default>
+                <label>Wobbling FR</label>
+            </value>
+            <value>
+                <fullName>Wobbling RR</fullName>
+                <default>false</default>
+                <label>Wobbling RR</label>
+            </value>
+            <value>
+                <fullName>Wheels Damaged</fullName>
+                <default>false</default>
+                <label>Wheels Damaged</label>
+            </value>
+            <value>
+                <fullName>Product- Price and Details</fullName>
+                <default>false</default>
+                <label>Product- Price and Details</label>
+            </value>
+            <value>
+                <fullName>Accessories- Price and Details</fullName>
+                <default>false</default>
+                <label>Accessories- Price and Details</label>
+            </value>
+            <value>
+                <fullName>Stores- Location and Details</fullName>
+                <default>false</default>
+                <label>Stores- Location and Details</label>
+            </value>
+            <value>
+                <fullName>App- Data Sync Issues</fullName>
+                <default>false</default>
+                <label>App- Data Sync Issues</label>
+            </value>
+            <value>
+                <fullName>App- Login Issues</fullName>
+                <default>false</default>
+                <label>App- Login Issues</label>
+            </value>
+            <value>
+                <fullName>App- Change Request</fullName>
+                <default>false</default>
+                <label>App- Change Request</label>
+            </value>
+            <value>
+                <fullName>Account- Change Request</fullName>
+                <default>false</default>
+                <label>Account- Change Request</label>
+            </value>
+            <value>
+                <fullName>Merchandise- Price and Details</fullName>
+                <default>false</default>
+                <label>Merchandise- Price and Details</label>
+            </value>
+            <value>
+                <fullName>Returns and Refunds- Online</fullName>
+                <default>false</default>
+                <label>Returns and Refunds- Online</label>
+            </value>
+            <value>
+                <fullName>Returns and Refunds- Offline</fullName>
+                <default>false</default>
+                <label>Returns and Refunds- Offline</label>
+            </value>
+            <value>
+                <fullName>Dealer Store - Sales &amp; Deliveries</fullName>
+                <default>false</default>
+                <label>Dealer Store - Sales &amp; Deliveries</label>
+            </value>
+            <value>
+                <fullName>COCO Store-  Sales &amp; Deliveries</fullName>
+                <default>false</default>
+                <label>COCO Store-  Sales &amp; Deliveries</label>
+            </value>
+            <value>
+                <fullName>Merchandise Related</fullName>
+                <default>false</default>
+                <label>Merchandise Related</label>
+            </value>
+            <value>
+                <fullName>Accessories Related</fullName>
+                <default>false</default>
+                <label>Accessories Related</label>
+            </value>
+            <value>
+                <fullName>Returns and Refunds</fullName>
+                <default>false</default>
+                <label>Returns and Refunds</label>
+            </value>
+            <value>
+                <fullName>Customer Care Issues</fullName>
+                <default>false</default>
+                <label>Customer Care Issues</label>
+            </value>
+            <value>
+                <fullName>Visor Replace</fullName>
+                <default>false</default>
+                <label>Visor Replace</label>
+            </value>
+            <value>
+                <fullName>Mobile mount Loose</fullName>
+                <default>false</default>
+                <label>Mobile mount Loose</label>
+            </value>
+            <value>
+                <fullName>Service Advisor Concerns</fullName>
+                <default>false</default>
+                <label>Service Advisor Concerns</label>
+            </value>
+            <value>
+                <fullName>Sales Concerns</fullName>
+                <default>false</default>
+                <label>Sales Concerns</label>
+            </value>
+            <value>
+                <fullName>Delivery Concerns</fullName>
+                <default>false</default>
+                <label>Delivery Concerns</label>
+            </value>
+            <value>
+                <fullName>Wrong Product Delivered</fullName>
+                <default>false</default>
+                <label>Wrong Product Delivered</label>
+            </value>
+            <value>
+                <fullName>Refund Concerns</fullName>
+                <default>false</default>
+                <label>Refund Concerns</label>
+            </value>
+            <value>
+                <fullName>Labour Charges</fullName>
+                <default>false</default>
+                <label>Labour Charges</label>
+            </value>
+            <value>
+                <fullName>Water Wash Unavailable</fullName>
+                <default>false</default>
+                <label>Water Wash Unavailable</label>
+            </value>
+            <value>
+                <fullName>Teeth wornout</fullName>
+                <default>false</default>
+                <label>Teeth wornout</label>
+            </value>
+            <value>
+                <fullName>Primary Snap</fullName>
+                <default>false</default>
+                <label>Primary Snap</label>
+            </value>
+            <value>
+                <fullName>Secondary Snap</fullName>
+                <default>false</default>
+                <label>Secondary Snap</label>
+            </value>
+            <value>
+                <fullName>Tension</fullName>
+                <default>false</default>
+                <label>Tension</label>
+            </value>
+            <value>
+                <fullName>Stuck</fullName>
+                <default>false</default>
+                <label>Stuck</label>
+            </value>
+            <value>
+                <fullName>Lever Damage RH</fullName>
+                <default>false</default>
+                <label>Lever Damage RH</label>
+            </value>
+            <value>
+                <fullName>FR Pad Wornout</fullName>
+                <default>false</default>
+                <label>FR Pad Wornout</label>
+            </value>
+            <value>
+                <fullName>FR Disc Wornout</fullName>
+                <default>false</default>
+                <label>FR Disc Wornout</label>
+            </value>
+            <value>
+                <fullName>RR Disc Wornout</fullName>
+                <default>false</default>
+                <label>RR Disc Wornout</label>
+            </value>
+            <value>
+                <fullName>Fitment</fullName>
+                <default>false</default>
+                <label>Fitment</label>
+            </value>
+            <value>
+                <fullName>Loose</fullName>
+                <default>false</default>
+                <label>Loose</label>
+            </value>
+            <value>
+                <fullName>Rusting</fullName>
+                <default>false</default>
+                <label>Rusting</label>
+            </value>
+            <value>
+                <fullName>Inlet Mechanism Fault</fullName>
+                <default>false</default>
+                <label>Inlet Mechanism Fault</label>
+            </value>
+            <value>
+                <fullName>Inlet Rubber Cap Damage</fullName>
+                <default>false</default>
+                <label>Inlet Rubber Cap Damage</label>
+            </value>
+            <value>
+                <fullName>Inlet Rubber Cap Replace</fullName>
+                <default>false</default>
+                <label>Inlet Rubber Cap Replace</label>
+            </value>
+            <value>
+                <fullName>Insertion Issue</fullName>
+                <default>false</default>
+                <label>Insertion Issue</label>
+            </value>
+            <value>
+                <fullName>Losse</fullName>
+                <default>false</default>
+                <label>Losse</label>
+            </value>
+            <value>
+                <fullName>Backlight Fault</fullName>
+                <default>false</default>
+                <label>Backlight Fault</label>
+            </value>
+            <value>
+                <fullName>Not Working</fullName>
+                <default>false</default>
+                <label>Not Working</label>
+            </value>
+            <value>
+                <fullName>Drop</fullName>
+                <default>false</default>
+                <label>Drop</label>
+            </value>
+            <value>
+                <fullName>Improper</fullName>
+                <default>false</default>
+                <label>Improper</label>
+            </value>
+            <value>
+                <fullName>sensor Replacement</fullName>
+                <default>false</default>
+                <label>sensor Replacement</label>
+            </value>
+            <value>
+                <fullName>noise</fullName>
+                <default>false</default>
+                <label>noise</label>
+            </value>
+            <value>
+                <fullName>Handlebar crack</fullName>
+                <default>false</default>
+                <label>Handlebar crack</label>
+            </value>
+            <value>
+                <fullName>Column rust</fullName>
+                <default>false</default>
+                <label>Column rust</label>
+            </value>
+            <value>
+                <fullName>Top locknut loose</fullName>
+                <default>false</default>
+                <label>Top locknut loose</label>
+            </value>
+            <value>
+                <fullName>Bearing rust</fullName>
+                <default>false</default>
+                <label>Bearing rust</label>
+            </value>
+            <value>
+                <fullName>Inner tube dent</fullName>
+                <default>false</default>
+                <label>Inner tube dent</label>
+            </value>
+            <value>
+                <fullName>Outer tube dent</fullName>
+                <default>false</default>
+                <label>Outer tube dent</label>
+            </value>
+            <value>
+                <fullName>Dustseal/Bearings RR</fullName>
+                <default>false</default>
+                <label>Dustseal/Bearings RR</label>
+            </value>
+            <value>
+                <fullName>Floor Mat Replace</fullName>
+                <default>false</default>
+                <label>Floor Mat Replace</label>
+            </value>
+            <value>
+                <fullName>Ladies Footrest Replacement</fullName>
+                <default>false</default>
+                <label>Ladies Footrest Replacement</label>
+            </value>
+            <value>
+                <fullName>Mobile mount Replace</fullName>
+                <default>false</default>
+                <label>Mobile mount Replace</label>
+            </value>
+            <value>
+                <fullName>LH Mirror Replacement</fullName>
+                <default>false</default>
+                <label>LH Mirror Replacement</label>
+            </value>
+            <value>
+                <fullName>RH Mirror Replacement</fullName>
+                <default>false</default>
+                <label>RH Mirror Replacement</label>
+            </value>
+            <value>
+                <fullName>Panier Mount RH Replace</fullName>
+                <default>false</default>
+                <label>Panier Mount RH Replace</label>
+            </value>
+            <value>
+                <fullName>Service Center Concerns</fullName>
+                <default>false</default>
+                <label>Service Center Concerns</label>
+            </value>
+            <value>
+                <fullName>Delivery Issues</fullName>
+                <default>false</default>
+                <label>Delivery Issues</label>
+            </value>
+            <value>
+                <fullName>Returns Concerns</fullName>
+                <default>false</default>
+                <label>Returns Concerns</label>
+            </value>
+            <value>
+                <fullName>Customer Care Associate Concerns</fullName>
+                <default>false</default>
+                <label>Customer Care Associate Concerns</label>
+            </value>
+            <value>
+                <fullName>Customer Care Manager Concerns</fullName>
+                <default>false</default>
+                <label>Customer Care Manager Concerns</label>
+            </value>
+            <value>
+                <fullName>Parts Unavailable</fullName>
+                <default>false</default>
+                <label>Parts Unavailable</label>
+            </value>
+            <value>
+                <fullName>Parts Price</fullName>
+                <default>false</default>
+                <label>Parts Price</label>
+            </value>
+            <value>
+                <fullName>Pick Drop Charges</fullName>
+                <default>false</default>
+                <label>Pick Drop Charges</label>
+            </value>
+            <value>
+                <fullName>Hygiene</fullName>
+                <default>false</default>
+                <label>Hygiene</label>
+            </value>
+            <value>
+                <fullName>Hospitality</fullName>
+                <default>false</default>
+                <label>Hospitality</label>
+            </value>
+            <value>
+                <fullName>Repairs Quality</fullName>
+                <default>false</default>
+                <label>Repairs Quality</label>
+            </value>
+            <value>
+                <fullName>Line damage</fullName>
+                <default>false</default>
+                <label>Line damage</label>
+            </value>
+            <value>
+                <fullName>Caliper Rear noise</fullName>
+                <default>false</default>
+                <label>Caliper Rear noise</label>
+            </value>
+            <value>
+                <fullName>Caliper Front noise</fullName>
+                <default>false</default>
+                <label>Caliper Front noise</label>
+            </value>
+            <value>
+                <fullName>MC oil leak</fullName>
+                <default>false</default>
+                <label>MC oil leak</label>
+            </value>
+            <value>
+                <fullName>Lever Damage LH</fullName>
+                <default>false</default>
+                <label>Lever Damage LH</label>
+            </value>
+            <value>
+                <fullName>Lever Replace LH</fullName>
+                <default>false</default>
+                <label>Lever Replace LH</label>
+            </value>
+            <value>
+                <fullName>RR Pad Wornout</fullName>
+                <default>false</default>
+                <label>RR Pad Wornout</label>
+            </value>
+            <value>
+                <fullName>RR Disc Rusting</fullName>
+                <default>false</default>
+                <label>RR Disc Rusting</label>
+            </value>
+            <value>
+                <fullName>Ineffective</fullName>
+                <default>false</default>
+                <label>Ineffective</label>
+            </value>
+            <value>
+                <fullName>Sensor Damage</fullName>
+                <default>false</default>
+                <label>Sensor Damage</label>
+            </value>
+            <value>
+                <fullName>Damaged</fullName>
+                <default>false</default>
+                <label>Damaged</label>
+            </value>
+            <value>
+                <fullName>Bent</fullName>
+                <default>false</default>
+                <label>Bent</label>
+            </value>
+            <value>
+                <fullName>Moisture Formation</fullName>
+                <default>false</default>
+                <label>Moisture Formation</label>
+            </value>
+            <value>
+                <fullName>Glitch</fullName>
+                <default>false</default>
+                <label>Glitch</label>
+            </value>
+            <value>
+                <fullName>Front replace</fullName>
+                <default>false</default>
+                <label>Front replace</label>
+            </value>
+            <value>
+                <fullName>Rear Replace</fullName>
+                <default>false</default>
+                <label>Rear Replace</label>
+            </value>
+            <value>
+                <fullName>Steering lock fault</fullName>
+                <default>false</default>
+                <label>Steering lock fault</label>
+            </value>
+            <value>
+                <fullName>Sudden drop</fullName>
+                <default>false</default>
+                <label>Sudden drop</label>
+            </value>
+            <value>
+                <fullName>Update</fullName>
+                <default>false</default>
+                <label>Update</label>
+            </value>
+            <value>
+                <fullName>Handlebar knocking</fullName>
+                <default>false</default>
+                <label>Handlebar knocking</label>
+            </value>
+            <value>
+                <fullName>wobling</fullName>
+                <default>false</default>
+                <label>wobling</label>
+            </value>
+            <value>
+                <fullName>Handlebar rust</fullName>
+                <default>false</default>
+                <label>Handlebar rust</label>
+            </value>
+            <value>
+                <fullName>Column bent</fullName>
+                <default>false</default>
+                <label>Column bent</label>
+            </value>
+            <value>
+                <fullName>Understeer</fullName>
+                <default>false</default>
+                <label>Understeer</label>
+            </value>
+            <value>
+                <fullName>Pre-Load</fullName>
+                <default>false</default>
+                <label>Pre-Load</label>
+            </value>
+            <value>
+                <fullName>Bent FR</fullName>
+                <default>false</default>
+                <label>Bent FR</label>
+            </value>
+            <value>
+                <fullName>Bent RR</fullName>
+                <default>false</default>
+                <label>Bent RR</label>
+            </value>
+            <value>
+                <fullName>Fault</fullName>
+                <default>false</default>
+                <label>Fault</label>
+            </value>
+            <value>
+                <fullName>Mode switch Fault</fullName>
+                <default>false</default>
+                <label>Mode switch Fault</label>
+            </value>
+            <value>
+                <fullName>Sticky Throttle</fullName>
+                <default>false</default>
+                <label>Sticky Throttle</label>
+            </value>
+            <value>
+                <fullName>Throttle cutoff</fullName>
+                <default>false</default>
+                <label>Throttle cutoff</label>
+            </value>
+            <value>
+                <fullName>Periodic Service</fullName>
+                <default>false</default>
+                <label>Periodic Service</label>
+            </value>
+            <value>
+                <fullName>Running Repairs</fullName>
+                <default>false</default>
+                <label>Running Repairs</label>
+            </value>
+            <value>
+                <fullName>Accidental Repairs</fullName>
+                <default>false</default>
+                <label>Accidental Repairs</label>
+            </value>
+            <value>
+                <fullName>Product Enquiry</fullName>
+                <default>false</default>
+                <label>Product Enquiry</label>
+            </value>
+            <value>
+                <fullName>Service Enquiry</fullName>
+                <default>false</default>
+                <label>Service Enquiry</label>
+            </value>
+            <value>
+                <fullName>Stores Enquiry</fullName>
+                <default>false</default>
+                <label>Stores Enquiry</label>
+            </value>
+            <value>
+                <fullName>Account Update</fullName>
+                <default>false</default>
+                <label>Account Update</label>
+            </value>
+            <value>
+                <fullName>App Related</fullName>
+                <default>false</default>
+                <label>App Related</label>
+            </value>
+            <value>
+                <fullName>Accessories Availibility Concerns</fullName>
+                <default>false</default>
+                <label>Accessories Availibility Concerns</label>
+            </value>
+            <value>
+                <fullName>FR Disc Rusting</fullName>
+                <default>false</default>
+                <label>FR Disc Rusting</label>
+            </value>
+            <value>
+                <fullName>Panier Mount LH Replace</fullName>
+                <default>false</default>
+                <label>Panier Mount LH Replace</label>
+            </value>
+            <value>
+                <fullName>Service Center Drop</fullName>
+                <default>false</default>
+                <label>Service Center Drop</label>
+            </value>
+            <value>
+                <fullName>Pickup &amp; Drop Service</fullName>
+                <default>false</default>
+                <label>Pickup &amp; Drop Service</label>
+            </value>
+            <value>
+                <fullName>Gen 1 software update</fullName>
+                <default>false</default>
+                <label>Gen 1 software update</label>
+            </value>
+            <value>
+                <fullName>Eco Mode Pickup</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Eco Mode Pickup</label>
+            </value>
+            <value>
+                <fullName>Eco mode pick up</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Eco mode pick up</label>
+            </value>
+            <value>
+                <fullName>Ladied Footrest Replacement</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Ladied Footrest Replacement</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg RH</controllingFieldValue>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <controllingFieldValue>PRCD</controllingFieldValue>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg RH</controllingFieldValue>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SOC</controllingFieldValue>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Drop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SOC</controllingFieldValue>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Improper</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SOC</controllingFieldValue>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Sudden drop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Software</controllingFieldValue>
+            <valueName>Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Merchandise Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Accessories Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Returns and Refunds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Product Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Service Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Stores Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Account Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>App Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>General Query</controllingFieldValue>
+            <valueName>Gen 1 software update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic Service</controllingFieldValue>
+            <valueName>Service Center Drop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Periodic Service</controllingFieldValue>
+            <valueName>Pickup &amp; Drop Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Running Repairs</controllingFieldValue>
+            <valueName>Running Repairs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accidental Repairs</controllingFieldValue>
+            <valueName>Accidental Repairs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Experience</controllingFieldValue>
+            <valueName>Service Advisor Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Experience</controllingFieldValue>
+            <valueName>Service Center Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Water Wash</controllingFieldValue>
+            <valueName>Water Wash Unavailable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <valueName>Foot Peg LH Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <valueName>Foot Peg LH Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <valueName>Foot Peg RH Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foot Peg LH</controllingFieldValue>
+            <valueName>Foot Peg RH Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Center</controllingFieldValue>
+            <valueName>Hygiene</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Center</controllingFieldValue>
+            <valueName>Hospitality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>COCO Store- Sales &amp; Deliveries</controllingFieldValue>
+            <controllingFieldValue>Dealer Store - Sales &amp; Deliveries</controllingFieldValue>
+            <controllingFieldValue>COCO Store-  Sales &amp; Deliveries</controllingFieldValue>
+            <valueName>Sales Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>COCO Store- Sales &amp; Deliveries</controllingFieldValue>
+            <controllingFieldValue>Dealer Store - Sales &amp; Deliveries</controllingFieldValue>
+            <controllingFieldValue>COCO Store-  Sales &amp; Deliveries</controllingFieldValue>
+            <valueName>Delivery Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Horn</controllingFieldValue>
+            <valueName>Horn Not working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Horn</controllingFieldValue>
+            <valueName>Improper sound</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Horn</controllingFieldValue>
+            <controllingFieldValue>PRCD</controllingFieldValue>
+            <controllingFieldValue>Bootlamp</controllingFieldValue>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Not Working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Booking Related</controllingFieldValue>
+            <controllingFieldValue>Other Payments Related</controllingFieldValue>
+            <controllingFieldValue>Merchandise Related</controllingFieldValue>
+            <valueName>Refund Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Front Not Working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Front Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Rear Not Working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Rear Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Front replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indicator</controllingFieldValue>
+            <valueName>Rear Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Seat Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Glovebox Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Lockset Water entry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Key Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Steering Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Key lost</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Key bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Key loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lockset</controllingFieldValue>
+            <valueName>Steering lock fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Care Associate Concerns</controllingFieldValue>
+            <valueName>Customer Care Associate Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mode</controllingFieldValue>
+            <valueName>Unable to change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mode</controllingFieldValue>
+            <valueName>Switch stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mode</controllingFieldValue>
+            <valueName>Mode Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Care Manager Concerns</controllingFieldValue>
+            <valueName>Customer Care Manager Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Performance</controllingFieldValue>
+            <valueName>Unable to reach top speed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Performance</controllingFieldValue>
+            <valueName>Pickup Low</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>PRCD</controllingFieldValue>
+            <valueName>PRCD Not Working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>PRCD</controllingFieldValue>
+            <valueName>PRCD Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>SOC Drop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Hyb. mode SOC drop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Insufficient</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Range</controllingFieldValue>
+            <valueName>Improper range display</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Visor Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Visor Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Floor Mat Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Floor Mat Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Ladies Footrest Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Ladies Footrest Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Seat Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Seat Cover Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Seat Cover Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Mobile mount Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Mobile mount Adjustment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Mobile mount Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>LH Mirror Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>LH Mirror Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>RH Mirror Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>RH Mirror Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount LH Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount LH Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount RH Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount RH Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Visor Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Mobile mount Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Floor Mat Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Ladies Footrest Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Mobile mount Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>LH Mirror Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>RH Mirror Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount RH Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Accessories Availibility Concerns</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Accessories</controllingFieldValue>
+            <valueName>Panier Mount LH Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Belt Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Snap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Teeth wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Primary Snap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Secondary Snap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>Tension</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belt</controllingFieldValue>
+            <valueName>noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Brakes Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Brakes Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Sponginess</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Master Cylinder oil leak</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Caliper oil leak</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Disc bent FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Disc bent RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Disc Rust FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Disc Rust RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>FR Wheel Part Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>RR Wheel Part Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Play Adjust</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Oil Top Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Jerking</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>MC Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Lever Damage RH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>FR Pad Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>FR Disc Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>RR Disc Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Line damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Caliper Rear noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Caliper Front noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>MC oil leak</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Lever Damage LH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Lever Replace LH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>RR Pad Wornout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>RR Disc Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>Ineffective</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brakes</controllingFieldValue>
+            <valueName>FR Disc Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bootlamp</controllingFieldValue>
+            <valueName>Bootlamp Not working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bootlamp</controllingFieldValue>
+            <valueName>Bootlamp Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bootlamp</controllingFieldValue>
+            <valueName>Sensor Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bootlamp</controllingFieldValue>
+            <valueName>Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <valueName>Centre Stand Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Damaged/Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <controllingFieldValue>Tyre</controllingFieldValue>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Centre Stand</controllingFieldValue>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Lid Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Lid Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>not charging</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Unable to remove the charger</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Solenoid Latching (no latch sound)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Inlet Mechanism Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Inlet Rubber Cap Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Inlet Rubber Cap Replace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Charger</controllingFieldValue>
+            <valueName>Insertion Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Crash Guard Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Crash Guard Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Crash Guard Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Crash Guard Fitment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Crash Guard</controllingFieldValue>
+            <valueName>Losse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Regen Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Missing Pixels</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Time Delay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Display Flickering</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Cracks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Faded</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Warning Symbol</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Delay Turn OFF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Not turning ON</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Charging time</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Blank</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Vibration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Fog formation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Spot/Airbubble</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Backlight Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Display</controllingFieldValue>
+            <valueName>Glitch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>All Parts</controllingFieldValue>
+            <valueName>Parts Unavailable</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Parts Price</controllingFieldValue>
+            <valueName>Parts Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Labour Charges</controllingFieldValue>
+            <valueName>Labour Charges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pick Drop Charges</controllingFieldValue>
+            <valueName>Pick Drop Charges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vehicle Power Cut OFF</controllingFieldValue>
+            <valueName>During Ride</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Repairs Quality</controllingFieldValue>
+            <valueName>Repairs Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Throttle</controllingFieldValue>
+            <valueName>Sudden cut OFF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Throttle</controllingFieldValue>
+            <valueName>No Response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Throttle</controllingFieldValue>
+            <valueName>Damage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Side stand Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Side stand Bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Side stand Rusting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Side stand Warning Symbol</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>Sensor Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Side stand</controllingFieldValue>
+            <valueName>sensor Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Steering Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Wobbling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Tight</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Steering Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Handlebar bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Handlebar vibration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Handlebar crack</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Column rust</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Top locknut loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Bearing rust</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Handlebar knocking</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>wobling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Handlebar rust</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Column bent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Steering</controllingFieldValue>
+            <valueName>Understeer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Suspension Noise FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Suspension Noise RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Oil leak FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Oil leak RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Hard FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Hard RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Inner tube dent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Outer tube dent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Pre-Load</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Bent FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suspension</controllingFieldValue>
+            <valueName>Bent RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Switch Gear LH Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Switch Gear LH Not working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Switch Gear LH Stuck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Switch Gear LH Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Hard</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Kill Switch Not working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear LH</controllingFieldValue>
+            <valueName>Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear RH</controllingFieldValue>
+            <valueName>Switch Gear RH Loose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear RH</controllingFieldValue>
+            <valueName>Switch Gear RH Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear RH</controllingFieldValue>
+            <valueName>Mode switch Fault</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear RH</controllingFieldValue>
+            <valueName>Sticky Throttle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switch Gear RH</controllingFieldValue>
+            <valueName>Throttle cutoff</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tyre</controllingFieldValue>
+            <valueName>Puncture</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tyre</controllingFieldValue>
+            <valueName>Air Leak</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USB</controllingFieldValue>
+            <valueName>USB Not working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>USB</controllingFieldValue>
+            <valueName>USB Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Wheels Noise FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Wheels Noise RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Rim bent FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Rim bent RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Wobbling FR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Wobbling RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Wheels Damaged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Wheels</controllingFieldValue>
+            <valueName>Dustseal/Bearings RR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Flickering</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Led Fuse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>Focus issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Water entry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Rattling Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>HeadLamp Dim</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>Height Adjustment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <valueName>Crack</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>HeadLamp</controllingFieldValue>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Moisture Formation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Fade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Paint peel off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Scratch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Pannel Rattling Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pannel</controllingFieldValue>
+            <valueName>Gap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Not Working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Flickering</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Led Fuse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Water entry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Rattling Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Broken</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Tailamp Dim</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tailamp</controllingFieldValue>
+            <valueName>Adjustment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Related</controllingFieldValue>
+            <valueName>Wrong Product Delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Related</controllingFieldValue>
+            <valueName>Delivery Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Related</controllingFieldValue>
+            <valueName>Returns Concerns</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

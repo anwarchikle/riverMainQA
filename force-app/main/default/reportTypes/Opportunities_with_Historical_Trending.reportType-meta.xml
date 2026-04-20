@@ -216,4 +216,12 @@
         </columns>
         <masterLabel>Opportunity (Historical)</masterLabel>
     </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Opportunity_Id__c</field>
+            <table>Opportunity</table>
+        </columns>
+        <masterLabel>Enquiries</masterLabel>
+    </sections>
 </ReportType>

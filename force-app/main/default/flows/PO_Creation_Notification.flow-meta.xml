@@ -10,17 +10,23 @@
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>$Record.Owner:User.Manager.Email</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -39,6 +45,7 @@
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>&lt;p&gt;Dear ASM,&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A New Purchase Order has been raised, please check the below details.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;PO Number : &lt;strong&gt;{!$Record.ProductRequestNumber}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PO Status :&lt;strong&gt; {!$Record.Status}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Raised By : &lt;strong&gt;{!Get_PO_Owner_Name.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Created Date : &lt;strong&gt;{!$Record.CreatedDate}&lt;/strong&gt;&lt;/p&gt;</stringValue>
             </value>
         </inputParameters>
@@ -62,17 +69,23 @@
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>$Record.Owner:User.Manager.Email</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -91,6 +104,7 @@
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>&lt;p&gt;Dear ASM,&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A New Purchase Order has been raised, please check the below details.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;PO Number : &lt;strong&gt;{!$Record.ProductRequestNumber}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PO Status :&lt;strong&gt; {!$Record.Status}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Raised By : &lt;strong&gt;{!Get_PO_Owner_Name.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Created Date : &lt;strong&gt;{!$Record.CreatedDate}&lt;/strong&gt;&lt;/p&gt;</stringValue>
             </value>
         </inputParameters>
@@ -154,17 +168,23 @@
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>$Record.Owner:User.Manager.Email</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -183,6 +203,7 @@
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>&lt;p&gt;Dear ASM,&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;A New Purchase Order has been raised, please check the below details.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;PO Number : &lt;strong&gt;{!$Record.ProductRequestNumber}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PO Status :&lt;strong&gt; {!$Record.Status}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Raised By : &lt;strong&gt;{!Get_PO_Owner_Name.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Created Date : &lt;strong&gt;{!$Record.CreatedDate}&lt;/strong&gt;&lt;/p&gt;</stringValue>
             </value>
         </inputParameters>

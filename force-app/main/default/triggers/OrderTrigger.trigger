@@ -11,7 +11,7 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         System.debug('Inside Order Insert or Updadte Trigger');
         OrderTriggerHandler.maintainOrderCounter(Trigger.new);
         NewOrderTriggerHandler.updateCityOnOrderFromPrefferedSeller(Trigger.new, Trigger.oldMap);
-        
+        System.debug('Inside Order Insert or Updadte Trigger');
     }
     
     if (Trigger.isBefore && Trigger.isInsert) {
@@ -39,6 +39,9 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(Trigger.new, Trigger.oldMap);//commented by Aniket on 04/02/2026
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoRTORegVehicleOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoInvoiceGenerationOTCOrder(Trigger.new, Trigger.oldMap);
+        NewOrderTriggerHandler.sendEamilToCustomerOnRTORegistration(Trigger.new, Trigger.oldMap);
+        NewOrderTriggerHandler.updateVehicleOwnerOnStatusReadyForDelivery(Trigger.new, Trigger.oldMap);
+        
         
         // OrderTriggerHandler.sendPDFAfterRTO(Trigger.new,Trigger.oldMap);
         
@@ -75,6 +78,9 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         
         OrderInvoiceGenerationOTCController.eWAndRSACallout(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
         ExtendedWarrantyForVehicleOrder.punchOTCMethod(Trigger.new, Trigger.oldMap); // added by Aniket on 19/09/2025
+        RSASubscriptionCreation.createSubscription(Trigger.new, Trigger.oldMap);// added by Aniket on 14/04/2026
+        OrderStatusHandler.updateVehicle(Trigger.new, Trigger.oldMap);//add by anwar on 15/4/26 ---> vehicle current owner was not getting changed and now it is working
+ 
     }
     
     if (Trigger.isAfter && Trigger.isInsert) {
