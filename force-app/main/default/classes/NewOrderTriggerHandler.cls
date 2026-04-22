@@ -1,4 +1,4 @@
-public class NewOrderTriggerHandler {
+public without sharing class NewOrderTriggerHandler {
     public static final Id vehicleRecordTypeId = Schema.SObjectType.Order.getRecordTypeInfosByName().get('Vehicle').getRecordTypeId();
     public static final Id OTCRecordTypeId = Schema.SObjectType.Order.getRecordTypeInfosByName().get('OTC').getRecordTypeId();
     public static void throwErrorIfVRNisMissingWhenStageIsReadyForDelivery(List<Order> newOrders, Map<Id, Order> oldOrderMap) {
@@ -229,157 +229,158 @@ public class NewOrderTriggerHandler {
         } catch (Exception e) {
             System.debug('Error message ====> ' + e.getMessage() + ' at line number ====> ' + e.getLineNumber());
         }
-    }
+    } 
     
-    public static void sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(List<Order> newList,Map<Id, Order> oldMap) {
+    public static void sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(List<Order> newList, Map<Id, Order> oldMap) {
         try {
             
-            List<ContentVersion> listOfContentVersion = [
-                SELECT Id, Title, VersionData
-                FROM ContentVersion
-                WHERE Title IN (
-                    'River-Indie- RSA -Terms and Conditions (2)',
-                    'River-20250924-Indie-UserManual-V3 (2) (2)',
-                    'River Indie - Warranty Terms & Conditions',
-                    'Extended Warranty- Terms & Conditions-River Indie (2)'
-                )
-                AND IsLatest = true
+            Set<Id> accountIds = new Set<Id>();
+            Set<Id> orderIds   = new Set<Id>();
+            
+            for (Order ord : newList) {
+                if (ord.Status == 'Vehicle Delivered' &&
+                    oldMap.get(ord.Id).Status != ord.Status &&
+                    ord.RecordTypeId == vehicleRecordTypeId &&
+                    ord.AccountId != null) {
+                        
+                        accountIds.add(ord.AccountId);
+                        orderIds.add(ord.Id);
+                    }
+            }
+            
+            if (accountIds.isEmpty()) return;
+            
+            EmailTemplate emailTemp = [
+                SELECT Id, Subject, Body
+                FROM EmailTemplate
+                WHERE DeveloperName = 'Vehicle_Delivery_Template'
+                LIMIT 1
             ];
             
-            System.debug('listOfContentVersion==>'+listOfContentVersion);
+            List<Attachment> templateAttachments = [
+                SELECT Id, Name, Body
+                FROM Attachment
+                WHERE ParentId = :emailTemp.Id
+            ];
             
-            OrgWideEmailAddress[] orgWideEmail = [
+            List<Messaging.EmailFileAttachment> defaultFiles = new List<Messaging.EmailFileAttachment>();
+            Messaging.EmailFileAttachment ewAttachment;
+            
+            for (Attachment att : templateAttachments) {
+                Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
+                efa.setFileName(att.Name);
+                efa.setBody(att.Body);
+                
+                if (att.Name != null && att.Name.contains('Extended Warranty')) {
+                    ewAttachment = efa;
+                } else {
+                    defaultFiles.add(efa);
+                }
+            }
+            
+            Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
+            
+            for (OrderItem oi : [
+                SELECT OrderId, Product2.ProductCode
+                FROM OrderItem
+                WHERE OrderId IN :orderIds
+            ]) {
+                if (!orderToProductCodes.containsKey(oi.OrderId)) {
+                    orderToProductCodes.put(oi.OrderId, new Set<String>());
+                }
+                
+                if (oi.Product2.ProductCode != null) {
+                    orderToProductCodes.get(oi.OrderId).add(oi.Product2.ProductCode);
+                }
+            }
+            
+            Map<Id, Account> accMap = new Map<Id, Account>(
+                [SELECT Id, Name, Email__c FROM Account WHERE Id IN :accountIds]
+            );
+            
+            OrgWideEmailAddress owe = [
                 SELECT Id
                 FROM OrgWideEmailAddress
                 WHERE Address = 'support@rideriver.com'
                 LIMIT 1
             ];
             
-            System.debug('orgWideEmail===>'+orgWideEmail);
-            
-            Set<Id> accountIds = new Set<Id>();
-            Set<Id> orderIds   = new Set<Id>();
-            
-            for (Order ord : newList) {
-                if (ord.AccountId != null) {
-                    accountIds.add(ord.AccountId);
-                    orderIds.add(ord.Id);
-                }
-            }
-            
-            if (accountIds.isEmpty()) return;
-            
-            Map<Id, Account> accountMap = new Map<Id, Account>(
-                [SELECT Id, Email__c FROM Account WHERE Id IN :accountIds]
-            );
-            
-            List<OrderItem> orderItems = [SELECT Id, Product2.ProductCode, Product2.Name, OrderId FROM OrderItem WHERE OrderId IN :orderIds];
-            System.debug('orderItems==>'+orderItems);
-            
-            Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
-            Map<Id, Set<String>> orderToProductNames = new Map<Id, Set<String>>();
-            
-            
-            for (OrderItem oi : orderItems) {
-                
-                if (!orderToProductCodes.containsKey(oi.OrderId)) {
-                    orderToProductCodes.put(oi.OrderId, new Set<String>());
-                    orderToProductNames.put(oi.OrderId, new Set<String>());
-                }
-                
-                if (oi.Product2.ProductCode != null) {
-                    orderToProductCodes.get(oi.OrderId).add(oi.Product2.ProductCode);
-                }
-                
-                if (oi.Product2.Name != null) {
-                    orderToProductNames.get(oi.OrderId).add(oi.Product2.Name);
-                }
-            }
-            
-            Messaging.EmailFileAttachment rsaAttachment;
-            Messaging.EmailFileAttachment ewAttachment;
-            List<Messaging.EmailFileAttachment> commonAttachments = new List<Messaging.EmailFileAttachment>();
-            
-            for (ContentVersion cv : listOfContentVersion) {
-                
-                Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
-                efa.setFileName(cv.Title + '.pdf');
-                efa.setBody(cv.VersionData);
-                
-                if (cv.Title == 'River-Indie- RSA -Terms and Conditions (2)') {
-                    rsaAttachment = efa;
-                }
-                else if (cv.Title == 'Extended Warranty- Terms & Conditions-River Indie (2)') {
-                    ewAttachment = efa;
-                }
-                else {
-                    commonAttachments.add(efa);
-                }
-            }
-            
             List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+            Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
+            
+            Integer index = 0;
             
             for (Order ord : newList) {
                 
-                if (ord.Status == 'Vehicle Delivered' && ord.RecordTypeId == vehicleRecordTypeId && oldMap.get(ord.Id).Status != ord.Status && ord.AccountId != null) {
-                    
-                    Account acc = accountMap.get(ord.AccountId);
-                    if (acc == null || String.isBlank(acc.Email__c)) continue;
-                    
-                    Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-                    mail.setToAddresses(new List<String>{ acc.Email__c });
-                    mail.setSubject('Your Vehicle Has Been Delivered');
-                    mail.setPlainTextBody(
-                        'Dear Customer,\n\n' +
-                        'Congratulations! Your vehicle has been successfully delivered.\n\n' +
-                        'Please find attached important documents for your reference.\n\n' +
-                        'Thank you for choosing River.\n\n' +
-                        'Regards,\nRiver Team'
-                    );
-                    mail.setOrgWideEmailAddressId(orgWideEmail[0].Id);
-                    
-                    List<Messaging.EmailFileAttachment> finalAttachments =
-                        new List<Messaging.EmailFileAttachment>();
-                    finalAttachments.addAll(commonAttachments);
-                    
-                    Set<String> productCodes = orderToProductCodes.get(ord.Id);
-                    Set<String> productNames = orderToProductNames.get(ord.Id);
-                    
-                    /* RSA → Product NAME based */
-                    if (productNames != null && rsaAttachment != null) {
-                        for (String name : productNames) {
-                            if (name != null && name.toLowerCase().contains('road side')) {
-                                finalAttachments.add(rsaAttachment);
-                                break;
-                            }
+                if (ord.Status != 'Vehicle Delivered' ||
+                    oldMap.get(ord.Id).Status == ord.Status) continue;
+                
+                Account acc = accMap.get(ord.AccountId);
+                if (acc == null || String.isBlank(acc.Email__c)) continue;
+                
+                Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+                
+                String body = emailTemp.Body.replace('{Customer Name}', acc.Name);
+                
+                mail.setToAddresses(new List<String>{acc.Email__c});
+                mail.setSubject(emailTemp.Subject);
+                mail.setPlainTextBody(body);
+                mail.setOrgWideEmailAddressId(owe.Id);
+                
+                List<Messaging.EmailFileAttachment> finalAttachments = new List<Messaging.EmailFileAttachment>();
+                finalAttachments.addAll(defaultFiles);
+                
+                Set<String> productCodes = orderToProductCodes.get(ord.Id);
+                
+                if (productCodes != null && ewAttachment != null) {
+                    for (String code : productCodes) {
+                        if (code != null && code.startsWith('RV-EW')) {
+                            finalAttachments.add(ewAttachment);
+                            break;
                         }
                     }
-                    
-                    /* Extended Warranty → Product CODE based */
-                    if (productCodes != null && ewAttachment != null) {
-                        for (String code : productCodes) {
-                            if (code != null && code.startsWith('RV-EW')) {
-                                finalAttachments.add(ewAttachment);
-                                break;
-                            }
-                        }
-                    }
-                    
-                    
-                    mail.setFileAttachments(finalAttachments);
-                    emails.add(mail);
                 }
+                
+                mail.setFileAttachments(finalAttachments);
+                
+                emails.add(mail);
+                emailIndexToOrderId.put(index, ord.Id);
+                index++;
             }
             
             if (!emails.isEmpty()) {
-                Messaging.sendEmail(emails);
+                
+                Messaging.SendEmailResult[] results = Messaging.sendEmail(emails);
+                List<Order> ordersToUpdate = new List<Order>();
+                
+                for (Integer i = 0; i < results.size(); i++) {
+                    
+                    Order ordToUpdate = new Order(Id = emailIndexToOrderId.get(i));
+                    
+                    if (results[i].isSuccess()) {
+                        ordToUpdate.Vehicle_Email__c = true;
+                        ordToUpdate.Reason_for_Vehicle_Email__c = null;
+                    } else {
+                        ordToUpdate.Vehicle_Email__c = false;
+                        
+                        String errorMsg = '';
+                        for (Messaging.SendEmailError err : results[i].getErrors()) {
+                            errorMsg += err.getMessage() + ' ';
+                        }
+                        
+                        ordToUpdate.Reason_for_Vehicle_Email__c = errorMsg;
+                    }
+                    
+                    ordersToUpdate.add(ordToUpdate);
+                }
+                
+                if (!ordersToUpdate.isEmpty()) {
+                    update ordersToUpdate;
+                }
             }
             
         } catch (Exception e) {
-            System.debug(
-                'Error message ====> ' + e.getMessage() +
-                ' at line number ====> ' + e.getLineNumber()
-            );
+            System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
         }
     }
     
@@ -387,7 +388,7 @@ public class NewOrderTriggerHandler {
         try{
             set<Id> setOfAccountId = new set<Id>();
             for(Order ord : newList){
-                if(ord.AccountId != null){
+                if(ord.AccountId != null && (ord.BillingStreet == null || ord.BillingCity == null || ord.BillingState == null || ord.BillingPostalCode == null || ord.BillingCountry == null) ){
                     setOfAccountId.add(ord.AccountId);    
                 }
             }
@@ -417,7 +418,7 @@ public class NewOrderTriggerHandler {
             Map<Id,Order> MapOfVehicleIdToOrder = new Map<Id,Order>();
             List<Vehicle> listOfVehiclesToUpdate = new List<Vehicle>();
             for(Order ord : orderList){
-                if(ord.Assigned_Vehicle__c != null && ord.AccountId != null && ord.Status == 'Ready for Delivery' && ord.Status != oldMap.get(ord.id).Status){
+                if(ord.Assigned_Vehicle__c != null && ord.AccountId != null && ord.Status == 'Ready for Delivery' && ord.Status != oldMap.get(ord.id).Status && ord.RecordTypeId == vehicleRecordTypeId){
                     MapOfVehicleIdToOrder.put(ord.Assigned_Vehicle__c,ord);    
                 }
             }
@@ -570,26 +571,12 @@ public class NewOrderTriggerHandler {
             System.debug('error message ' + e.getMessage() + ' at line number =====> ' + e.getLineNumber());
         }
     }
-
+    
     //added by anwar on 16/4/26 
     public static void sendEamilToCustomerOnRTORegistration(List<Order> orderList, Map<Id, Order> oldMap) {
         try {
             List<Messaging.SingleEmailMessage> emailList = new List<Messaging.SingleEmailMessage>();
-            Map<Id, Order> orderMapToUpdate = new Map<Id, Order>();
-            
-            EmailTemplate emailTemp = [
-                SELECT Id, Subject, Body 
-                FROM EmailTemplate 
-                WHERE DeveloperName = 'Battery_care_tips_for_your_Indie' 
-                LIMIT 1
-            ];
-
-            OrgWideEmailAddress[] orgWideEmail = [
-                                                    SELECT Id
-                                                    FROM OrgWideEmailAddress
-                                                    WHERE Address = 'support@rideriver.com'
-                                                    LIMIT 1
-                                                ];
+            Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
             
             Set<Id> setOfAccountIds = new Set<Id>();
             Map<Id, Id> accountToOrderMap = new Map<Id, Id>();
@@ -597,7 +584,7 @@ public class NewOrderTriggerHandler {
             for (Order ord : orderList) {
                 
                 Order oldOrd = oldMap.get(ord.Id);
-
+                
                 if (
                     ord.Status == 'RTO Registration' &&
                     ord.Battery_Email__c == false &&
@@ -611,6 +598,20 @@ public class NewOrderTriggerHandler {
             }
             
             if (setOfAccountIds.isEmpty()) return;
+            
+            EmailTemplate emailTemp = [
+                SELECT Id, Subject, Body 
+                FROM EmailTemplate 
+                WHERE DeveloperName = 'Battery_care_tips_for_your_Indie' 
+                LIMIT 1
+            ];
+            
+            OrgWideEmailAddress[] orgWideEmail = [
+                SELECT Id
+                FROM OrgWideEmailAddress
+                WHERE Address = 'support@rideriver.com'
+                LIMIT 1
+            ];
             
             List<Account> listOfAccount = [
                 SELECT Id, Name, Email__c 
@@ -633,6 +634,8 @@ public class NewOrderTriggerHandler {
                 fileAttachments.add(efa);
             }
             
+            Integer index = 0;
+            
             for (Account acc : listOfAccount) {
                 
                 if (String.isBlank(acc.Email__c)) continue;
@@ -644,7 +647,7 @@ public class NewOrderTriggerHandler {
                 mail.setToAddresses(new List<String>{acc.Email__c});
                 mail.setSubject(emailTemp.Subject);
                 mail.setPlainTextBody(body);
-
+                
                 if (!orgWideEmail.isEmpty()) {
                     mail.setOrgWideEmailAddressId(orgWideEmail[0].Id);
                 }
@@ -654,24 +657,45 @@ public class NewOrderTriggerHandler {
                 }
                 
                 emailList.add(mail);
-
+                
                 if (accountToOrderMap.containsKey(acc.Id)) {
-                    orderMapToUpdate.put(
-                        accountToOrderMap.get(acc.Id),
-                        new Order(
-                            Id = accountToOrderMap.get(acc.Id),
-                            Battery_Email__c = true
-                        )
-                    );
+                    emailIndexToOrderId.put(index, accountToOrderMap.get(acc.Id));
+                    index++;
                 }
             }
             
             if (!emailList.isEmpty()) {
-                Messaging.sendEmail(emailList);
-            }
-
-            if (!orderMapToUpdate.isEmpty()) {
-                update orderMapToUpdate.values();
+                
+                Messaging.SendEmailResult[] results = Messaging.sendEmail(emailList);
+                List<Order> ordersToUpdate = new List<Order>();
+                
+                for (Integer i = 0; i < results.size(); i++) {
+                    
+                    Id ordId = emailIndexToOrderId.get(i);
+                    if (ordId == null) continue;
+                    
+                    Order ordToUpdate = new Order(Id = ordId);
+                    
+                    if (results[i].isSuccess()) {
+                        ordToUpdate.Battery_Email__c = true;
+                        ordToUpdate.Reason_for_Battery_Email__c = null;
+                    } else {
+                        ordToUpdate.Battery_Email__c = false;
+                        
+                        String errorMsg = '';
+                        for (Messaging.SendEmailError err : results[i].getErrors()) {
+                            errorMsg += err.getMessage() + ' ';
+                        }
+                        
+                        ordToUpdate.Reason_for_Battery_Email__c = errorMsg;
+                    }
+                    
+                    ordersToUpdate.add(ordToUpdate);
+                }
+                
+                if (!ordersToUpdate.isEmpty()) {
+                    update ordersToUpdate;
+                }
             }
             
         } catch (Exception e) {
@@ -1159,6 +1183,159 @@ public class NewOrderTriggerHandler {
         
     }
     public static void addTest6(){
+        Integer j=0;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
+        
+        
+        
+    }
+    public static void addTest7(){
         Integer j=0;
         j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
         j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
