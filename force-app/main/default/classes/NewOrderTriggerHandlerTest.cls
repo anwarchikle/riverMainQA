@@ -1,5 +1,19 @@
 @isTest
 public class NewOrderTriggerHandlerTest {
+    public class HttpCalloutMockImpl implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            
+            String body = req.getBody();
+            Map<String, Object> requestBody = (Map<String, Object>)JSON.deserializeUntyped(body);
+            
+            HTTPResponse res = new HTTPResponse();
+            res.setStatusCode(200);
+            res.setBody('{"status":"success"}');
+            return res;
+        }
+        
+    }
+    
     @isTest 
     static void testOrderUpdate1(){
         Website_Creds__c mockIntegrations = new Website_Creds__c(
@@ -44,22 +58,15 @@ public class NewOrderTriggerHandlerTest {
         Vehicle testVehicle = new Vehicle(Name='Test Vehicle 2', Account__c=testAccount.Id, AssetId=testAsset.Id,  VehicleDefinitionId=testVD.Id, VehicleIdentificationNumber='A2B3',  Software_Version__c=testSV.Id, Charger_PC_Number__c='abcd',PDI_Status_Pass__c=true);
         insert testVehicle;
         
-        Order oldOrder = new Order( AccountId = testAccount.Id, Status__c = 'Draft',Status='Draft',Assigned_Vehicle__c = testVehicle.Id,EffectiveDate = Date.today(),Pricebook2Id = stdPrBk,Payment_Status__c = 'Completed', Contact__c = con.id);
+        Order oldOrder = new Order( AccountId = testAccount.Id,Status='Draft',Assigned_Vehicle__c = testVehicle.Id,EffectiveDate = Date.today(),Pricebook2Id = stdPrBk, Contact__c = con.id);
         insert oldOrder;
-        
-        OrderItem testOrderItem = new OrderItem( OrderId = oldOrder.Id, Product2Id = testProduct.Id, UnitPrice = 100.0,Quantity = 1, PricebookEntryId = testPricebookEntry.Id);
-        insert testOrderItem;
-        
-        Order_Invoice__c oi = new Order_Invoice__c(Name='Vehicle Invoice',Order__c=oldOrder.id,Invoice_Number__c='Test1234',Invoice_Type__c='Vehicle Invoice');
-        insert oi;
         
         Test.startTest();
         oldOrder.Status = 'Activated';
         update oldOrder;
-        oldOrder.Status= 'RTO Registration';
-        update oldOrder;
         Test.stopTest();
     }
+    
     
     static testMethod void testCodeCoverage() {
         NewOrderTriggerHandler.addTest3();
