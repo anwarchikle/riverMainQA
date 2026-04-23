@@ -36,7 +36,8 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         NewOrderTriggerHandler.onOrderCancelRemoveVehicleAndRemovePurchaseDateAndSoldDateInVehicle(Trigger.new, Trigger.oldMap);
         OrderTriggerHandler.sendWhatsAppAfterOrderCreation(Trigger.new, Trigger.oldMap);
         form22Controller.handleOrderUpdate(Trigger.new, Trigger.oldMap);
-        NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(Trigger.new, Trigger.oldMap);//commented by Aniket on 04/02/2026
+        NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(Trigger.new, Trigger.oldMap);
+        NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterInvoiceGenerationOnOTC(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoRTORegVehicleOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.TaggingInvoicetoOrderProductWhenOrderStatusChangestoInvoiceGenerationOTCOrder(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.sendEamilToCustomerOnRTORegistration(Trigger.new, Trigger.oldMap);
