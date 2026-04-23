@@ -303,6 +303,7 @@ public class LeadTriggerHandler {
             
             Set<String> setOfPhoneNumbers = new Set<String>();
             Set<Id> currentLeadIds = new Set<Id>();
+            Set<String> setOfPincode = new Set<String>();
             
             for (Lead ledRec : newLeads) {
                 if (!String.isBlank(ledRec.Phone)) {
@@ -311,9 +312,14 @@ public class LeadTriggerHandler {
                 if (ledRec.Id != null) {
                     currentLeadIds.add(ledRec.Id);
                 }
+                
+                if(ledRec.PostalCode != null){
+                    setOfPincode.add(ledRec.PostalCode);
+                }
             }
             
             if (setOfPhoneNumbers.isEmpty()) return;
+            
             Map<String, Account> phoneToAccountMap = new Map<String, Account>();
             if (!isConverting) {
                 for (Account acc : [SELECT Id, Phone FROM Account WHERE Phone IN :setOfPhoneNumbers]) {
@@ -323,9 +329,30 @@ public class LeadTriggerHandler {
                 }
             }
             
-            List<Lead> existingLeads = [SELECT Id, Phone, CreatedDate, IsConverted, ConvertedAccountId, LeadSource 
+            List<Lead> existingLeads = [SELECT Id, Phone, CreatedDate, IsConverted, ConvertedAccountId, LeadSource,PostalCode
                                         FROM Lead WHERE Phone IN :setOfPhoneNumbers AND Id NOT IN :currentLeadIds 
                                         ORDER BY CreatedDate DESC];
+            
+            Map<String, List<User>> pincodeToUsersMap = new Map<String, List<User>>();
+            Map<Id, String> dealerToPincodeMap = new Map<Id, String>();
+            for (Pin_Code__c pinRec : [SELECT Id, Area_Pincode__c, Dealer_Service_Center__c FROM Pin_Code__c WHERE Area_Pincode__c IN :setOfPincode]) {
+                if (pinRec.Dealer_Service_Center__c != null && pinRec.Area_Pincode__c != null) {
+                    dealerToPincodeMap.put(pinRec.Dealer_Service_Center__c, pinRec.Area_Pincode__c);
+                }
+            }
+            
+            for (User usr : [SELECT Id, Name, Contact.AccountId FROM User WHERE IsActive = true AND Contact.AccountId IN :dealerToPincodeMap.keySet()]) {
+                Id dealerId = usr.Contact.AccountId;
+                String pincode = dealerToPincodeMap.get(dealerId);
+                
+                if (pincode != null) {
+                    if (!pincodeToUsersMap.containsKey(pincode)) {
+                        pincodeToUsersMap.put(pincode, new List<User>());
+                    }
+                    pincodeToUsersMap.get(pincode).add(usr);
+                }
+            }
+            
             Map<String, Lead> phoneToLatestLead = new Map<String, Lead>();
             for (Lead ld : existingLeads) {
                 if (!phoneToLatestLead.containsKey(ld.Phone)) {
@@ -335,6 +362,7 @@ public class LeadTriggerHandler {
             
             Map<Id, Lead> leadUpdateMap = new Map<Id, Lead>();
             Map<Id, Account> accountUpdateMap = new Map<Id, Account>();
+            Map<Id, Opportunity> oppInsertMap = new Map<Id, Opportunity>();
             Set<Id> leadsToDeleteIds = new Set<Id>();
             
             String profileName = [SELECT Name FROM Profile WHERE Id = :UserInfo.getProfileId()].Name;
@@ -355,7 +383,14 @@ public class LeadTriggerHandler {
                                                                                              Duplicate_Sources__c = String.valueOf(newLead.LeadSource)
                                                                                             )
                                                 );
-                            
+                            if(existingLead.PostalCode != newLead.PostalCode){
+                                List<User> usrList = pincodeToUsersMap.get(newLead.PostalCode);
+                                oppInsertMap.put(existingLead.ConvertedAccountId, new Opportunity( AccountId = existingLead.ConvertedAccountId,Name = newLead.Name, 
+                                                                                                  Phone__c = newLead.Phone,CloseDate = system.today().addDays(30),
+                                                                                                  OwnerId = usrList[0].Id
+                                                                                                 )
+                                                );    
+                            }
                             if (newLead.Id != null) {
                                 leadsToDeleteIds.add(newLead.Id);
                             }
@@ -364,7 +399,8 @@ public class LeadTriggerHandler {
                             Lead ldToUpdate = new Lead(
                                 Id = existingLead.Id,
                                 Repeat_Lead_Within_90_Days__c = true,
-                                Duplicate_Sources__c = String.valueOf(newLead.LeadSource)
+                                Duplicate_Sources__c = String.valueOf(newLead.LeadSource),
+                                PostalCode = existingLead.PostalCode == null ? newLead.PostalCode : existingLead.PostalCode
                             );
                             
                             if (profileName == 'Sales Manager (Partner)') {
@@ -383,6 +419,7 @@ public class LeadTriggerHandler {
             
             if (!leadUpdateMap.isEmpty()) update leadUpdateMap.values();
             if (!accountUpdateMap.isEmpty()) update accountUpdateMap.values();
+            if(!oppInsertMap.isEmpty()) Insert oppInsertMap.values();
             
             if (!leadsToDeleteIds.isEmpty()) {
                 System.enqueueJob(new DeleteLeadQueue(leadsToDeleteIds));

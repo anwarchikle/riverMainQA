@@ -238,30 +238,17 @@ public without sharing class NewOrderTriggerHandler {
             Set<Id> orderIds   = new Set<Id>();
             
             for (Order ord : newList) {
-                if (ord.Status == 'Vehicle Delivered' &&
-                    oldMap.get(ord.Id).Status != ord.Status &&
-                    ord.RecordTypeId == vehicleRecordTypeId &&
-                    ord.AccountId != null) {
-                        
-                        accountIds.add(ord.AccountId);
-                        orderIds.add(ord.Id);
-                    }
+                if (ord.Status == 'Vehicle Delivered' && oldMap.get(ord.Id).Status != ord.Status && ord.RecordTypeId == vehicleRecordTypeId && ord.AccountId != null) {
+                    accountIds.add(ord.AccountId);
+                    orderIds.add(ord.Id);
+                }
             }
             
             if (accountIds.isEmpty()) return;
             
-            EmailTemplate emailTemp = [
-                SELECT Id, Subject, Body
-                FROM EmailTemplate
-                WHERE DeveloperName = 'Vehicle_Delivery_Template'
-                LIMIT 1
-            ];
+            EmailTemplate emailTemp = [SELECT Id, Subject, Body FROM EmailTemplate WHERE DeveloperName = 'Vehicle_Delivery_Template' LIMIT 1 ];
             
-            List<Attachment> templateAttachments = [
-                SELECT Id, Name, Body
-                FROM Attachment
-                WHERE ParentId = :emailTemp.Id
-            ];
+            List<Attachment> templateAttachments = [SELECT Id, Name, Body FROM Attachment WHERE ParentId = :emailTemp.Id];
             
             List<Messaging.EmailFileAttachment> defaultFiles = new List<Messaging.EmailFileAttachment>();
             Messaging.EmailFileAttachment ewAttachment;
@@ -270,51 +257,36 @@ public without sharing class NewOrderTriggerHandler {
                 Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
                 efa.setFileName(att.Name);
                 efa.setBody(att.Body);
-                
-                if (att.Name != null && att.Name.contains('Extended Warranty')) {
+                defaultFiles.add(efa);
+               /* if (att.Name != null && att.Name.contains('Extended Warranty')) {
                     ewAttachment = efa;
                 } else {
                     defaultFiles.add(efa);
-                }
+                } */
             }
             
             Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
             
-            for (OrderItem oi : [
-                SELECT OrderId, Product2.ProductCode
-                FROM OrderItem
-                WHERE OrderId IN :orderIds
-            ]) {
+            for (OrderItem oi : [SELECT OrderId, Product2.ProductCode FROM OrderItem WHERE OrderId IN :orderIds]) {
                 if (!orderToProductCodes.containsKey(oi.OrderId)) {
                     orderToProductCodes.put(oi.OrderId, new Set<String>());
                 }
-                
                 if (oi.Product2.ProductCode != null) {
                     orderToProductCodes.get(oi.OrderId).add(oi.Product2.ProductCode);
                 }
             }
             
-            Map<Id, Account> accMap = new Map<Id, Account>(
-                [SELECT Id, Name, Email__c FROM Account WHERE Id IN :accountIds]
-            );
+            Map<Id, Account> accMap = new Map<Id, Account>([SELECT Id, Name, Email__c FROM Account WHERE Id IN :accountIds]);
             
-            OrgWideEmailAddress owe = [
-                SELECT Id
-                FROM OrgWideEmailAddress
-                WHERE Address = 'support@rideriver.com'
-                LIMIT 1
-            ];
+            OrgWideEmailAddress owe = [SELECT Id FROM OrgWideEmailAddress WHERE Address = 'support@rideriver.com' LIMIT 1];
             
             List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
             Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
-            
             Integer index = 0;
             
             for (Order ord : newList) {
-                
-                if (ord.Status != 'Vehicle Delivered' ||
-                    oldMap.get(ord.Id).Status == ord.Status) continue;
-                
+                if (ord.Status != 'Vehicle Delivered' || oldMap.get(ord.Id).Status == ord.Status) continue;
+
                 Account acc = accMap.get(ord.AccountId);
                 if (acc == null || String.isBlank(acc.Email__c)) continue;
                 
@@ -330,15 +302,154 @@ public without sharing class NewOrderTriggerHandler {
                 List<Messaging.EmailFileAttachment> finalAttachments = new List<Messaging.EmailFileAttachment>();
                 finalAttachments.addAll(defaultFiles);
                 
-                Set<String> productCodes = orderToProductCodes.get(ord.Id);
                 
-                if (productCodes != null && ewAttachment != null) {
+              /*  Set<String> productCodes = orderToProductCodes.get(ord.Id);
+                  if (productCodes != null && ewAttachment != null) {
                     for (String code : productCodes) {
                         if (code != null && code.startsWith('RV-EW')) {
                             finalAttachments.add(ewAttachment);
                             break;
                         }
                     }
+                } */
+                
+                mail.setFileAttachments(finalAttachments);
+                
+                emails.add(mail);
+                emailIndexToOrderId.put(index, ord.Id);
+                index++;
+            }
+            
+            if (!emails.isEmpty()) {
+                
+                Messaging.SendEmailResult[] results = Messaging.sendEmail(emails);
+                List<Order> ordersToUpdate = new List<Order>();
+                
+                for (Integer i = 0; i < results.size(); i++) {
+                    
+                    Order ordToUpdate = new Order(Id = emailIndexToOrderId.get(i));
+                    
+                    if (results[i].isSuccess()) {
+                        ordToUpdate.Vehicle_Email__c = true;
+                        ordToUpdate.Reason_for_Vehicle_Email__c = null;
+                    } else {
+                        ordToUpdate.Vehicle_Email__c = false;
+                        
+                        String errorMsg = '';
+                        for (Messaging.SendEmailError err : results[i].getErrors()) {
+                            errorMsg += err.getMessage() + ' ';
+                        }
+                        
+                        ordToUpdate.Reason_for_Vehicle_Email__c = errorMsg;
+                    }
+                    
+                    ordersToUpdate.add(ordToUpdate);
+                }
+                
+                if (!ordersToUpdate.isEmpty()) {
+                    update ordersToUpdate;
+                }
+            }
+            
+        } catch (Exception e) {
+            System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
+        }
+    }
+    
+    public static void sendEmailAndAttachmentsToCustomerAfterInvoiceGenerationOnOTC(List<Order> newList, Map<Id, Order> oldMap) {
+        try {
+            
+            Set<Id> accountIds = new Set<Id>();
+            Set<Id> orderIds   = new Set<Id>();
+            
+            for (Order ord : newList) {
+                if (ord.Status == 'Invoice Generation' && oldMap.get(ord.Id).Status != ord.Status && ord.RecordTypeId == OTCRecordTypeId && ord.AccountId != null) {
+                    accountIds.add(ord.AccountId);
+                    orderIds.add(ord.Id);
+                }
+            }
+            
+            if (accountIds.isEmpty()) return;
+            
+            EmailTemplate emailTemp = [SELECT Id, Subject, Body FROM EmailTemplate WHERE DeveloperName = 'OTC_Template' LIMIT 1 ];
+            
+            List<Attachment> templateAttachments = [SELECT Id, Name, Body FROM Attachment WHERE ParentId = :emailTemp.Id];
+            
+            Messaging.EmailFileAttachment defaultFiles;
+            Messaging.EmailFileAttachment ewAttachment;
+            
+            for (Attachment att : templateAttachments) {
+                Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
+                efa.setFileName(att.Name);
+                efa.setBody(att.Body);
+                
+               if (att.Name != null && att.Name.contains('Extended Warranty')) {
+                    ewAttachment = efa;
+                } else {
+                    defaultFiles = efa;
+                }
+            }
+            
+            Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
+            
+            for (OrderItem oi : [SELECT OrderId, Product2.ProductCode FROM OrderItem WHERE OrderId IN :orderIds]) {
+                if (!orderToProductCodes.containsKey(oi.OrderId)) {
+                    orderToProductCodes.put(oi.OrderId, new Set<String>());
+                }
+                if (oi.Product2.ProductCode != null) {
+                    orderToProductCodes.get(oi.OrderId).add(oi.Product2.ProductCode);
+                }
+            }
+            
+            Map<Id, Account> accMap = new Map<Id, Account>([SELECT Id, Name, Email__c FROM Account WHERE Id IN :accountIds]);
+            
+            OrgWideEmailAddress owe = [SELECT Id FROM OrgWideEmailAddress WHERE Address = 'support@rideriver.com' LIMIT 1];
+            
+            List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+            Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
+            Integer index = 0;
+            
+            for (Order ord : newList) {
+                
+                if (ord.Status != 'Invoice Generation' || oldMap.get(ord.Id).Status == ord.Status) continue;
+                
+                Account acc = accMap.get(ord.AccountId);
+                if (acc == null || String.isBlank(acc.Email__c)) continue;
+                
+                Set<String> productCodes = orderToProductCodes.get(ord.Id);
+                
+                Boolean hasEW = false;
+                Boolean hasRSA = false;
+                
+                if (productCodes != null) {
+                    for (String code : productCodes) {
+                        if (code != null && code.startsWith('RV-EW')) {
+                            hasEW = true;
+                        }
+                        if (code != null && code.startsWith('RSA-G2')) {
+                            hasRSA = true;
+                        }
+                    }
+                }
+                
+                if (!hasEW && !hasRSA) continue;
+                Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+                
+                String body = emailTemp.Body.replace('{Customer Name}', acc.Name);
+                
+                mail.setToAddresses(new List<String>{acc.Email__c});
+                mail.setSubject(emailTemp.Subject);
+                mail.setPlainTextBody(body);
+                mail.setOrgWideEmailAddressId(owe.Id);
+                
+                List<Messaging.EmailFileAttachment> finalAttachments = new List<Messaging.EmailFileAttachment>();
+                
+                if (hasEW && ewAttachment != null) {
+                    finalAttachments.add(ewAttachment);
+                }
+                
+                if (hasRSA && defaultFiles != null) {
+                    finalAttachments.add(defaultFiles);
                 }
                 
                 mail.setFileAttachments(finalAttachments);

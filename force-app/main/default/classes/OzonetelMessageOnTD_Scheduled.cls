@@ -23,7 +23,7 @@ public class OzonetelMessageOnTD_Scheduled implements Queueable, Database.Allows
                 SELECT Id, Test_Ride_Date__c, 
                        Lead__r.Phone, Lead__r.PostalCode,
                        Opportunity__r.Phone__c, 
-                       Opportunity__r.Account.Phone 
+                       Opportunity__r.Account.Phone,Lead__c
                 FROM Test_Drive__c 
                 WHERE Id = :currentTdId LIMIT 1
             ];
@@ -124,14 +124,14 @@ public class OzonetelMessageOnTD_Scheduled implements Queueable, Database.Allows
             Http http = new Http();
             HttpResponse res = http.send(req);
             
-            handleResponse(req, res, phone);
+            handleResponse(req, res, phone,config,td);//changed by Aniket on 21/04/2026
             
         }catch(Exception e){
             System.debug('Callout Error => ' + e.getMessage());
         }
     }
     
-    private void handleResponse(HttpRequest req, HttpResponse res, String phone){
+    private void handleResponse(HttpRequest req, HttpResponse res, String phone,Ozontel_Whatsaap_Msg__c config,Test_Drive__c td){
         System.debug('Response Body ===> ' + (res != null ? res.getBody() : null));
         
         if(res == null){
@@ -150,10 +150,12 @@ public class OzonetelMessageOnTD_Scheduled implements Queueable, Database.Allows
                 
                 String status = String.valueOf(responseMap.get('status'));
                 String message = String.valueOf(responseMap.get('message'));
+                String msg_id = String.valueOf(responseMap.get('id'));//added by Aniket on 21/04/2026
                 
                 if(status != null && status.toLowerCase() == 'success'){
                     System.debug('Message ===> ' + message);
                     insertLog(req, res, 'Success', phone);
+                    createMessageManagerRecord(td.Lead__c,msg_id,config.Template_Name__c,message);//added by Aniket on 21/04/2026
                 }else{
                     insertLog(req, res, 'Failed', phone);
                 }
@@ -180,6 +182,22 @@ public class OzonetelMessageOnTD_Scheduled implements Queueable, Database.Allows
             insert logObj;
         }catch(Exception e){
             System.debug('Log Insert Error => ' + e.getMessage());
+        }
+    }
+    public static void createMessageManagerRecord(Id leadId,String message_id,String template_name,String message_status){
+        try{
+            Message_Manager__c m = new Message_Manager__c();
+            m.Lead__c = leadId;
+            m.Message_Id__c = message_id;
+            m.Template_Name__c = template_name;
+            m.Message_Status__c = message_status;
+            m.Sent_Date_Time__c = System.now();
+            m.Message_Type__c = 'WhatsApp';
+ 
+            insert m;
+ 
+        }catch(Exception e){
+            System.debug('Error Occurred ===> '+e.getMessage() + ' at Line Number ===>'+e.getLineNumber());
         }
     }
 }
