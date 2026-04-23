@@ -27,7 +27,7 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
             ];
 
             if(String.isNotBlank(l.Phone)){
-                sendWhatsApp(l.Phone);
+                sendWhatsApp(l);
             }
 
             enqueueNext();
@@ -43,7 +43,7 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
         }
     }
 
-    private void sendWhatsApp(String phone){
+    private void sendWhatsApp(Lead l){
         try{
             Ozontel_Whatsaap_Msg__c config = 
                 Ozontel_Whatsaap_Msg__c.getInstance('cx_not_interested');
@@ -56,7 +56,7 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
             req.setHeader('apikey', config.Api_Key__c);
             req.setHeader('Content-Type', 'application/json');
 
-            String finalPhone = '91' + phone;
+            String finalPhone = '91' + l.Phone;
 
             Map<String, Object> bodyMap = new Map<String, Object>{
                 'recipient' => new Map<String, Object>{
@@ -76,18 +76,18 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
             Http http = new Http();
             HttpResponse res = http.send(req);
 
-            handleResponse(req, res, phone);
+            handleResponse(req, res, l, config);
 
         }catch(Exception e){
             System.debug('Callout Error => ' + e.getMessage());
         }
     }
 
-    private void handleResponse(HttpRequest req, HttpResponse res, String phone){
+    private void handleResponse(HttpRequest req, HttpResponse res, Lead l, Ozontel_Whatsaap_Msg__c config){
         System.debug('Response Body ===> ' + (res != null ? res.getBody() : null));
         
         if(res == null){
-            insertLog(req, null, 'Failed', phone);
+            insertLog(req, null, 'Failed', l.Phone);
             return;
         }
         
@@ -102,19 +102,29 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
                 
                 String status = String.valueOf(responseMap.get('status'));
                 String message = String.valueOf(responseMap.get('message'));
+                String msgId = responseMap.containsKey('message_id') 
+                                ? String.valueOf(responseMap.get('message_id')) 
+                                : null;
                 
                 if(status != null && status.toLowerCase() == 'success'){
-                    System.debug('Message ===> ' + message);
-                    insertLog(req, res, 'Success', phone);
+                    insertLog(req, res, 'Success', l.Phone);
+
+                    createMessageManagerRecord(
+                        l.Id,
+                        msgId,
+                        config.Template_Name__c,
+                        message
+                    );
+
                 }else{
-                    insertLog(req, res, 'Failed', phone);
+                    insertLog(req, res, 'Failed', l.Phone);
                 }
             }else{
-                insertLog(req, res, 'Failed', phone);
+                insertLog(req, res, 'Failed', l.Phone);
             }
             
         }else{
-            insertLog(req, res, 'Failed', phone);
+            insertLog(req, res, 'Failed', l.Phone);
         }
     }
     
@@ -123,15 +133,27 @@ public class OzonetelLeadClosedLostQueue implements Queueable, Database.AllowsCa
             Integration_log__c logObj = new Integration_log__c();
             logObj.Integration_Type__c = 'IVR WhatsApp';
             logObj.Request_Payload__c = req != null ? req.getBody() : null;
-            
-            String responseBody = res != null ? res.getBody() : null;
-            logObj.Response_Payload__c = responseBody;
-            logObj.Phone__c =phone;
-            
+            logObj.Response_Payload__c = res != null ? res.getBody() : null;
+            logObj.Phone__c = phone;
             logObj.Status__c = status;
             insert logObj;
         }catch(Exception e){
             System.debug('Log Insert Error => ' + e.getMessage());
+        }
+    }
+
+    public static void createMessageManagerRecord(Id leadId,String message_id,String template_name,String message_status){
+        try{
+            Message_Manager__c m = new Message_Manager__c();
+            m.Lead__c = leadId;
+            m.Message_Id__c = message_id;
+            m.Template_Name__c = template_name;
+            m.Message_Status__c = message_status;
+            m.Sent_Date_Time__c = System.now();
+            m.Message_Type__c = 'WhatsApp';
+            insert m;
+        }catch(Exception e){
+            System.debug('Error Occurred ===> '+e.getMessage() + ' at Line Number ===>'+e.getLineNumber());
         }
     }
 }
