@@ -277,6 +277,9 @@ public class LeadTriggerHandler {
                     ledRec.Stores_Name__c = pinRec.Dealer_Service_Center__r.Store_Name__c;
                     ledRec.PostalCode     = pinRec.Area_Pincode__c;
                 }
+                if(ledRec.PostalCode != null && !pincodeMap.containsKey(ledRec.PostalCode)){
+                    ledRec.Future_Lead__c = true;
+                }
             }
             
         } catch (Exception e) {
