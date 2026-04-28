@@ -746,26 +746,28 @@ public without sharing class OpportunityTriggerHandler {
                     List<Contact> listOfContact=[SELECT Id,Designation__c,User__c FROM Contact WHERE AccountId IN:setOfAccountId];
                     System.debug('listOfContact==>'+listOfContact);
                     if(!listOfContact.isEmpty()){
-                        Id selectedUserId;
-                        for(Contact con:listOfContact){
-                            if(con.Designation__c=='SM'){
-                                selectedUserId=con.Id;
-                                break;
+                        // Id selectedUserId;
+                        // for(Contact con:listOfContact){
+                        //     if(con.Designation__c=='SM'){
+                        //         selectedUserId=con.Id;
+                        //         break;
+                        //     }
+                        // }
+                        // if(selectedUserId==null){
+                        //     selectedUserId=listOfContact[0].Id;
+                        // }
+                        // System.debug('selectedUserId ======> '+selectedUserId);
+                        // if(selectedUserId!=null){
+                        
+                        // }
+                        
+                        List<User> userList=[SELECT Id,Name,Contact.AccountId FROM User WHERE ContactId IN: listOfContact AND IsActive = true LIMIT 1];
+                        if(!userList.isEmpty()){
+                            for(Opportunity opp:oppToBeInserted){
+                                opp.OwnerId=userList[0].Id;
+                                opp.PreferredSeller__c=userList[0].Contact.AccountId;
                             }
-                        }
-                        if(selectedUserId==null){
-                            selectedUserId=listOfContact[0].Id;
-                        }
-                        System.debug('selectedUserId ======> '+selectedUserId);
-                        if(selectedUserId!=null){
-                            List<User> userList=[SELECT Id,Name,Contact.AccountId FROM User WHERE ContactId=:selectedUserId LIMIT 1];
-                            if(!userList.isEmpty()){
-                                for(Opportunity opp:oppToBeInserted){
-                                    opp.OwnerId=userList[0].Id;
-                                    opp.PreferredSeller__c=userList[0].Contact.AccountId;
-                                }
-                                return oppToBeInserted;
-                            }
+                            return oppToBeInserted;
                         }
                     }
                 }

@@ -311,91 +311,146 @@ public class TestDriveTriggerHandler {
         }
     }
     
-    public static void convertLeadIfStatusIsScheduled(List<Test_Drive__c> newList, Map<Id, Test_Drive__c> oldMapTestDrive) {
+    public static void convertLeadIfStatusIsScheduled(List<Test_Drive__c> newList, Map<Id, Test_Drive__c> oldMapTestDrive){
         try {
             Set<Id> setOfLeadId = new Set<Id>();
-            for (Test_Drive__c testDriveRec : newList) {
-                if (testDriveRec.Lead__c != null && testDriveRec.Opportunity__c == null && testDriveRec.Test_Drive_Status__c == 'Scheduled' && (oldMapTestDrive == null || testDriveRec.Test_Drive_Status__c != oldMapTestDrive.get(testDriveRec.Id)?.Test_Drive_Status__c)) {
-                    setOfLeadId.add(testDriveRec.Lead__c);
+            
+            for (Test_Drive__c td : newList) {
+                if (td.Lead__c != null && td.Opportunity__c == null && td.Test_Drive_Status__c == 'Scheduled' && (oldMapTestDrive == null || td.Test_Drive_Status__c != oldMapTestDrive.get(td.Id)?.Test_Drive_Status__c)) {
+                    setOfLeadId.add(td.Lead__c);
                 }
             }
             
-            if (!setOfLeadId.isEmpty()) {
-                List<Lead> leadRec = [SELECT Id, Name, Status, PostalCode FROM Lead WHERE Id IN :setOfLeadId AND Status != 'Converted'];
-                List<Follow_Up__c> listOfFollowUp = [SELECT Id, Name, Opportunity__c, Lead__c FROM Follow_Up__c WHERE Lead__c IN :setOfLeadId];
-                List<Test_Drive__c> listOfTestDrive = [SELECT Id, Name, Lead__c, Opportunity__c FROM Test_Drive__c WHERE Lead__c IN :setOfLeadId];
-                
-                List<Account> accountsToUpdate = new List<Account>();
-                List<Opportunity> oppsToUpdate = new List<Opportunity>();
-                List<Follow_Up__c> followUpsToUpdate = new List<Follow_Up__c>();
-                List<Test_Drive__c> testDrivesToUpdate = new List<Test_Drive__c>();
-                
-                for (Lead lead : leadRec) {
-                    Id accountId = LeadTriggerHandler.getLeadOwnerByPincode(lead.PostalCode);
-                    if (accountId == null) {
-                        throw new CustomException('No pincodes associated with this postal code, so we cannot convert this lead: ' + lead.PostalCode);
-                    }
-                    
-                    Id contactId = [SELECT Id FROM Contact WHERE AccountId = :accountId LIMIT 1].Id;
-                    Id ownerId = [SELECT Id FROM User WHERE ContactId = :contactId LIMIT 1].Id;
-                    
-                    Database.LeadConvert lc = new Database.LeadConvert();
-                    lc.setLeadId(lead.Id);
-                    lc.setConvertedStatus('Converted');
-                    lc.setDoNotCreateOpportunity(false);
-                    
-                    Database.LeadConvertResult result = Database.convertLead(lc);
-                    
-                    if (result.isSuccess()) {
-                        Id accId = result.getAccountId();
-                        Id oppId = result.getOpportunityId();
-                        
-                        if (accId != null) {
-                            Account acc = new Account(Id = accId, Name = lead.Name);
-                            accountsToUpdate.add(acc);
-                        }
-                        
-                        if (oppId != null) {
-                            Opportunity opp = new Opportunity(
-                                Id = oppId,
-                                StageName = 'Test Ride Scheduled',
-                                CloseDate = System.today().addDays(30),
-                                OwnerId = ownerId
-                            );
-                            oppsToUpdate.add(opp);
-                            
-                            for (Follow_Up__c f : listOfFollowUp) {
-                                if (f.Lead__c == lead.Id) {
-                                    f.Opportunity__c = opp.Id;
-                                    followUpsToUpdate.add(f);
-                                }
-                            }
-                            for (Test_Drive__c t : listOfTestDrive) {
-                                if (t.Lead__c == lead.Id) {
-                                    t.Opportunity__c = opp.Id;
-                                    testDrivesToUpdate.add(t);
-                                }
-                            }
-                        }
-                    }
+            if (setOfLeadId.isEmpty()) return;
+            
+            List<Lead> leadRec = [SELECT Id, Name, Status, PostalCode,Street, City, State, Country FROM Lead WHERE Id IN :setOfLeadId AND Status != 'Converted'];
+            
+            List<Follow_Up__c> listOfFollowUp = [SELECT Id, Opportunity__c, Lead__c FROM Follow_Up__c WHERE Lead__c IN :setOfLeadId];
+            
+            List<Test_Drive__c> listOfTestDrive = [SELECT Id, Lead__c, Opportunity__c FROM Test_Drive__c WHERE Lead__c IN :setOfLeadId];
+            
+            Map<Id, List<Follow_Up__c>> leadToFollowUps = new Map<Id, List<Follow_Up__c>>();
+            for (Follow_Up__c f : listOfFollowUp) {
+                if (!leadToFollowUps.containsKey(f.Lead__c)) {
+                    leadToFollowUps.put(f.Lead__c, new List<Follow_Up__c>());
                 }
-                
-                if (!accountsToUpdate.isEmpty()) {
-                    update accountsToUpdate;
+                leadToFollowUps.get(f.Lead__c).add(f);
+            }
+            
+            Map<Id, List<Test_Drive__c>> leadToTestDrives = new Map<Id, List<Test_Drive__c>>();
+            for (Test_Drive__c t : listOfTestDrive) {
+                if (!leadToTestDrives.containsKey(t.Lead__c)) {
+                    leadToTestDrives.put(t.Lead__c, new List<Test_Drive__c>());
                 }
-                if (!oppsToUpdate.isEmpty()) {
-                    update oppsToUpdate;
-                    OpportunityTriggerHandler.assignOpportunityToSM(oppsToUpdate);
-                }
-                if (!followUpsToUpdate.isEmpty()) {
-                    update followUpsToUpdate;
-                }
-                if (!testDrivesToUpdate.isEmpty()) {
-                    update testDrivesToUpdate;
+                leadToTestDrives.get(t.Lead__c).add(t);
+            }
+            
+            Set<String> pincodes = new Set<String>();
+            for (Lead l : leadRec) {
+                if (l.PostalCode != null) {
+                    pincodes.add(l.PostalCode);
                 }
             }
+            
+            Map<String, Id> pincodeToAccountMap = LeadTriggerHandler.getLeadOwnerByPincodeBulk(pincodes);
+            
+            Map<Id, Id> leadToAccountMap = new Map<Id, Id>();
+            Set<Id> accountIds = new Set<Id>();
+            
+            for (Lead lead : leadRec) {
+                Id accId = pincodeToAccountMap.get(lead.PostalCode);
+                if (accId == null) {
+                    throw new CustomException('No mapping for pincode: ' + lead.PostalCode);
+                }
+                leadToAccountMap.put(lead.Id, accId);
+                accountIds.add(accId);
+            }
+            
+            Map<Id, Id> accountToContactMap = new Map<Id, Id>();
+            for (Contact c : [SELECT Id, AccountId FROM Contact WHERE AccountId IN :accountIds]) {
+                if (!accountToContactMap.containsKey(c.AccountId)) {
+                    accountToContactMap.put(c.AccountId, c.Id);
+                }
+            }
+            
+            Map<Id, Id> contactToUserMap = new Map<Id, Id>();
+            for (User u : [SELECT Id, ContactId FROM User WHERE ContactId IN :accountToContactMap.values()]) {
+                contactToUserMap.put(u.ContactId, u.Id);
+            }
+            
+            List<Account> accountsToUpdate = new List<Account>();
+            List<Opportunity> oppsToUpdate = new List<Opportunity>();
+            List<Follow_Up__c> followUpsToUpdate = new List<Follow_Up__c>();
+            List<Test_Drive__c> testDrivesToUpdate = new List<Test_Drive__c>();
+            
+            for (Lead lead : leadRec) {
+                
+                Id accountId = leadToAccountMap.get(lead.Id);
+                Id contactId = accountToContactMap.get(accountId);
+                Id ownerId = contactToUserMap.get(contactId);
+                
+                Database.LeadConvert lc = new Database.LeadConvert();
+                lc.setLeadId(lead.Id);
+                lc.setConvertedStatus('Converted');
+                lc.setDoNotCreateOpportunity(false);
+                
+                Database.LeadConvertResult result = Database.convertLead(lc);
+                
+                if (result.isSuccess()) {
+                    
+                    Id accId = result.getAccountId();
+                    Id oppId = result.getOpportunityId();
+                    
+                    if (accId != null) {
+                        accountsToUpdate.add(new Account(
+                            Id = accId,
+                            Name = lead.Name,
+                            BillingStreet = lead.Street,
+                            BillingCity = lead.City,
+                            BillingState = lead.State,
+                            BillingPostalCode = lead.PostalCode,
+                            BillingCountry = lead.Country
+                        ));
+                    }
+                    
+                    if (oppId != null) {
+                        oppsToUpdate.add(new Opportunity(
+                            Id = oppId,
+                            StageName = 'Test Ride Scheduled',
+                            CloseDate = System.today().addDays(30),
+                            OwnerId = ownerId
+                        ));
+                        
+                        if (leadToFollowUps.containsKey(lead.Id)) {
+                            for (Follow_Up__c f : leadToFollowUps.get(lead.Id)) {
+                                f.Opportunity__c = oppId;
+                                followUpsToUpdate.add(f);
+                            }
+                        }
+                        
+                        if (leadToTestDrives.containsKey(lead.Id)) {
+                            for (Test_Drive__c t : leadToTestDrives.get(lead.Id)) {
+                                t.Opportunity__c = oppId;
+                                testDrivesToUpdate.add(t);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            if (!accountsToUpdate.isEmpty()) update accountsToUpdate;
+            
+            if (!oppsToUpdate.isEmpty()) {
+                update oppsToUpdate;
+                OpportunityTriggerHandler.assignOpportunityToSM(oppsToUpdate);
+            }
+            
+            if (!followUpsToUpdate.isEmpty()) update followUpsToUpdate;
+            
+            if (!testDrivesToUpdate.isEmpty()) update testDrivesToUpdate;
+            
         } catch (Exception e) {
-            System.debug('Error in convertLeadIfStatusIsScheduled ===> ' + e.getMessage() + ' at line ===> ' + e.getLineNumber());
+            System.debug('Error ===> ' + e.getMessage() + ' Line ===> ' + e.getLineNumber());
         }
     }
     
@@ -574,26 +629,80 @@ public class TestDriveTriggerHandler {
             Set<Id> setOfLeadIdForConversion = new Set<Id>();
             
             for (Test_Drive__c testDriveRec : newList) {
-                if (testDriveRec.Lead__c != null  && testDriveRec.Opportunity__c == null && testDriveRec.Ride_Type__c == 'HTR') {
+                if (testDriveRec.Lead__c != null && testDriveRec.Opportunity__c == null && testDriveRec.Ride_Type__c == 'HTR') {
                     setOfLeadId.add(testDriveRec.Lead__c);
                 }
             }
             
             List<Lead> leadList = new List<Lead>();
             if(!setOfLeadId.isEmpty()){
-                leadList = [SELECT Id, Instore_Test_drive__c, Secondary_Sources__c FROM Lead WHERE Id IN :setOfLeadId AND Home_Test_Ride__c = true AND Secondary_Sources__c = 'River Website'];
+                leadList = [
+                    SELECT Id, Instore_Test_drive__c, Secondary_Sources__c
+                    FROM Lead 
+                    WHERE Id IN :setOfLeadId 
+                    AND Home_Test_Ride__c = true 
+                    AND Secondary_Sources__c = 'River Website'
+                ];
             }
             
-            if(!leadList.isEmpty()){
-                for(Lead ledRec : leadList){
-                    setOfLeadIdForConversion.add(ledRec.Id);
-                }
-            }   
+            for(Lead ledRec : leadList){
+                setOfLeadIdForConversion.add(ledRec.Id);
+            }
             
             if (!setOfLeadIdForConversion.isEmpty()) {
-                List<Lead> leadRec = [SELECT Id, Name, Status, PostalCode FROM Lead WHERE Id IN :setOfLeadIdForConversion AND Status != 'Converted'];
-                List<Follow_Up__c> listOfFollowUp = [SELECT Id, Name, Opportunity__c, Lead__c FROM Follow_Up__c WHERE Lead__c IN :setOfLeadIdForConversion];
-                List<Test_Drive__c> listOfTestDrive = [SELECT Id, Name, Lead__c, Opportunity__c FROM Test_Drive__c WHERE Lead__c IN :setOfLeadIdForConversion];
+                
+                List<Lead> leadRec = [
+                    SELECT Id, Name, Status, PostalCode,
+                    Street, City, State, Country
+                    FROM Lead 
+                    WHERE Id IN :setOfLeadIdForConversion 
+                    AND Status != 'Converted'
+                ];
+                
+                List<Follow_Up__c> listOfFollowUp = [
+                    SELECT Id, Opportunity__c, Lead__c 
+                    FROM Follow_Up__c 
+                    WHERE Lead__c IN :setOfLeadIdForConversion
+                ];
+                
+                List<Test_Drive__c> listOfTestDrive = [SELECT Id, Lead__c, Opportunity__c FROM Test_Drive__c WHERE Lead__c IN :setOfLeadIdForConversion];
+                
+                Set<String> pincodes = new Set<String>();
+                for (Lead l : leadRec) {
+                    if (l.PostalCode != null) {
+                        pincodes.add(l.PostalCode);
+                    }
+                }
+                
+                Map<String, Id> pincodeToAccountMap = LeadTriggerHandler.getLeadOwnerByPincodeBulk(pincodes);
+                
+                Set<Id> accountIds = new Set<Id>();
+                Map<Id, Id> leadToAccountMap = new Map<Id, Id>();
+                
+                for (Lead lead : leadRec) {
+                    Id accId = pincodeToAccountMap.get(lead.PostalCode);
+                    if (accId == null) {
+                        throw new CustomException('No pincodes associated with this postal code: ' + lead.PostalCode);
+                    }
+                    accountIds.add(accId);
+                    leadToAccountMap.put(lead.Id, accId);
+                }
+                
+                Map<Id, Id> accountToContactMap = new Map<Id, Id>();
+                
+                for (Contact con : [SELECT Id, AccountId FROM Contact WHERE AccountId IN :accountIds]) {
+                    if (!accountToContactMap.containsKey(con.AccountId)) {
+                        accountToContactMap.put(con.AccountId, con.Id);
+                    }
+                }
+                
+                
+                Map<Id, Id> contactToUserMap = new Map<Id, Id>();
+                
+                for (User usr : [SELECT Id, ContactId FROM User WHERE ContactId IN :accountToContactMap.values()]) {
+                    contactToUserMap.put(usr.ContactId, usr.Id);
+                }
+                
                 
                 List<Account> accountsToUpdate = new List<Account>();
                 List<Opportunity> oppsToUpdate = new List<Opportunity>();
@@ -601,13 +710,10 @@ public class TestDriveTriggerHandler {
                 List<Test_Drive__c> testDrivesToUpdate = new List<Test_Drive__c>();
                 
                 for (Lead lead : leadRec) {
-                    Id accountId = LeadTriggerHandler.getLeadOwnerByPincode(lead.PostalCode);
-                    if (accountId == null) {
-                        throw new CustomException('No pincodes associated with this postal code, so we cannot convert this lead: ' + lead.PostalCode);
-                    }
                     
-                    Id contactId = [SELECT Id FROM Contact WHERE AccountId = :accountId LIMIT 1].Id;
-                    Id ownerId = [SELECT Id FROM User WHERE ContactId = :contactId LIMIT 1].Id;
+                    Id accountId = leadToAccountMap.get(lead.Id);
+                    Id contactId = accountToContactMap.get(accountId);
+                    Id ownerId = contactToUserMap.get(contactId);
                     
                     Database.LeadConvert lc = new Database.LeadConvert();
                     lc.setLeadId(lead.Id);
@@ -619,9 +725,16 @@ public class TestDriveTriggerHandler {
                     if (result.isSuccess()) {
                         Id accId = result.getAccountId();
                         Id oppId = result.getOpportunityId();
-                        
                         if (accId != null) {
-                            Account acc = new Account(Id = accId, Name = lead.Name);
+                            Account acc = new Account(
+                                Id = accId,
+                                Name = lead.Name,
+                                BillingStreet = lead.Street,
+                                BillingCity = lead.City,
+                                BillingState = lead.State,
+                                BillingPostalCode = lead.PostalCode,
+                                BillingCountry = lead.Country
+                            );
                             accountsToUpdate.add(acc);
                         }
                         
@@ -640,6 +753,7 @@ public class TestDriveTriggerHandler {
                                     followUpsToUpdate.add(f);
                                 }
                             }
+                            
                             for (Test_Drive__c t : listOfTestDrive) {
                                 if (t.Lead__c == lead.Id) {
                                     t.Opportunity__c = opp.Id;
@@ -653,19 +767,22 @@ public class TestDriveTriggerHandler {
                 if (!accountsToUpdate.isEmpty()) {
                     update accountsToUpdate;
                 }
+                
                 if (!oppsToUpdate.isEmpty()) {
                     update oppsToUpdate;
                     OpportunityTriggerHandler.assignOpportunityToSM(oppsToUpdate);
                 }
+                
                 if (!followUpsToUpdate.isEmpty()) {
                     update followUpsToUpdate;
                 }
+                
                 if (!testDrivesToUpdate.isEmpty()) {
                     update testDrivesToUpdate;
                 }
             }
         } catch (Exception e) {
-            System.debug('Error in convertLeadIfStatusIsScheduledMerged ===> ' + e.getMessage() + ' at line ===> ' + e.getLineNumber());
+            System.debug('Error ===> ' + e.getMessage() + ' Line ===> ' + e.getLineNumber());
         }
     }
     
