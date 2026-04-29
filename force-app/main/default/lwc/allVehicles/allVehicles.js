@@ -3,15 +3,13 @@ import getVehicles from '@salesforce/apex/AllVehiclesController.getVehicles';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class AllVehicles extends NavigationMixin(LightningElement) {
-    
-    @track accountType;
-    @track allVehicles = [];
+
     @track vehicles = [];
-    @track filteredVehicles = [];
     @track searchKey = '';
+    @track accountType;
 
     pageSize = 100;
-    pageNumber = 1;
+    lastCreatedDate = null;
 
     selectedFilter = 'all';
 
@@ -26,82 +24,48 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
     }
 
     loadData() {
-        getVehicles()
-            .then(result => {
-                this.allVehicles = result || [];
+        debugger;
+        getVehicles({
+            pageSize: this.pageSize,
+            lastCreatedDate: this.lastCreatedDate,
+            searchKey: this.searchKey,
+            filterType: this.selectedFilter
+        })
+        .then(result => {
+            debugger;
+            if (result.length > 0) {
+                this.vehicles = [...this.vehicles, ...result];
+                this.lastCreatedDate = result[result.length - 1].CreatedDate;
 
-                if (this.allVehicles.length > 0) {
-                    this.accountType = this.allVehicles[0].accountType;
+                if (!this.accountType && result[0].accountType) {
+                    this.accountType = result[0].accountType;
+                    this.setFilterOptions();
                 }
+            }
+        })
+        .catch(error => {
+            console.error(error);
+        });
+    }
 
-                this.setFilterOptions(); // NEW
-                this.applyFilter();
-            })
-            .catch(error => {
-                console.error(error);
-            });
-            
+    handleSearchChange(event) {
+        this.searchKey = event.target.value.toLowerCase();
+        this.resetAndLoad();
     }
 
     handleFilterChange(event) {
         this.selectedFilter = event.detail.value;
-        this.pageNumber = 1;
-        this.applyFilter();
+        this.resetAndLoad();
     }
 
-    applyFilter() {
-        let data = [...this.allVehicles];
-
-        if (this.accountType === 'Service Center') {
-            data = data.filter(v => v.isSold === true);
-        } 
-        else {
-            if (this.selectedFilter === 'sold') {
-                data = data.filter(v => v.isSold === true);
-            } 
-            else if (this.selectedFilter === 'unsold') {
-                data = data.filter(v => v.isSold === false);
-            }
-        }
-        if (this.searchKey) {
-            data = data.filter(v => {
-                const vin = (v.VehicleIdentificationNumber || '').toLowerCase();
-                const reg = (v.VehicleRegistrationNumber || '').toLowerCase();
-                const phone = (v.CurrentOwnerPhone || '').toLowerCase();
-
-                return vin.includes(this.searchKey) ||
-                    reg.includes(this.searchKey) ||
-                    phone.includes(this.searchKey);
-            });
-        }
-
-        this.filteredVehicles = data;
-        this.updatePage();
-    }
-
-    updatePage() {
-        const start = (this.pageNumber - 1) * this.pageSize;
-        const end = start + this.pageSize;
-
-        this.vehicles = this.filteredVehicles.slice(start, end);
-    }
-
-    get totalPages() {
-        return Math.ceil(this.filteredVehicles.length / this.pageSize);
+    resetAndLoad() {
+        this.vehicles = [];
+        this.lastCreatedDate = null;
+        this.loadData();
     }
 
     nextPage() {
-        if (this.pageNumber < this.totalPages) {
-            this.pageNumber++;
-            this.updatePage();
-        }
-    }
-
-    prevPage() {
-        if (this.pageNumber > 1) {
-            this.pageNumber--;
-            this.updatePage();
-        }
+        this.loadData();
     }
 
     handleRowClick(event) {
@@ -123,17 +87,6 @@ export default class AllVehicles extends NavigationMixin(LightningElement) {
                 { label: 'All Vehicles', value: 'all' }
             ];
             this.selectedFilter = 'all';
-        } else {
-            this.filterOptions = [
-                { label: 'All Vehicles', value: 'all' },
-                { label: 'Sold Vehicles', value: 'sold' },
-                { label: 'Unsold Vehicles', value: 'unsold' }
-            ];
         }
-    }
-    handleSearchChange(event) {
-        this.searchKey = event.target.value.toLowerCase();
-        this.pageNumber = 1;
-        this.applyFilter();
     }
 }

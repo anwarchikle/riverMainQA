@@ -1,4 +1,6 @@
 .scroll-container {
+    max-height: 500px;  
+    overflow-y: auto;
     overflow-x: auto;
     width: 100%;
 }

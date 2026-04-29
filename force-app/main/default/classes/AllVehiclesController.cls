@@ -1,44 +1,59 @@
 public without sharing class AllVehiclesController {
 
     @AuraEnabled(cacheable=true)
-    public static List<VehicleWrapper> getVehicles() {
-
+    public static List<VehicleWrapper> getVehicles(
+        Integer pageSize,
+        Datetime lastCreatedDate,
+        String searchKey,
+        String filterType
+    ) {
         User u = [
-                    SELECT AccountId, Account.Type
-                    FROM User
-                    WHERE Id = :UserInfo.getUserId()
-                    LIMIT 1
-                ];
-
-                Id accountId = u.AccountId;
-                String accountType = (u.Account != null) ? u.Account.Type : null;
-
-        List<Vehicle> allVehicles = [
-            SELECT Id,
-                   Name,
-                   VehicleIdentificationNumber,
-                   VehicleRegistrationNumber,
-                   Status,
-                   Purchased_Date__c,
-                   CreatedDate,
-                   VehicleDefinition.Name,
-                   CurrentOwner.Name,
-                   Dealer__r.Name,
-                   CurrentOwner.Phone
-            FROM Vehicle
-            WHERE Dealer__c = :accountId
-            ORDER BY CreatedDate DESC
+            SELECT Contact.AccountId, Contact.Account.Type
+            FROM User
+            WHERE Id = :UserInfo.getUserId()
+            LIMIT 1
         ];
 
+        Id accountId = (u.Contact != null) ? u.Contact.AccountId : null;
+        String accountType = (u.Contact != null && u.Contact.Account != null)
+            ? u.Contact.Account.Type
+            : null;
+
+        if (accountId == null) {
+            return new List<VehicleWrapper>();
+        }
+
+        String baseQuery = 'SELECT Id, Name, VehicleIdentificationNumber, VehicleRegistrationNumber, Status, Purchased_Date__c, CreatedDate, VehicleDefinition.Name, CurrentOwner.Name, Dealer__r.Name, CurrentOwner.Phone FROM Vehicle WHERE ';
+
+            if (accountType == 'Service Center') {
+                baseQuery += 'Id != null';
+            } else {
+                baseQuery += 'Dealer__c = :accountId';
+            }
+        if (lastCreatedDate != null) {
+            baseQuery += ' AND CreatedDate < :lastCreatedDate';
+        }
+
+        if (String.isNotBlank(searchKey)) {
+            String searchPattern = '%' + searchKey + '%';
+            baseQuery += ' AND (VehicleIdentificationNumber LIKE :searchPattern ' +
+                         'OR VehicleRegistrationNumber LIKE :searchPattern ' +
+                         'OR CurrentOwner.Phone LIKE :searchPattern)';
+        }
+
+        baseQuery += ' ORDER BY CreatedDate DESC LIMIT :pageSize';
+
+        List<Vehicle> vehicles = Database.query(baseQuery);
+
         Set<Id> vehicleIds = new Set<Id>();
-        for (Vehicle v : allVehicles) {
+        for (Vehicle v : vehicles) {
             vehicleIds.add(v.Id);
         }
 
         Map<Id, Boolean> vehicleSoldMap = new Map<Id, Boolean>();
 
         for (AssetMilestone am : [
-            SELECT Id, Name, VehicleId
+            SELECT VehicleId, Name
             FROM AssetMilestone
             WHERE VehicleId IN :vehicleIds
         ]) {
@@ -47,9 +62,9 @@ public without sharing class AllVehiclesController {
             }
         }
 
-        List<VehicleWrapper> result = new List<VehicleWrapper>();
+        List<VehicleWrapper> temp = new List<VehicleWrapper>();
 
-        for (Vehicle v : allVehicles) {
+        for (Vehicle v : vehicles) {
             VehicleWrapper w = new VehicleWrapper();
 
             w.Id = v.Id;
@@ -60,24 +75,34 @@ public without sharing class AllVehiclesController {
             w.PurchasedDate = v.Purchased_Date__c;
             w.CreatedDate = v.CreatedDate;
 
-            w.VehicleDefinitionName = (v.VehicleDefinition != null)
-                ? v.VehicleDefinition.Name
-                : '';
-            w.CurrentOwnerName = (v.CurrentOwner != null)
-                ? v.CurrentOwner.Name
-                : '';
-
-            w.DealerName = (v.Dealer__r != null)
-                ? v.Dealer__r.Name
-                : '';
+            w.VehicleDefinitionName = (v.VehicleDefinition != null) ? v.VehicleDefinition.Name : '';
+            w.CurrentOwnerName = (v.CurrentOwner != null) ? v.CurrentOwner.Name : '';
+            w.DealerName = (v.Dealer__r != null) ? v.Dealer__r.Name : '';
+            w.CurrentOwnerPhone = (v.CurrentOwner != null) ? v.CurrentOwner.Phone : '';
 
             w.isSold = vehicleSoldMap.containsKey(v.Id);
             w.accountType = accountType;
-            w.CurrentOwnerPhone = (v.CurrentOwner != null) 
-                ? v.CurrentOwner.Phone 
-                : '';
 
-            result.add(w);
+            temp.add(w);
+        }
+        List<VehicleWrapper> result = new List<VehicleWrapper>();
+
+        if (accountType == 'Service Center') {
+            for (VehicleWrapper v : temp) {
+                if (v.isSold) result.add(v);
+            }
+        } else {
+            if (filterType == 'sold') {
+                for (VehicleWrapper v : temp) {
+                    if (v.isSold) result.add(v);
+                }
+            } else if (filterType == 'unsold') {
+                for (VehicleWrapper v : temp) {
+                    if (!v.isSold) result.add(v);
+                }
+            } else {
+                result = temp;
+            }
         }
 
         return result;
