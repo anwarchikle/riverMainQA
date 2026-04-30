@@ -11,6 +11,22 @@ public class LeadTriggerHandler {
     public static Set<Id> convertingLeadIds = new Set<Id>();
     public static Boolean isFirstTime = true;
     
+    public static Map<String, Id> getLeadOwnerByPincodeBulk(Set<String> pincodes) {
+        Map<String, Id> pincodeToAccountMap = new Map<String, Id>();
+        
+        if (pincodes == null || pincodes.isEmpty()) {
+            return pincodeToAccountMap;
+        }
+        
+        for (Pin_Code__c rec : [SELECT Area_Pincode__c, Dealer_Service_Center__c FROM Pin_Code__c WHERE Area_Pincode__c IN :pincodes]) {
+            if (rec.Area_Pincode__c != null && rec.Dealer_Service_Center__c != null) {
+                pincodeToAccountMap.put(rec.Area_Pincode__c, rec.Dealer_Service_Center__c);
+            }
+        }
+        
+        return pincodeToAccountMap;
+    }
+    
     public static void pincodeIsMandatory(List<Lead> newLeads){
         try{
             for(Lead ledRec : newLeads){
@@ -22,8 +38,6 @@ public class LeadTriggerHandler {
             System.debug('error message =====> '+ e.getMessage() + ' at line number =====>'+ e.getLineNumber());
         }
     }
-    
-    
     
     /* LMS Added by Anwar */
     public static void checkLeadStatus(List<Lead> newLeads) {
