@@ -1,4 +1,11 @@
-@RestResource(urlMapping='/CampaignLandingPage')  
+/**
+* @description       :
+* @author            : Md Anwar Chikle
+* @group             :
+* @last modified on  : 24/04/26
+* @last modified by  : Md Anwar Chikle
+**/
+@RestResource(urlMapping='/CampaignLandingPage')
 global class CampaignLandingPage {
     
     @HttpPost  

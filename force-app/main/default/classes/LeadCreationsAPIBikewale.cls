@@ -1,139 +1,258 @@
-@RestResource(urlMapping='/createLeadBikeWale')  
-global class LeadCreationsAPIBikewale {  
-    
-    @HttpPost  
-    global static string createLeadFromWebsite() {  
-        RestRequest req = RestContext.request;  
-        RestResponse res = RestContext.response;  
-        
-        // Parse the request body  
-        String requestBody = req.requestBody.toString();  
-        Map<String, Object> requestBodyMap = (Map<String, Object>) JSON.deserializeUntyped(requestBody);  
-        
-        String fullName = (String) requestBodyMap.get('FullName');  
-        String company = (String) requestBodyMap.get('Company');  
-        String email = (String) requestBodyMap.get('Email');  
-        String phone = (String) requestBodyMap.get('Phone');  
-        String city = (String) requestBodyMap.get('City');  
-        String buyingSpan = (String) requestBodyMap.get('buyingSpan'); 
-        String postalCode = String.valueOf(requestBodyMap.get('PostalCode'));  
-        Boolean homeTestRide = (Boolean) requestBodyMap.get('HomeTestRide');  
-        Boolean instoreTestdrive = (Boolean) requestBodyMap.get('InstoreTestdrive');  
-        
-        // Retrieve date/time values from the request body  
-        String startDateTimeStr = (String) requestBodyMap.get('startDateTimeStr');  
-        String endDateTimeStr = (String) requestBodyMap.get('endDateTimeStr');  
-        
-        // Initialize Datetime variables  
-        Datetime startDateTime;  
-        Datetime endDateTime;  
-        
-        // Convert to Datetime if values are provided  
-        if (startDateTimeStr != null) {  
-            startDateTime = Datetime.valueOf(startDateTimeStr);  
-        } else {  
-            // Handle null case for startDateTime (e.g., set to a default value or log an error)  
-            startDateTime = null; // or some default value  
-        }  
-        
-        if (endDateTimeStr != null) {  
-            endDateTime = Datetime.valueOf(endDateTimeStr);  
-        } else {  
-            // Handle null case for endDateTime (e.g., set to a default value or log an error)  
-            endDateTime = null; // or some default value  
-        }  
-        
-        String dealerCode = (String) requestBodyMap.get('DealerCode');  
-        
-        try {
-            List<Lead> leads = [  
-                SELECT Id, LastName, Company, Email, Phone, City,  
-                Test_ride_Start_date__c, Test_ride_end_date__c,  
-                Dealer_Code__c, Home_Test_Ride__c, Instore_Test_drive__c  
-                FROM Lead WHERE Phone = :phone LIMIT 1  
-            ];  
-            
-            Lead leadToUpdate;  
-            
-            if (!leads.isEmpty()) {  
-                leadToUpdate = leads[0];  
-                // Duplicate found — log and return with 409
-                Integration_Log__c logObj = new Integration_Log__c(
-                    Integration_Type__c = 'Lead Creation - BikeWale',
-					Duplicate_Lead_Phone__c = leads[0].Phone,
-                    Request_Payload__c = JSON.serializePretty(requestBodyMap),
-                    Response_Payload__c = 'Duplicate Lead Found: ' + leads[0].Id,
-                    Lead__c = leads[0].Id
-                    //Status__c = 'Duplicate'
-                );
-                insert logObj;
-                
-                res.statusCode = 409; // Conflict
-                return 'Duplicate Lead Found: ' + leadToUpdate.Id;
-            } else {  
-                leadToUpdate = new Lead();  
-                leadToUpdate.LeadSource = 'BikeWale';  
-            }  
-            
-            leadToUpdate.LastName = fullName;  
-            leadToUpdate.Company = fullName;  
-            leadToUpdate.Email = email;  
-            leadToUpdate.Phone = phone;  
-            leadToUpdate.City = city;  
-            leadToUpdate.Buying_Span__c = buyingSpan;
-            leadToUpdate.PostalCode = postalCode;  
-            leadToUpdate.Test_ride_Start_date__c = startDateTime;  
-            leadToUpdate.Test_ride_end_date__c = endDateTime;  
-            leadToUpdate.Home_Test_Ride__c = homeTestRide != null ? homeTestRide : false;  
-            leadToUpdate.Instore_Test_drive__c = instoreTestdrive != null ? instoreTestdrive : false;  
-            
-            Account dealerCodeAccount;  
-            if (String.isNotBlank(postalCode)) {  
-                String resolvedDealerCode = LeadTriggerHandler.getPreferredStoreByPincode(postalCode);  
-                if (String.isNotBlank(resolvedDealerCode)) {  
-                    List<Account> dealerAccounts = [  
-                        SELECT Id, Name, Center_Code__c  
-                        FROM Account  
-                        WHERE Type = 'Dealer' AND Center_Code__c = :resolvedDealerCode  
-                        LIMIT 1  
-                    ];  
-                    if (!dealerAccounts.isEmpty()) {  
-                        dealerCodeAccount = dealerAccounts[0];  
-                    }  
-                }  
-            }  
-            
-            leadToUpdate.Stores_Name__c = dealerCodeAccount != null ? dealerCodeAccount.Name : '';  
-            leadToUpdate.Dealer_Code__c = dealerCodeAccount != null ? dealerCodeAccount.Center_Code__c : dealerCode;  
-            
-            if (leadToUpdate.Id != null) {  
-                update leadToUpdate;  
-            } else {  
-                insert leadToUpdate;  
-            }  
-            
-            Integration_Log__c logObj = new Integration_Log__c(  
-                Integration_Type__c = 'Lead Creation - BikeWale',  
-                Request_Payload__c = JSON.serializePretty(requestBodyMap),  
-                Response_Payload__c = 'Lead processed successfully: ' + leadToUpdate.Id,  
-                Status__c = 'Success'  
-            );  
-            insert logObj;  
-            
-            return 'Lead processed successfully: ' + leadToUpdate.Id;  
-            
-        } catch (Exception e) {  
-            Integration_Log__c logObj = new Integration_Log__c(  
-                Integration_Type__c = 'Lead Creation - BikeWale',  
-                Request_Payload__c = JSON.serializePretty(requestBodyMap),  
-                Response_Payload__c = 'Error: ' + e.getMessage(),  
-                Error_Message__c = e.getMessage(),  
-                Status__c = 'Failed'  
-            );  
-            insert logObj;  
-            
-            return 'Error: ' + e.getMessage();  
-        } 
-    }  
+/**
+* @description       : 
+* @author            : Md Anwar Chikle
+* @group             : 
+* @last modified on  : 24/04/26
+* @last modified by  : Md Anwar Chikle
+**/
 
+@RestResource(urlMapping='/createLeadBikeWale')
+global class LeadCreationsAPIBikewale {
+
+    @HttpPost
+    global static void LeadCreationAPIBikewale() {
+
+        RestRequest req = RestContext.request;
+        RestResponse res = RestContext.response;
+
+        String requestBody = req.requestBody.toString();
+        Map<String, Object> requestBodyMap = (Map<String, Object>) JSON.deserializeUntyped(requestBody);
+        Map<String, Object> responseMap = new Map<String, Object>();
+
+        String fullName    = (String) requestBodyMap.get('FullName');
+        String email       = (String) requestBodyMap.get('Email');
+        String phone       = (String) requestBodyMap.get('Phone');
+        String city        = (String) requestBodyMap.get('City');
+        String postalCode  = String.valueOf(requestBodyMap.get('PostalCode'));
+        String utm_source  = (String) requestBodyMap.get('utm_source');
+        String Buying_Span  = (String) requestBodyMap.get('Buying_Span');
+        
+
+        String normalizedPhone = phone != null ? phone.replaceAll('[^0-9]', '') : null;
+
+        if (normalizedPhone == null || normalizedPhone.length() != 10) {
+            responseMap.put('status', 'Failed'); 
+            responseMap.put('statusCode', '400');
+            responseMap.put('message', 'Invalid phone number. It must be exactly 10 digits.');
+
+            insertLog('Lead Creation', 'Invalid Phone', requestBodyMap, responseMap, 'Failed', null, null, null);
+
+            sendResponse(responseMap, 400);
+            return;
+        }
+
+        try {
+
+            List<Lead> leadList = [SELECT Id, CreatedDate, IsConverted, ConvertedAccountId, PostalCode FROM Lead WHERE Phone = :normalizedPhone ORDER BY CreatedDate DESC LIMIT 1];
+            if (leadList.isEmpty()) {
+                Lead newLead = new Lead(
+                    LastName     = fullName,
+                    Company      = fullName,
+                    Email        = email,
+                    Phone        = normalizedPhone,
+                    City         = city,
+                    PostalCode   = postalCode,
+                    LeadSource   = 'Online',
+                    Secondary_Sources__c = 'Bikewale',
+                    Utm_Source__c = utm_source,
+                    Buying_Span__c = Buying_Span
+                );
+                system.debug('newLead ======>' + newLead);
+                insert newLead;
+
+                responseMap.put('status', 'Success');
+                responseMap.put('statusCode', '200');
+                responseMap.put('message', 'New Lead Created');
+                responseMap.put('leadId', newLead.Id);
+
+                insertLog('Lead Creation', 'New Lead', requestBodyMap, responseMap, 'Success', newLead.Id, null, null);
+
+                sendResponse(responseMap, 200);
+                return;
+            }
+
+            Lead existingLead = leadList[0];
+
+            if (!existingLead.IsConverted) {
+
+                Integer daysDiff = existingLead.CreatedDate.date().daysBetween(Date.today());
+
+                if (daysDiff >= 90) {
+                    Lead newLead = new Lead(
+                        LastName     = fullName,
+                        Company      = fullName,
+                        Email        = email,
+                        Phone        = normalizedPhone,
+                        City         = city,
+                        PostalCode   = postalCode,
+                        LeadSource   = 'Online',
+                        Utm_Source__c = utm_source,
+                        Secondary_Sources__c = 'Bikewale'
+                    );
+                    insert newLead;
+
+                    responseMap.put('status', 'Error');
+                    responseMap.put('statusCode', '400');
+                    responseMap.put('message', 'Duplicate Lead Found');
+                    responseMap.put('leadId', newLead.Id);
+
+                    insertLog('Lead Creation', 'New Lead after 90 days', requestBodyMap, responseMap, 'Success', newLead.Id, null, null);
+
+                    sendResponse(responseMap, 400);
+                    return;
+                } else {
+
+                    existingLead.LastName   = fullName;
+                    existingLead.Company    = fullName;
+                    existingLead.Email      = email;
+                    existingLead.City       = city;
+                    existingLead.PostalCode = postalCode;
+                    existingLead.Status     = 'New';
+
+                    update existingLead;
+
+                    responseMap.put('status', 'Error');
+                    responseMap.put('statusCode', '400');
+                    responseMap.put('message', 'Duplicate Lead Found');
+                    responseMap.put('leadId', existingLead.Id);
+
+                    insertLog('Lead Creation', 'Updated Existing Lead', requestBodyMap, responseMap, 'Success', existingLead.Id, null, null);
+
+                    sendResponse(responseMap, 400);
+                    return;
+                }
+            }
+
+            if (existingLead.IsConverted && existingLead.ConvertedAccountId != null) {
+
+                if (existingLead.PostalCode != postalCode) {
+
+                    Opportunity newOpp = new Opportunity(
+                        Name        = fullName,
+                        AccountId   = existingLead.ConvertedAccountId,
+                        StageName   = 'New',
+                        CloseDate   = System.today().addDays(30),
+                        Phone__c    = normalizedPhone,
+                        LeadSource  = 'Online',
+                        Lead_Secondary_Source__c = 'Bikewale'
+                    );
+
+                    insert OpportunityTriggerHandler.getOwnerFromPincodeAndAssignToOpp(
+                        new List<Opportunity>{newOpp},
+                        postalCode
+                    );
+
+                    responseMap.put('status', 'Error');
+                    responseMap.put('statusCode', '400');
+                    responseMap.put('message', 'Duplicate Lead Found');
+                    responseMap.put('opportunityId', newOpp.Id);
+
+                    insertLog('Opportunity Creation', 'New Opportunity from Converted Lead', requestBodyMap, responseMap, 'Success', null, newOpp.Id, existingLead.ConvertedAccountId);
+
+                    sendResponse(responseMap, 400);
+                    return;
+
+                } else {
+
+                    List<Opportunity> oppList = [SELECT Id, StageName, AccountId FROM Opportunity WHERE AccountId = :existingLead.ConvertedAccountId ORDER BY CreatedDate DESC LIMIT 1];
+
+                    if (!oppList.isEmpty() && (oppList[0].StageName == 'Drop Out' || oppList[0].StageName == 'Closed Won')) {
+
+                        Opportunity newOpp = new Opportunity(
+                            Name        = fullName,
+                            AccountId   = existingLead.ConvertedAccountId,
+                            StageName   = 'New',
+                            CloseDate   = System.today().addDays(30),
+                            Phone__c    = normalizedPhone,
+                            LeadSource  = 'Online',
+                            Lead_Secondary_Source__c = 'Bikewale'
+                        );
+
+                        insert OpportunityTriggerHandler.getOwnerFromPincodeAndAssignToOpp(
+                            new List<Opportunity>{newOpp},
+                            postalCode
+                        );
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+                        responseMap.put('opportunityId', newOpp.Id);
+
+                        insertLog('Opportunity Creation', 'New Opportunity after Drop Out/Closed Won', requestBodyMap, responseMap, 'Success', null, newOpp.Id, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+
+                    } else if (!oppList.isEmpty()) {
+
+                        Opportunity opp = oppList[0];
+                        opp.StageName = 'New';
+                        opp.Phone__c  = normalizedPhone;
+                        update opp;
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+                        responseMap.put('opportunityId', opp.Id);
+
+                        insertLog('Opportunity Creation', 'Updated Existing Opportunity', requestBodyMap, responseMap, 'Success', null, opp.Id, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+
+                    } else {
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+
+                        insertLog('Opportunity Creation', 'Duplicate Postal Code', requestBodyMap, responseMap, 'Failed', null, null, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+
+            responseMap.put('status', 'Error');
+            responseMap.put('statusCode', '500');
+            responseMap.put('message', e.getMessage());
+            responseMap.put('line', e.getLineNumber());
+
+            insert new Integration_Log__c(
+                Integration_Type__c = 'Lead Creation',
+                DML__c = 'Exception',
+                Request_Payload__c = JSON.serializePretty(requestBodyMap),
+                Responses__c = JSON.serializePretty(responseMap),
+                Response_Payload__c = 'Error: ' + e.getMessage(),
+                Error_Message__c = e.getMessage() + ' at line ' + e.getLineNumber() + ' in class ' + e.getTypeName(),
+                Status__c = 'Failed'
+            );
+
+            sendResponse(responseMap, 500);
+        }
+    }
+
+    private static void sendResponse(Map<String, Object> responseMap, Integer statusCode) {
+        RestResponse res = RestContext.response;
+        res.addHeader('Content-Type', 'application/json');
+        res.statusCode = statusCode;
+        res.responseBody = Blob.valueOf(JSON.serializePretty(responseMap));
+    }
+
+    private static void insertLog(String type,String dml,Map<String, Object> requestMap,Map<String, Object> responseMap,String status,Id leadId,Id oppId,Id accId) {
+        insert new Integration_Log__c(
+            Integration_Type__c = type,
+            DML__c = dml,
+            Request_Payload__c = JSON.serializePretty(requestMap),
+            Responses__c = JSON.serializePretty(responseMap),
+            Response_Payload__c = JSON.serializePretty(responseMap),
+            Status__c = status,
+            Lead__c = leadId,
+            Opportunity__c = oppId,
+            Account__c = accId
+        );
+    }
 }

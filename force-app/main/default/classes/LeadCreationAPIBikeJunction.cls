@@ -67,7 +67,7 @@ global class LeadCreationAPIBikeJunction {
 
             if (!existingLead.IsConverted) {
 
-                Integer daysDiff = Date.today().daysBetween(existingLead.CreatedDate.date());
+                Integer daysDiff = existingLead.CreatedDate.date().daysBetween(Date.today());
 
                 if (daysDiff >= 90) {
                     Lead newLead = new Lead(
@@ -146,14 +146,63 @@ global class LeadCreationAPIBikeJunction {
 
                 } else {
 
-                    responseMap.put('status', 'Error');
-                    responseMap.put('statusCode', '400');
-                    responseMap.put('message', 'Duplicate Lead Found');
+                    List<Opportunity> oppList = [SELECT Id, StageName, AccountId FROM Opportunity WHERE AccountId = :existingLead.ConvertedAccountId ORDER BY CreatedDate DESC LIMIT 1];
 
-                    insertLog('Opportunity Creation', 'Duplicate Postal Code', requestBodyMap, responseMap, 'Failed', null, null, existingLead.ConvertedAccountId);
+                    if (!oppList.isEmpty() && (oppList[0].StageName == 'Drop Out' || oppList[0].StageName == 'Closed Won')) {
 
-                    sendResponse(responseMap, 400);
-                    return;
+                        Opportunity newOpp = new Opportunity(
+                            Name        = fullName,
+                            AccountId   = existingLead.ConvertedAccountId,
+                            StageName   = 'New',
+                            CloseDate   = System.today().addDays(30),
+                            Phone__c    = normalizedPhone,
+                            LeadSource  = 'Online',
+                            Lead_Secondary_Source__c = 'Bike Junction'
+                        );
+
+                        insert OpportunityTriggerHandler.getOwnerFromPincodeAndAssignToOpp(
+                            new List<Opportunity>{newOpp},
+                            postalCode
+                        );
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+                        responseMap.put('opportunityId', newOpp.Id);
+
+                        insertLog('Opportunity Creation', 'New Opportunity after Drop Out/Closed Won', requestBodyMap, responseMap, 'Success', null, newOpp.Id, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+
+                    } else if (!oppList.isEmpty()) {
+
+                        Opportunity opp = oppList[0];
+                        opp.StageName = 'New';
+                        opp.Phone__c  = normalizedPhone;
+                        update opp;
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+                        responseMap.put('opportunityId', opp.Id);
+
+                        insertLog('Opportunity Creation', 'Updated Existing Opportunity', requestBodyMap, responseMap, 'Success', null, opp.Id, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+
+                    } else {
+
+                        responseMap.put('status', 'Error');
+                        responseMap.put('statusCode', '400');
+                        responseMap.put('message', 'Duplicate Lead Found');
+
+                        insertLog('Opportunity Creation', 'Duplicate Postal Code', requestBodyMap, responseMap, 'Failed', null, null, existingLead.ConvertedAccountId);
+
+                        sendResponse(responseMap, 400);
+                        return;
+                    }
                 }
             }
 
