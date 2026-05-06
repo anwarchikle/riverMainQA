@@ -1005,7 +1005,7 @@ export default class BulkInsertJCProductsCustomNew extends NavigationMixin(Light
 
             if (!item.productId) error = 'Please select a product';
             else if (item.quantity <= 0 || item.quantity > item.availableQuantity) {
-                error = 'Invalid quantity';
+                //error = 'Invalid quantity';
             }
             else if (item.isChild && !item.parentId) {
                 error = 'Consequential product missing parent';
