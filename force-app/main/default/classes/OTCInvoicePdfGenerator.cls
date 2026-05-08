@@ -1,16 +1,15 @@
 /**
-* @description       : 
-* @author            : Ram Kumar
-* @group             : 
-* @last modified on  : 07-16-2025
-* @last modified by  : Ram Kumar
+ * @description       : 
+ * @author            : Ram Kumar
+ * @group             : 
+ * @last modified on  : 07-16-2025
+ * @last modified by  : Ram Kumar
 **/
 public class OTCInvoicePdfGenerator {
     public static final Id otcRecordTypeId = Schema.SObjectType.Order.getRecordTypeInfosByName().get('OTC').getRecordTypeId();
     
     public static void handleOrderUpdate(List<Order> newList, Map<Id, Order> oldMap) {
         Datetime startTime = Datetime.now();
-        System.debug('=====> [OTC] handleOrderUpdate START');
         
         Set<Id> recordTypeIds = new Set<Id>();
         Map<Id, Order> eligibleOrders = new Map<Id, Order>();
@@ -23,12 +22,10 @@ public class OTCInvoicePdfGenerator {
                 if (ord.Dealer__c != null) {
                     dealerIds.add(ord.Dealer__c);
                 }
-                System.debug('Eligible order found: ' + ord.Id);
             }
         }
         
         if (recordTypeIds.isEmpty() || eligibleOrders.isEmpty()) {
-            System.debug('No eligible orders or record types found. Exiting.');
             return;
         }
         
@@ -41,12 +38,10 @@ public class OTCInvoicePdfGenerator {
             RecordType rt = rtMap.get(ord.RecordTypeId);
             if (rt != null && rt.Name == 'OTC') {
                 finalEligibleOrderIds.add(ord.Id);
-                System.debug('Order ' + ord.Id + ' is OTC and eligible for PDF generation.');
             }
         }
         
         if (finalEligibleOrderIds.isEmpty()) {
-            System.debug('No OTC orders found for PDF generation.');
             return;
         }
         
@@ -56,7 +51,6 @@ public class OTCInvoicePdfGenerator {
             WHERE Order__c IN :finalEligibleOrderIds
             GROUP BY Order__c
         ];
-        System.debug('invoiceAggList==>' + invoiceAggList);
         
         Set<Id> ordersWithInvoice = new Set<Id>();
         for (AggregateResult ar : invoiceAggList) {
@@ -69,28 +63,20 @@ public class OTCInvoicePdfGenerator {
                 missingInvoiceOrderIds.add(orderId);
             }
         }
+        Boolean isSuccess = true;
         
         if (!missingInvoiceOrderIds.isEmpty()) {
-            String errorMsg = 'Please create Order Invoice record(s) for the following Order(s): ' + String.join(missingInvoiceOrderIds, ', ');
-            System.debug('ERROR: ' + errorMsg);
-            
-            for (Order ord : newList) {
-                if (missingInvoiceOrderIds.contains(ord.Id)) {
-                    ord.addError('Please create Order Invoice record to generate invoices.');
-                }
-            }
-            return;
+            isSuccess = createInvoicesForOrders(missingInvoiceOrderIds);
         }
         
-        System.debug('Calling generateInvoicePdfAsync with Order IDs: ' + finalEligibleOrderIds);
-        generateInvoicePdfAsync(finalEligibleOrderIds, dealerIds);
-        
-        System.debug('=====> [OTC] handleOrderUpdate END. Duration: ' + (Datetime.now().getTime() - startTime.getTime()) + ' ms');
+        if (isSuccess) {
+            generateInvoicePdfAsync(finalEligibleOrderIds, dealerIds);
+        }
     }
     
     @future(callout=true)
     private static void generateInvoicePdfAsync(List<Id> orderIds, Set<Id> dealerIds) {
-        System.debug('=====> [OTC] generateInvoicePdfAsync START');
+        
         List<Attachment> attachmentsToInsert = new List<Attachment>();
         
         List<Order> orders = [
@@ -103,6 +89,19 @@ public class OTCInvoicePdfGenerator {
         
         Map<Id, Set<String>> orderIdToProductTypes = getProductTypesForOrders(orderIds);
         
+        Map<Id, Map<String, Order_Invoice__c>> orderToInvoiceMap = new Map<Id, Map<String, Order_Invoice__c>>();
+        
+        for (Order_Invoice__c inv : [
+            SELECT Id, Order__c, Invoice_Number__c, Invoice_Type__c
+            FROM Order_Invoice__c
+            WHERE Order__c IN :orderIds
+        ]) {
+            if (!orderToInvoiceMap.containsKey(inv.Order__c)) {
+                orderToInvoiceMap.put(inv.Order__c, new Map<String, Order_Invoice__c>());
+            }
+            orderToInvoiceMap.get(inv.Order__c).put(inv.Invoice_Type__c, inv);
+        }
+        
         for (Order ord : orders) {
             try {
                 if (ord.Dealer__c == null || !accMap.containsKey(ord.Dealer__c)) {
@@ -114,22 +113,18 @@ public class OTCInvoicePdfGenerator {
                     continue;
                 }
                 
-                // Combine Parts and Accessories into one invoice
                 Boolean hasPartsOrAccessories = productTypes.contains('Parts') || productTypes.contains('Accessories');
+                
                 if (hasPartsOrAccessories) {
                     try {
                         String invoiceType = 'Accessories Invoice';
                         String productLabel = 'Accessories';
                         
-                        List<Order_Invoice__c> orderInvoices = [
-                            SELECT Id, Name, Invoice_Number__c, Invoice_Type__c
-                            FROM Order_Invoice__c
-                            WHERE Order__c = :ord.Id AND Invoice_Type__c = :invoiceType
-                            ORDER BY CreatedDate DESC
-                            LIMIT 1
-                        ];
+                        Order_Invoice__c inv = orderToInvoiceMap.containsKey(ord.Id)
+                            ? orderToInvoiceMap.get(ord.Id).get(invoiceType)
+                            : null;
                         
-                        String invoiceSequenceVH = !orderInvoices.isEmpty() ? orderInvoices[0].Invoice_Number__c : 'RV_INVOICE_VH';
+                        String invoiceSequenceVH = (inv != null) ? inv.Invoice_Number__c : 'RV_INVOICE_VH';
                         
                         PageReference pdfPage = Page.NewAccessoriesInvoicePDF;
                         pdfPage.getParameters().put('id', ord.Id);
@@ -141,33 +136,26 @@ public class OTCInvoicePdfGenerator {
                             ord.OrderNumber + '-' + Date.today().format() + ' ' +
                             System.now().format('h:mm a') + '.pdf';
                         
-                        Attachment attach = new Attachment(
+                        attachmentsToInsert.add(new Attachment(
                             ParentId = ord.Id,
                             Name = attachmentName,
                             Body = pdfBlob,
                             ContentType = 'application/pdf'
-                        );
-                        
-                        attachmentsToInsert.add(attach);
+                        ));
                     } catch (Exception eInner) {
-                        System.debug('Exception during Accessories/Parts invoice for Order ' + ord.Id + ': ' + eInner.getMessage());
+                        System.debug('Error message ==>'+eInner.getMessage() + ' '+'Line Number==>'+ eInner.getLineNumber());
                     }
                 }
                 
-                // Handle Merchandise separately
                 if (productTypes.contains('Merchandise')) {
                     try {
                         String invoiceType = 'Merchandise Invoice';
                         
-                        List<Order_Invoice__c> orderInvoices = [
-                            SELECT Id, Name, Invoice_Number__c, Invoice_Type__c
-                            FROM Order_Invoice__c
-                            WHERE Order__c = :ord.Id AND Invoice_Type__c = :invoiceType
-                            ORDER BY CreatedDate DESC
-                            LIMIT 1
-                        ];
+                        Order_Invoice__c inv = orderToInvoiceMap.containsKey(ord.Id)
+                            ? orderToInvoiceMap.get(ord.Id).get(invoiceType)
+                            : null;
                         
-                        String invoiceSequenceVH = !orderInvoices.isEmpty() ? orderInvoices[0].Invoice_Number__c : 'RV_INVOICE_VH';
+                        String invoiceSequenceVH = (inv != null) ? inv.Invoice_Number__c : 'RV_INVOICE_VH';
                         
                         PageReference pdfPage = Page.NewMerchandiseInvoicePDF;
                         pdfPage.getParameters().put('id', ord.Id);
@@ -179,43 +167,34 @@ public class OTCInvoicePdfGenerator {
                             ord.OrderNumber + '-' + Date.today().format() + ' ' +
                             System.now().format('h:mm a') + '.pdf';
                         
-                        Attachment attach = new Attachment(
+                        attachmentsToInsert.add(new Attachment(
                             ParentId = ord.Id,
                             Name = attachmentName,
                             Body = pdfBlob,
                             ContentType = 'application/pdf'
-                        );
-                        
-                        attachmentsToInsert.add(attach);
+                        ));
                     } catch (Exception eInner) {
-                        System.debug('Exception during Merchandise invoice for Order ' + ord.Id + ': ' + eInner.getMessage());
+                        System.debug('Error message ==>'+eInner.getMessage() + ' '+'Line Number==>'+ eInner.getLineNumber());
                     }
                 }
                 
             } catch (Exception e) {
-                System.debug('Exception while processing Order ' + ord.Id + ': ' + e.getMessage());
+                System.debug('Error message ==>'+e.getMessage() + ' '+'Line Number==>'+ e.getLineNumber());
             }
         }
         
         if (!attachmentsToInsert.isEmpty()) {
             insert attachmentsToInsert;
-            System.debug('Inserted ' + attachmentsToInsert.size() + ' attachment(s).');
-        } else {
-            System.debug('No attachments were created for insertion.');
         }
-        
-        System.debug('=====> [OTC] generateInvoicePdfAsync END');
     }
     
     private static Map<Id, Set<String>> getProductTypesForOrders(List<Id> orderIds) {
         Map<Id, Set<String>> orderIdToProductTypes = new Map<Id, Set<String>>();
         
-        List<OrderItem> orderItems = [
+        for (OrderItem oi : [
             SELECT OrderId, Type__c FROM OrderItem
             WHERE OrderId IN :orderIds AND Type__c != null
-        ];
-        
-        for (OrderItem oi : orderItems) {
+        ]) {
             if (!orderIdToProductTypes.containsKey(oi.OrderId)) {
                 orderIdToProductTypes.put(oi.OrderId, new Set<String>());
             }
@@ -225,4 +204,118 @@ public class OTCInvoicePdfGenerator {
         return orderIdToProductTypes;
     }
     
+    private static Boolean createInvoicesForOrders(List<Id> orderIds) {
+        try {
+            List<Order> orders = [
+                SELECT Id, Dealer__c
+                FROM Order
+                WHERE Id IN :orderIds
+            ];
+            
+            Set<Id> dealerIds = new Set<Id>();
+            for (Order o : orders) {
+                if (o.Dealer__c != null) {
+                    dealerIds.add(o.Dealer__c);
+                }
+            }
+            
+            Map<Id, Account> accMap = new Map<Id, Account>(
+                [SELECT Id, Invoice_Sequence__c, Center_Code__c FROM Account WHERE Id IN :dealerIds]
+            );
+            
+            Map<Id, Set<String>> orderIdToTypes = new Map<Id, Set<String>>();
+            
+            for (OrderItem oi : [
+                SELECT OrderId, Type__c
+                FROM OrderItem
+                WHERE OrderId IN :orderIds AND Type__c != null
+            ]) {
+                if (!orderIdToTypes.containsKey(oi.OrderId)) {
+                    orderIdToTypes.put(oi.OrderId, new Set<String>());
+                }
+                orderIdToTypes.get(oi.OrderId).add(oi.Type__c);
+            }
+            
+            List<Order_Invoice__c> invoicesToInsert = new List<Order_Invoice__c>();
+            Map<Id, Integer> accToSeqUpdate = new Map<Id, Integer>();
+            
+            for (Order ord : orders) {
+                
+                if (!orderIdToTypes.containsKey(ord.Id)) continue;
+                
+                Set<String> types = orderIdToTypes.get(ord.Id);
+                Account acc = accMap.get(ord.Dealer__c);
+                
+                if (acc == null) continue;
+                
+                Integer seq = acc.Invoice_Sequence__c != null
+                    ? Integer.valueOf(acc.Invoice_Sequence__c)
+                    : 0;
+                
+                if (types.contains('Accessories') || types.contains('Parts')) {
+                    
+                    String seqStr = GenerateInvoiceId.generateInvoiceId(
+                        'RV',
+                        acc.Center_Code__c,
+                        'AC',
+                        String.valueOf(seq + 1)
+                    );
+                    
+                    invoicesToInsert.add(new Order_Invoice__c(
+                        Name = 'Accessories Invoice',
+                        Invoice_Number__c = seqStr,
+                        Invoice_Type__c = 'Accessories Invoice',
+                        Order__c = ord.Id
+                    ));
+                    
+                    seq++;
+                }
+                
+                if (types.contains('Merchandise')) {
+                    
+                    String seqStr = GenerateInvoiceId.generateInvoiceId(
+                        'RV',
+                        acc.Center_Code__c,
+                        'MD',
+                        String.valueOf(seq + 1)
+                    );
+                    
+                    invoicesToInsert.add(new Order_Invoice__c(
+                        Name = 'Merchandise Invoice',
+                        Invoice_Number__c = seqStr,
+                        Invoice_Type__c = 'Merchandise Invoice',
+                        Order__c = ord.Id
+                    ));
+                    
+                    seq++;
+                }
+                
+                if (!accToSeqUpdate.containsKey(acc.Id) || accToSeqUpdate.get(acc.Id) < seq) {
+                    accToSeqUpdate.put(acc.Id, seq);
+                }
+            }
+            
+            if (!invoicesToInsert.isEmpty()) {
+                insert invoicesToInsert;
+            }
+            
+            List<Account> accUpdates = new List<Account>();
+            for (Id accId : accToSeqUpdate.keySet()) {
+                accUpdates.add(new Account(
+                    Id = accId,
+                    Invoice_Sequence__c = accToSeqUpdate.get(accId)
+                ));
+            }
+            
+            if (!accUpdates.isEmpty()) {
+                update accUpdates;
+            }
+            
+            return true; 
+            
+        } catch (Exception e) {
+            System.debug('Invoice creation failed: ' + e.getMessage());
+            return false;
+        }
+    }
 }

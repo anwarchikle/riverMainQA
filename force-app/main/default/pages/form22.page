@@ -145,7 +145,7 @@
         </div>
         
         <div class="form-section indent">
-            1. Model / Commercial Name of the vehicle: River Indie<br/>
+            1. Model / Commercial Name of the vehicle: INDIE-G3<br/>
             2. Chassis number: {!IF(vehicle.VehicleIdentificationNumber != null, vehicle.VehicleIdentificationNumber, '')}<br/>
             3. Motor number: {!IF(vehicle.EngineNumber != null, vehicle.EngineNumber, '')}<br/>
             4. Applicable Emission norms: Not Applicable (Electric Vehicle)
@@ -160,7 +160,7 @@
             
             <div class="row">
                 <div class="lbl" style="margin-left: 12mm;">(i) Type Approval certificate No :</div>
-                <div class="val"><b>AATB 0377</b>, Dated 4th Nov 2024</div>
+                <div class="val"><b>AAVB 0073</b>, Dated 13th March 2026</div>
             </div>
             
             <div class="row">

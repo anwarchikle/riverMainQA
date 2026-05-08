@@ -30,7 +30,7 @@ public without sharing class Old_Customer_Invoice_PDF_Controller {
     public decimal laboursTotal {get; set;}
     public decimal invoiceTotal {get; set;}
     public String invoiceTotalInWords {get; set;}
-    
+    public String invoiceNumber { get; set; }
     
     public Old_Customer_Invoice_PDF_Controller(ApexPages.StandardController controller) {
         workOrderRecord = new WorkOrder();
@@ -79,6 +79,14 @@ public without sharing class Old_Customer_Invoice_PDF_Controller {
         
         if(workOrderList != null && workOrderList.size() > 0) {
             workOrderRecord = workOrderList[0];
+            Job_Card_Invoice__c inv = [
+                SELECT Id, Invoice_Number__c, Invoice_Type__c
+                FROM Job_Card_Invoice__c
+                WHERE Job_Card__c = :workOrderId
+                AND Invoice_Type__c = 'Service'
+                LIMIT 1
+            ];
+            invoiceNumber = inv.Invoice_Number__c;
            workOrderLineItemList = [
                        SELECT Id, CreatedDate, WorkOrderId, ParentWorkOrderLineItemId, Product2Id, AssetId, OrderId, RootWorkOrderLineItemId, Description,
                        StartDate, EndDate, Status, PricebookEntryId, Quantity, UnitPrice, Discount, ListPrice, Subtotal, TotalPrice, Duration,

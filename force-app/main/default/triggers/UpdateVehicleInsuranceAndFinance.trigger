@@ -23,7 +23,7 @@ trigger UpdateVehicleInsuranceAndFinance on Order (before insert, before update,
             
             if(ord.Assigned_Vehicle__c != null && ord.Assigned_Vehicle__r.RSA_Activation__c != true){
                 if (!Test.isRunningTest()) {
-                    RSACalloutHandler.getchasisnumber(trigger.new);  
+                    //RSACalloutHandler.getchasisnumber(trigger.new);  
                 }else if(ord.Status=='RTO Registration'||ord.Status=='Vehicle Delivered' && (ord.Assigned_Vehicle__c != null)){
                     RSACalloutHandler.getchasisnumber(trigger.new); 
                     System.debug('Method Called  ## RSACalloutHandler.getchasisnumber');
@@ -43,7 +43,7 @@ trigger UpdateVehicleInsuranceAndFinance on Order (before insert, before update,
                                               WHERE Account__c = :ord.AccountId];
                     
                     if (vehicles.size() == 1 && !vehicles[0].RSA_Activation__c) {
-                        RSACalloutHandler.getchasisnumberWihtoutVehicleOrder(trigger.new);
+                        //RSACalloutHandler.getchasisnumberWihtoutVehicleOrder(trigger.new);
                         System.debug('Method Called ## getchasisnumberWihtoutVehicleOrder');
                     } else {
                         System.debug('Method Not Called ## No valid vehicle found or RSA Activation is true');

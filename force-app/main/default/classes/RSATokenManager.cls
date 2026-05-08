@@ -6,9 +6,12 @@
  * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 public without sharing class RSATokenManager {
+    
+    private static final Long FIVE_MIN_MS = 5L * 60 * 1000;
 
-    private static final Long SEVEN_DAYS_MS = 7L * 24 * 60 * 60 * 1000;
-    private static final Long THIRTY_DAYS_MS = 30L * 24 * 60 * 60 * 1000;
+
+    private static final Long SEVEN_DAYS_MS = (7L * 24 * 60 * 60 * 1000) - FIVE_MIN_MS;
+    private static final Long THIRTY_DAYS_MS = (30L * 24 * 60 * 60 * 1000) - FIVE_MIN_MS;
 
     public static String generateToken(RSA_Token_Manager__c r){
 

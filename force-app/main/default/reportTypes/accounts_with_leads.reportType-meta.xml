@@ -330,6 +330,16 @@
             <field>DMS_Customer_Id__c</field>
             <table>Account</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Seller_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Dealer_Ref_No_For_RSA__c</field>
+            <table>Account</table>
+        </columns>
         <masterLabel>Accounts</masterLabel>
     </sections>
     <sections>
@@ -771,6 +781,11 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Converted_Date__c</field>
+            <table>Account.Leads__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Activity_Type__c</field>
             <table>Account.Leads__r</table>
         </columns>
         <masterLabel>Leads</masterLabel>

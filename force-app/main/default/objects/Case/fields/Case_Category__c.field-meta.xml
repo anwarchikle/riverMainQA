@@ -83,6 +83,11 @@
                 <label>Process</label>
             </value>
             <value>
+                <fullName>Service Appointment</fullName>
+                <default>false</default>
+                <label>Service Appointment</label>
+            </value>
+            <value>
                 <fullName>App Issues</fullName>
                 <default>false</default>
                 <isActive>false</isActive>
@@ -174,6 +179,10 @@
         <valueSettings>
             <controllingFieldValue>Service Request</controllingFieldValue>
             <valueName>Service Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Appointment</controllingFieldValue>
+            <valueName>Service Appointment</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

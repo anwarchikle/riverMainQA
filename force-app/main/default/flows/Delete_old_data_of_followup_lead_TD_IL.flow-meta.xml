@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_data_of_follow_up_is_there_or_not</name>
+        <label>check data of follow up is there or not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>follow_ups_are_there</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_follow_up_data</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>delete_follow_up_data</targetReference>
+            </connector>
+            <label>follow ups are there</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_data_of_Integration_is_there_or_not</name>
+        <label>check data of Integration is there or not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>get_follow_up_data</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>integration_logs_data_is_there</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Integration_Logs_Data</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>delete_integration_logs_data</targetReference>
+            </connector>
+            <label>integration logs data is there</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_data_of_lead_is_there_or_not</name>
+        <label>check data of lead is there or not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>get_Test_Drive_Data</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>lead_data_there</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Lead_Data</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>delete_lead_data</targetReference>
+            </connector>
+            <label>lead data there</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_data_of_Test_Drive_is_there_or_not</name>
+        <label>check data of Test Drive is there or not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>get_Integration_Logs_Data</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>test_drive_data_is_there</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Test_Drive_Data</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>delete_test_drive_data</targetReference>
+            </connector>
+            <label>test drive data is there</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ThreedaysOldRecord</name>
+        <dataType>Date</dataType>
+        <expression>Today() - 3</expression>
+    </formulas>
+    <interviewLabel>Delete old data of followup,lead,TD,IL {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Delete old data of followup,lead,TD,IL</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <name>delete_follow_up_data</name>
+        <label>delete follow up data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputReference>get_follow_up_data</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>delete_integration_logs_data</name>
+        <label>delete integration logs data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_follow_up_data</targetReference>
+        </connector>
+        <inputReference>get_Integration_Logs_Data</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>delete_lead_data</name>
+        <label>delete lead data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Test_Drive_Data</targetReference>
+        </connector>
+        <inputReference>get_Lead_Data</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>delete_test_drive_data</name>
+        <label>delete test drive data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Integration_Logs_Data</targetReference>
+        </connector>
+        <inputReference>get_Test_Drive_Data</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>get_follow_up_data</name>
+        <label>get follow up data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_data_of_follow_up_is_there_or_not</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ThreedaysOldRecord</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Follow_Up__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Integration_Logs_Data</name>
+        <label>get Integration Logs Data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_data_of_Integration_is_there_or_not</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ThreedaysOldRecord</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Integration_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Lead_Data</name>
+        <label>get Lead Data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_data_of_lead_is_there_or_not</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>ThreedaysOldRecord</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Test_Drive_Data</name>
+        <label>get Test Drive Data</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_data_of_Test_Drive_is_there_or_not</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ThreedaysOldRecord</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Test_Drive__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Lead_Data</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-05-04</startDate>
+            <startTime>23:59:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

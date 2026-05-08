@@ -20,6 +20,8 @@
     <tabs>standard-ProductConfigurationRule</tabs>
     <tabs>Job_Card_Invoice__c</tabs>
     <tabs>Duplicate_Lead__c</tabs>
+    <tabs>RSA_Token_Manager__c</tabs>
+    <tabs>Message_Manager__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>IndustriesEcm_UtilityBar</utilityBar>
     <workspaceConfig>
@@ -28,6 +30,12 @@
         </mappings>
         <mappings>
             <tab>Job_Card_Invoice__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Message_Manager__c</tab>
+        </mappings>
+        <mappings>
+            <tab>RSA_Token_Manager__c</tab>
         </mappings>
         <mappings>
             <tab>standard-AttributeCategory</tab>

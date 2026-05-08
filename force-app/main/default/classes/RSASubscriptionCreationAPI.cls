@@ -2,7 +2,7 @@
  * @description       : 
  * @author            : Aniket Karmakar
  * @group             : 
- * @last modified on  : 04-16-2026
+ * @last modified on  : 04-29-2026
  * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 @RestResource(urlMapping = '/createSubscription/*')
@@ -22,6 +22,7 @@ global without sharing class RSASubscriptionCreationAPI {
             if(String.isBlank(vin) || vin == null){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'Vin was not provided');
+                insertLogs(reqBody,res.responseBody,'Vin was not provided',null,false);
                 return;
             }
 
@@ -29,6 +30,7 @@ global without sharing class RSASubscriptionCreationAPI {
             if(vehicleList.isEmpty()){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'No Vehicle Was Found with the Provided vin');
+                insertLogs(reqBody,res.responseBody,'No Vehicle Was Found with the Provided vin',null,false);
                 return;
             }
             v=vehicleList[0];
@@ -36,6 +38,7 @@ global without sharing class RSASubscriptionCreationAPI {
             if(!reqMap.containsKey('data')){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'Data is not provided');
+                insertLogs(reqBody,res.responseBody,'Data is not provided',null,false);
                 return;
             }
 
@@ -44,18 +47,22 @@ global without sharing class RSASubscriptionCreationAPI {
            if(!actualData.containsKey('subscriptionId')){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'subscriptionId is mandatory');
+                insertLogs(reqBody,res.responseBody,'subscriptionId is mandatory',null,false);
                 return;
            }else if(!actualData.containsKey('startDate')){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'startDate is mandatory');
+                insertLogs(reqBody,res.responseBody,'startDate is mandatory',null,false);
                 return;
            }else if(!actualData.containsKey('expiryDate')){
                 res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'expiryDate is mandatory');
+                insertLogs(reqBody,res.responseBody,'expiryDate is mandatory',null,false);
                 return;
            }else if(!actualData.containsKey('certificateUrl')){
                  res.statusCode=400;
                 res.responseBody = responseMethod(false,vin,'certificateUrl is mandatory');
+                insertLogs(reqBody,res.responseBody,'certificateUrl is mandatory',null,false);
                 return;
            }
 
@@ -64,6 +71,7 @@ global without sharing class RSASubscriptionCreationAPI {
            Integer subscriptionId = (Integer) actualData.get('subscriptionId');
            String certificateUrl = (String) actualData.get('certificateUrl');
            
+           v.RSA_Activation__c = true;
            v.RSA_Start_Date__c = startDate;
            v.RSA_End_Date__c = expiryDate;
            v.RSA_Subscription_ID__c = subscriptionId;
@@ -73,6 +81,8 @@ global without sharing class RSASubscriptionCreationAPI {
            
             res.statusCode=200;
             res.responseBody = responseMethod(true,vin,'Subscription created successfully');
+
+            insertLogs(reqBody,res.responseBody,'',null,true);
 
 
 
@@ -104,4 +114,22 @@ global without sharing class RSASubscriptionCreationAPI {
             return null;
         }
     }
+
+
+    public static void insertLogs(String reqBody,Blob resBody,String error,Id orderId,Boolean successOrfail){
+    try{
+        Integration_Log__c logObj = new Integration_Log__c(
+            Integration_Type__c = 'RSA',
+            Request_Payload__c = reqBody,
+            Response_Payload__c = resBody.toString(),
+            Error_Message__c = error,
+            Status__c = successOrfail == true ? 'Success' : 'Failed',
+            Order__c=orderId
+        );
+        insert logObj;
+
+    }catch(Exception e){
+        System.debug('Error Occurred ===>'+e.getMessage()+' at Line Number==>'+e.getLineNumber());
+    }
+}
 }

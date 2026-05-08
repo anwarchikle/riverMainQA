@@ -7,6 +7,8 @@
 **/
 public class OrderItemTriggerHandler {
     
+    public static final Id vehicleRecordType = Schema.SObjectType.Order.getRecordTypeInfosByName().get('Vehicle').getRecordTypeId();
+    
     public static void handleAfterInsert(List<OrderItem> orderItems) {
         if (orderItems == null || orderItems.isEmpty()) {
             System.debug('No OrderItems found in Trigger.new');
@@ -251,21 +253,21 @@ public class OrderItemTriggerHandler {
     public static void preventAddingOrderItemForInvoicedOrders(List<OrderItem> newOrderItems) {
         try {
             Set<Id> orderIdsToCheck = new Set<Id>();
-
+            
             for (OrderItem orderItem : newOrderItems) {
                 if (orderItem.OrderId != null) {
                     orderIdsToCheck.add(orderItem.OrderId);
                 }
             }
-
+            
             if (!orderIdsToCheck.isEmpty()) {
                 List<Order> invoicedOrders = [SELECT Id, Status FROM Order WHERE Id IN :orderIdsToCheck AND Status IN ('RTO Registration', 'Ready For Delivery', 'Vehicle Delivered')];
-
+                
                 Set<Id> invoicedOrderIds = new Set<Id>();
                 for (Order ord : invoicedOrders) {
                     invoicedOrderIds.add(ord.Id);
                 }
-
+                
                 for (OrderItem orderItem : newOrderItems) {
                     if (invoicedOrderIds.contains(orderItem.OrderId)) {
                         orderItem.OrderId.addError(
@@ -464,37 +466,37 @@ public class OrderItemTriggerHandler {
         }
         
     }
-
+    
     public static void updateOrderStatusIfNewOrderItemRecordIsInserted(List<OrderItem> orderItemList) {
         try {
             Set<Id> orderIds = new Set<Id>();
-
+            
             for (OrderItem oi : orderItemList) {
                 if (oi.OrderId != null) {
                     orderIds.add(oi.OrderId);
                 }
             }
-
+            
             if (orderIds.isEmpty()) return;
-
+            
             List<Order> ordersToUpdate = new List<Order>();
-
-            for (Order ord : [SELECT Id, Status FROM Order WHERE Id IN :orderIds]) {
-                if (ord.Status != 'Payment Pending') {
+            
+            for (Order ord : [SELECT Id, Status,RecordTypeId FROM Order WHERE Id IN :orderIds]) {
+                if (ord.Status != 'Payment Pending' && ord.RecordTypeId == vehicleRecordType) {
                     ord.Status = 'Payment Pending';
                     ordersToUpdate.add(ord);
                 }
             }
-
+            
             if (!ordersToUpdate.isEmpty()) {
                 update ordersToUpdate;
             }
-
+            
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
         }
     }
-
+    
     public static void methodToCoverTest(){
         Integer i=0;
         i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;i++;

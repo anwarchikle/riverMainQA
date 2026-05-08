@@ -777,6 +777,288 @@ public without sharing class OpportunityTriggerHandler {
         }
         return oppToBeInserted;
     }
+    
+    
+    // New method to publish platform event 
+    // Mapped the Fields according to the event with Account,Contact and Product from the Opportunity
+    // Created By Util Team-Ms
 
+public static void publishDMSOpportunityCreateEvent(List<Opportunity> newOpportunities) {
+    
+    System.debug('Number of Opportunities to process: ' + (newOpportunities != null ? newOpportunities.size() : 0));
+    
+    if (newOpportunities == null || newOpportunities.isEmpty()) {
+        System.debug('No opportunities found, exiting method');
+        return;
+    }
+    
+    Set<Id> opportunityIds = new Set<Id>();
+    Set<Id> accountIds = new Set<Id>();
+    Set<Id> opportunityContactIds = new Set<Id>();
+    
+    for (Opportunity opp : newOpportunities) {
+        opportunityIds.add(opp.Id);
+        
+        if (opp.AccountId != null) {
+            accountIds.add(opp.AccountId);
+        }
+        
+        if (opp.ContactId != null) {
+            opportunityContactIds.add(opp.ContactId);
+        }
+    }
+    
+    System.debug('Opportunity IDs count: ' + opportunityIds.size());
+    System.debug('Account IDs count: ' + accountIds.size());
+    System.debug('Opportunity Contact IDs count: ' + opportunityContactIds.size());
+    
+    /*
+    -----------------------------------------
+    Query Accounts
+    -----------------------------------------
+    */
+    Map<Id, Account> accountMap = new Map<Id, Account>();
+    
+    if (!accountIds.isEmpty()) {
+        accountMap = new Map<Id, Account>([
+            SELECT Id, BillingCountryCode, BillingStateCode, BillingPostalCode
+            FROM Account
+            WHERE Id IN :accountIds
+        ]);
+    }
+    
+    System.debug('Accounts retrieved: ' + accountMap.size());
+    
+    /*
+    -----------------------------------------
+    Query Contacts from Opportunity.ContactId
+    -----------------------------------------
+    */
+    Map<Id, Contact> opportunityContactMap = new Map<Id, Contact>();
+    
+    if (!opportunityContactIds.isEmpty()) {
+        opportunityContactMap = new Map<Id, Contact>([
+            SELECT Id, AccountId, FirstName, LastName, Email, Salutation
+            FROM Contact
+            WHERE Id IN :opportunityContactIds
+        ]);
+    }
+    
+    System.debug('Opportunity Contact records retrieved: ' + opportunityContactMap.size());
+    
+    /*
+    -----------------------------------------
+    Query first Contact per Account
+    This is fallback when Opportunity.ContactId is null
+    -----------------------------------------
+    */
+    Map<Id, Contact> firstContactPerAccountMap = new Map<Id, Contact>();
+    
+    if (!accountIds.isEmpty()) {
+        List<Contact> contacts = [
+            SELECT Id, AccountId, FirstName, LastName, Email, Salutation, CreatedDate
+            FROM Contact
+            WHERE AccountId IN :accountIds
+            ORDER BY AccountId, CreatedDate ASC
+        ];
+        
+        for (Contact con : contacts) {
+            if (!firstContactPerAccountMap.containsKey(con.AccountId)) {
+                firstContactPerAccountMap.put(con.AccountId, con);
+            }
+        }
+    }
+    
+    System.debug('Accounts with contacts: ' + firstContactPerAccountMap.size());
+    
+    /*
+    -----------------------------------------
+    Query first Product per Opportunity
+    -----------------------------------------
+    */
+    Map<Id, OpportunityLineItem> firstProductMap = new Map<Id, OpportunityLineItem>();
+    
+    if (!opportunityIds.isEmpty()) {
+        List<OpportunityLineItem> productLines = [
+            SELECT Id,
+                   OpportunityId,
+                   PricebookEntry.Product2.ProductCode,
+                   PricebookEntry.Product2.Colour__c,
+                   CreatedDate
+            FROM OpportunityLineItem
+            WHERE OpportunityId IN :opportunityIds
+            ORDER BY OpportunityId, CreatedDate ASC
+        ];
+        
+        for (OpportunityLineItem oli : productLines) {
+            if (!firstProductMap.containsKey(oli.OpportunityId)) {
+                firstProductMap.put(oli.OpportunityId, oli);
+            }
+        }
+    }
+    
+    System.debug('Opportunities with products: ' + firstProductMap.size());
+    
+    /*
+    -----------------------------------------
+    Prepare Platform Events
+    -----------------------------------------
+    */
+    List<DMSOpportunityCreateEvent__e> events = new List<DMSOpportunityCreateEvent__e>();
+    
+    for (Opportunity opp : newOpportunities) {
+        
+        System.debug('---------------- Processing Opportunity ----------------');
+        System.debug('Processing Opportunity Id: ' + opp.Id);
+        System.debug('Opportunity ContactId value: ' + opp.ContactId);
+        System.debug('Opportunity AccountId value: ' + opp.AccountId);
+        
+        DMSOpportunityCreateEvent__e event = new DMSOpportunityCreateEvent__e();
+        
+        event.BranchCode__c = opp.Dealer_Code__c;
+        event.sfAccountId__c = opp.AccountId;
+        event.sfOpportunityId__c = opp.Id;
+        event.LeadSecondarySourceCode__c = opp.Lead_Secondary_Source__c;
+        event.LeadSourceCode__c = opp.LeadSource;
+        event.Phone__c = opp.Phone__c;
+        event.dmsOpportunityId__c = null;
+        
+        /*
+        -----------------------------------------
+        Account Details
+        -----------------------------------------
+        */
+       if (opp.AccountId != null && accountMap.containsKey(opp.AccountId)) {
+    Account acc = accountMap.get(opp.AccountId);
 
+    event.CountryCode__c = acc.BillingCountryCode;
+    event.StateCode__c = acc.BillingStateCode;
+    event.PinCode__c = acc.BillingPostalCode;
+
+    // Phone from Account
+    event.Phone__c = acc.Phone;
+
+    System.debug('Account address mapped for Opportunity: ' + opp.Id);
+    System.debug('Account Phone sent in Platform Event: ' + event.Phone__c);
+} else {
+    System.debug('No Account address found for Opportunity: ' + opp.Id);
+}
+        
+        /*
+        -----------------------------------------
+        Contact Selection Logic
+        Priority 1: Opportunity.ContactId
+        Priority 2: First Contact from Account
+        -----------------------------------------
+        */
+        Contact selectedContact = getContactForOpportunity(
+            opp,
+            opportunityContactMap,
+            firstContactPerAccountMap
+        );
+        
+        if (selectedContact != null) {
+            event.sfContactId__c = selectedContact.Id;
+            event.Email__c = selectedContact.Email;
+            event.FirstName__c = selectedContact.FirstName;
+            event.LastName__c = selectedContact.LastName;
+            event.Salutation__c = selectedContact.Salutation;
+            
+            System.debug('Final Contact Id sent in Platform Event: ' + event.sfContactId__c);
+            System.debug('Contact Email sent in Platform Event: ' + event.Email__c);
+        } else {
+            System.debug('No Contact found for Opportunity: ' + opp.Id);
+            event.sfContactId__c = null;
+        }
+        
+        /*
+        -----------------------------------------
+        Product Details
+        -----------------------------------------
+        */
+        if (firstProductMap.containsKey(opp.Id)) {
+            OpportunityLineItem firstProduct = firstProductMap.get(opp.Id);
+            
+            event.ProductCode__c = firstProduct.PricebookEntry.Product2.ProductCode;
+            event.ProductColorCode__c = firstProduct.PricebookEntry.Product2.Colour__c;
+            
+            System.debug('Product Code sent: ' + event.ProductCode__c);
+            System.debug('Product Color sent: ' + event.ProductColorCode__c);
+        } else {
+            System.debug('No Opportunity Product found for Opportunity: ' + opp.Id);
+        }
+        
+        events.add(event);
+    }
+    
+    System.debug('Platform Events created: ' + events.size());
+    
+    /*
+    -----------------------------------------
+    Publish Platform Events
+    -----------------------------------------
+    */
+    if (!events.isEmpty()) {
+        try {
+            System.debug('=== PLATFORM EVENT PUBLISHING STARTED ===');
+            
+            List<Database.SaveResult> results = EventBus.publish(events);
+            
+            Integer successCount = 0;
+            Integer failureCount = 0;
+            
+            for (Integer i = 0; i < results.size(); i++) {
+                Database.SaveResult result = results[i];
+                
+                if (result.isSuccess()) {
+                    successCount++;
+                    System.debug('Event Published Successfully at index: ' + i);
+                } else {
+                    failureCount++;
+                    System.debug('Event Publish Failed at index: ' + i);
+                    
+                    for (Database.Error err : result.getErrors()) {
+                        System.debug('Publish Error Status Code: ' + err.getStatusCode());
+                        System.debug('Publish Error Message: ' + err.getMessage());
+                    }
+                }
+            }
+            
+            System.debug('Events Published Successfully: ' + successCount + ' out of ' + events.size());
+            System.debug('Events Failed: ' + failureCount);
+            System.debug('=== AFTER EVENT TRIGGERED ===');
+            
+        } catch (Exception e) {
+            System.debug('Error while publishing Platform Event');
+            System.debug('Error Message: ' + e.getMessage());
+            System.debug('Error Line Number: ' + e.getLineNumber());
+            System.debug('Stack Trace: ' + e.getStackTraceString());
+        }
+    } else {
+        System.debug('No platform events to publish - events list is empty');
+    }
+ 
+}
+    private static Contact getContactForOpportunity(
+    Opportunity opp,
+    Map<Id, Contact> opportunityContactMap,
+    Map<Id, Contact> firstContactPerAccountMap
+) {
+    Contact selectedContact;
+    
+    if (opp.ContactId != null && opportunityContactMap.containsKey(opp.ContactId)) {
+        selectedContact = opportunityContactMap.get(opp.ContactId);
+        System.debug('Contact selected from Opportunity.ContactId: ' + selectedContact.Id);
+        return selectedContact;
+    }
+    
+    if (opp.AccountId != null && firstContactPerAccountMap.containsKey(opp.AccountId)) {
+        selectedContact = firstContactPerAccountMap.get(opp.AccountId);
+        System.debug('Opportunity.ContactId is null. Contact selected from Account Contact: ' + selectedContact.Id);
+        return selectedContact;
+    }
+    
+    System.debug('No Contact available from Opportunity.ContactId or Account Contacts.');
+    return null;
+}
 }

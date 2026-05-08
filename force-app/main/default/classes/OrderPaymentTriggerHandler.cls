@@ -6,6 +6,7 @@
 *****************************************************************************/
 public without sharing class OrderPaymentTriggerHandler {
     public static final Id otcRecordType = Schema.SObjectType.Order.getRecordTypeInfosByName().get('OTC').getRecordTypeId();
+    public static final Id vehicleRecordType = Schema.SObjectType.Order.getRecordTypeInfosByName().get('Vehicle').getRecordTypeId();
     
     public static void insertHandler(List<Order_Payment__c> newRecords){
         
@@ -67,7 +68,7 @@ public without sharing class OrderPaymentTriggerHandler {
         
         List<Order> orderToUpate = new List<Order>();
         // Order payment status update      
-        For(Order order :[SELECT Id, Total_Amount_paid__c, Grand_Total__c, Payment_Status__c,Assigned_Vehicle__c, (Select Id From Order_Payments__r WHERE Type__c = 'Down Payment' AND Amount1__c <= 0), (SELECT Id, Product2Id, Type__c FROM OrderItems) FROM Order WHERE Id IN :orderIdsToUpdate] ){
+        For(Order order :[SELECT Id, Total_Amount_paid__c, Grand_Total__c, Payment_Status__c,Assigned_Vehicle__c,RecordTypeId, (Select Id From Order_Payments__r WHERE Type__c = 'Down Payment' AND Amount1__c <= 0), (SELECT Id, Product2Id, Type__c FROM OrderItems) FROM Order WHERE Id IN :orderIdsToUpdate] ){
             
             system.debug('inside the order loop');
             Set<string> itemTypes = new Set<string>();
@@ -85,17 +86,23 @@ public without sharing class OrderPaymentTriggerHandler {
                     system.debug('The order.Grand_Total__c is>>'+order.Grand_Total__c);
                                         
                     If(order.Grand_Total__c - order.Total_Amount_paid__c - totalPaidAmount <= op.Amount1__c){
-                        orderObj.Id = order.Id;
-                        orderObj.Payment_Status__c = 'Completed';
-                        If(order.Assigned_Vehicle__c != null || (!itemTypes.contains('Vehicle'))){
-                            //updated the status value for validation payment must be completed before moving to Allotment In process
-                            OrderObj.Status = 'Payment Pending';
-                        }else{
-                            //OrderObj.Status = 'Allotment in Process';
+                        System.debug('order.RecordType.Id===>'+order.RecordTypeId);
+                        if(order.RecordTypeId == vehicleRecordType){
+                            orderObj.Id = order.Id;
+                            orderObj.Payment_Status__c = 'Completed';
+                            If(order.Assigned_Vehicle__c != null || (!itemTypes.contains('Vehicle'))){
+                                //updated the status value for validation payment must be completed before moving to Allotment In process
+                                OrderObj.Status = 'Payment Pending';
+                            }else{
+                                //OrderObj.Status = 'Allotment in Process';
+                            }
+                            orderToUpate.add(orderObj);
                         }
-                        orderToUpate.add(orderObj);
+                        
                     }else{
-                        orderObj.Id = order.Id;
+                        System.debug('order.RecordType.Id===>'+order.RecordTypeId);
+                        if(order.RecordTypeId == otcRecordType){
+                            orderObj.Id = order.Id;
                         orderObj.Payment_Status__c = 'In Progress';
                         
                         system.debug('order payments are>>'+order.Order_Payments__r);
@@ -104,6 +111,8 @@ public without sharing class OrderPaymentTriggerHandler {
                             orderObj.Status = 'Processing';
                         }
                         orderToUpate.add(orderObj);
+                        }
+                        
                     }
                     
                     totalPaidAmount += op.Amount1__c;

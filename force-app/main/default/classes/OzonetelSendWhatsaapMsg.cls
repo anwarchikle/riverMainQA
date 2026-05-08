@@ -10,7 +10,7 @@ public class OzonetelSendWhatsaapMsg {
             }
             
             if(!listOfValidTD.isEmpty()){
-                System.enqueueJob(new OzonetelMessageOnTD_Scheduled(listOfValidTD));
+                System.enqueueJob(new OzonetelMessageOnTD_Scheduled(listOfValidTD));//Message Manager Done for this 
             }
             
         }catch(Exception e){

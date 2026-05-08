@@ -414,6 +414,16 @@
             <field>DMS_Customer_Id__c</field>
             <table>Account</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Seller_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Dealer_Ref_No_For_RSA__c</field>
+            <table>Account</table>
+        </columns>
         <masterLabel>Accounts</masterLabel>
     </sections>
     <sections>
@@ -1763,6 +1773,41 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>RSA_Subscription_Creation_Status__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Vehicle_Email__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Reason_for_Vehicle_Email__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Reason_for_Battery_Email__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Failure_Date__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Booking_Id__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>EW_Success__c</field>
+            <table>Account.Vehicles__r.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Success__c</field>
             <table>Account.Vehicles__r.Orders__r</table>
         </columns>
         <masterLabel>Orders</masterLabel>

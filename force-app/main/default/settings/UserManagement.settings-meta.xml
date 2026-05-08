@@ -18,4 +18,5 @@
     <psaExpirationUIEnabled>false</psaExpirationUIEnabled>
     <restrictedProfileCloning>true</restrictedProfileCloning>
     <userAccessPoliciesEnabled>false</userAccessPoliciesEnabled>
+    <userFieldHistoryTracking>false</userFieldHistoryTracking>
 </UserManagementSettings>

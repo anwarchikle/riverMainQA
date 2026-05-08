@@ -33,10 +33,10 @@
             .page-break {
             page-break-after: always;
             }
-			td {
+            td {
             word-wrap: break-word;
             white-space: normal;
-        }
+            }
             
         </style>
     </head>
@@ -145,7 +145,7 @@
                 <th colspan="2" style="padding:5px;border:1px solid;border-collapse:collapse; font-weight: normal;">IGST</th>
                 <th colspan="2" style="padding:5px;border:1px solid;border-collapse:collapse; font-weight: normal;">CGST</th>
                 <th colspan="2" style="padding:5px;border:1px solid;border-collapse:collapse; font-weight: normal;">SGST</th>
-               <!-- <th rowspan="2" style="padding:5px;border:1px solid;border-collapse:collapse;font-weight: normal;" >Post <br />GST <br /> Discount</th> -->
+                <!-- <th rowspan="2" style="padding:5px;border:1px solid;border-collapse:collapse;font-weight: normal;" >Post <br />GST <br /> Discount</th> -->
                 <th rowspan="2" colspan="2" style="padding:5px;border:1px solid;border-collapse:collapse;font-weight: normal;" >Total <br />Amount</th>
                 
             </tr>
@@ -232,15 +232,15 @@
                     </td>
                     
                     <!--Post GST Discount -->
-                 <!--   <td style="padding-top:10px;padding-right:5px;padding-left:8px;border-collapse: collapse;border-right:1px solid;border-left:1px solid;border-collapse:collapse;vertical-align: top;"> 
-                        <!--{!discountInvoice
-                    </td> -->     
+                    <!--   <td style="padding-top:10px;padding-right:5px;padding-left:8px;border-collapse: collapse;border-right:1px solid;border-left:1px solid;border-collapse:collapse;vertical-align: top;"> 
+<!--{!discountInvoice
+</td> -->     
                     
                     <!--Total Amount -->
                     <td colspan="2" style="padding-top:10px;padding-right:5px;padding-left:8px;border-collapse: collapse;border-right:1px solid;border-left:1px solid;border-collapse:collapse;vertical-align: top;">
-                         <apex:outputText value="{0, number, #,##,##0}">
-                        <apex:param value="{!OrderItem.Product_Total_Amount__c}"/>
-                    </apex:outputText>
+                        <apex:outputText value="{0, number, #,##,##0}">
+                            <apex:param value="{!OrderItem.Product_Total_Amount__c}"/>
+                        </apex:outputText>
                     </td>     
                 </tr>
                 <apex:variable value="{!rowNumber + 1}" var="rowNumber" />
@@ -255,7 +255,7 @@
                 </td>
             </tr>
             
-           <tr>            
+            <tr>            
                 <td colspan="12" style="text-align:right;border:1px solid;border-collapse:collapse;padding-right:12px; padding:7px;">Less: Discount on EX-Showroom Price </td>
                 <td colspan="1" style="border-bottom:1px solid;border-top:1px solid;border-right:1px solid; border-collapse:collapse;" width="17%">
                     <apex:outputText value="{0, number, #,##,###}">
@@ -282,7 +282,7 @@
                 </td>
             </tr>
             
-              <tr>            
+            <tr>            
                 <td colspan="12" style="text-align:right;border:1px solid;border-collapse:collapse;padding-right:12px; padding:7px;">Less: Offer Amount </td>
                 <td colspan="1" style="border-bottom:1px solid;border-top:1px solid; border-right:1px solid; border-collapse:collapse;" width="17%">
                     <apex:outputText value="{0, number, #,##,###}">
@@ -291,17 +291,17 @@
                 </td>
             </tr> 
             <!-- Coupon Code -->
-         <!--   <tr>            
-                <td colspan="12" style="text-align:right;border:1px solid;border-collapse:collapse;padding-right:12px; padding:7px;">
-                    <apex:outputText value="{!IF(order.RecordType.DeveloperName = 'OTC', 'Applied Coupon (incl.)', 'Applied Coupon (incl.)')}" />
-                </td>
-                
-                <td colspan="1" style="border-bottom:1px solid;border-top:1px solid; border-right:1px solid; border-collapse:collapse;" width="17%">
-                    <apex:outputText value="{0}">
-                        <apex:param value="{!Coupon_Code}" />
-                    </apex:outputText>
-                </td>
-            </tr> -->
+            <!--   <tr>            
+<td colspan="12" style="text-align:right;border:1px solid;border-collapse:collapse;padding-right:12px; padding:7px;">
+<apex:outputText value="{!IF(order.RecordType.DeveloperName = 'OTC', 'Applied Coupon (incl.)', 'Applied Coupon (incl.)')}" />
+</td>
+
+<td colspan="1" style="border-bottom:1px solid;border-top:1px solid; border-right:1px solid; border-collapse:collapse;" width="17%">
+<apex:outputText value="{0}">
+<apex:param value="{!Coupon_Code}" />
+</apex:outputText>
+</td>
+</tr> -->
             
             <tr>            
                 <td colspan="12" style="text-align:right;border:1px solid;border-collapse:collapse;padding-right:12px; padding:7px;">Net to be collected from Customer</td>
@@ -313,30 +313,14 @@
             </tr>                  
         </table>
         
-         
+        
         <div style="margin-top:15px;float:left;width:100%;font-family: Helvetica, sans-serif;">
             <span>Amount In Words: {!inWords}</span>
             <hr style="margin: 5px 0; border: 1px solid black;" />
             <span>Whether tax is payable on reverse charge basis - No</span> <br/>
             <br /> 
-            
-            <apex:outputPanel rendered="{!storeType == 'DODO'}">
-                For {!dodoAccName}
-            </apex:outputPanel>
-            <apex:outputPanel rendered="{!storeType == 'COCO'}">
-                For River Mobility Private Limited
-            </apex:outputPanel>
-            
         </div>
         
-        <div style="width: 100%; text-align: left;font-family: Helvetica, sans-serif;margin-top:5px;float:left;">
-            <p style="width:30%;text-align:left;float:left;">
-                Authorized Signature                        
-            </p>
-            <p style="float:right; width:60%;text-align:left; width:25%">
-                Thank You for Choosing River 
-            </p>         
-        </div>
         <div style="clear: both;"></div>
         <!--<div style="page-break-before: always;"></div>-->
         
@@ -362,9 +346,60 @@
                                 {!dodoBillCityName}.
                             </apex:outputPanel>
                         </span>
+                        <br/><br/>
+                        <span>
+                            User Manuals are available for download on our website and River app. You can use the below links to access the manuals.
+                        </span>
+                        <br/><br/>
+                        
+                        <span>
+                            User Manual Link - 
+                            <a href="https://www.rideriver.com/care/usermanuals">
+                                https://www.rideriver.com/care/usermanuals
+                            </a>
+                        </span>
+                        <br/><br/>
+                        
+                        <span>
+                            River App link:
+                        </span>
+                        <br/>
+                        
+                        <span>
+                            IOS - 
+                            <a href="https://apps.apple.com/in/app/river/id6452587699">
+                                https://apps.apple.com/in/app/river/id6452587699
+                            </a>
+                        </span>
+                        <br/>
+                        
+                        <span>
+                            Android - 
+                            <a href="https://play.google.com/store/apps/details?id=com.rideriver.mobile">
+                                https://play.google.com/store/apps/details?id=com.rideriver.mobile
+                            </a>
+                        </span>
                     </td>
                 </tr>
             </table>
+        </div>
+        <div style="margin-top: 40px;">
+            
+            
+            <apex:outputPanel rendered="{!storeType == 'DODO'}">
+                For {!dodoAccName}
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!storeType == 'COCO'}">
+                For River Mobility Private Limited
+            </apex:outputPanel>
+            <div style="width: 100%; text-align: left;font-family: Helvetica, sans-serif;margin-top:5px;float:left;">
+                <p style="width:30%;text-align:left;float:left;">
+                    Authorized Signature                        
+                </p>
+                <p style="float:right; width:60%;text-align:left; width:25%">
+                    Thank You for Choosing River 
+                </p>         
+            </div>
         </div>
     </body>
 </apex:page>

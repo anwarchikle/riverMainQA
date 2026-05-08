@@ -306,7 +306,7 @@ global class IVROzonetelAPI {
                         
                         l.Status='Follow Up';
                         l.OwnerId = queueName[0].Id;
-                        l.IVR_Repsonse__c = Integer.valueOf(dailClicked);
+                        l.IVR_Repsonse__c = 0;
                         update l;
                         
                         System.enqueueJob(new IVRFailedWhatsAppQueueable(new List<Id>{l.Id}));

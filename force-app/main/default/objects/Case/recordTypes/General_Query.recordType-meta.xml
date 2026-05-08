@@ -38,6 +38,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Service Appointment</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Service Quality</fullName>
             <default>false</default>
         </values>
@@ -905,6 +909,10 @@
         <values>
             <fullName>General Query</fullName>
             <default>true</default>
+        </values>
+        <values>
+            <fullName>Service Appointment</fullName>
+            <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>

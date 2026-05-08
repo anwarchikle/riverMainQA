@@ -75,6 +75,14 @@ public class ValidationOfEWForVehicleOrderTest {
             Type__c = 'Accessories'
         );
         
+        Website_Creds__c mockIntegrations = new Website_Creds__c(
+            BaseURL__c = 'https://river-crm-apis.dev.rideriver.com',
+            Name = 'Website Creds',
+            ClientId__c = '7f2a1bk826eb5179ec8e357340408fd444ab3ssbb1d5fb40a06f6eac590f6b8d51bea40886bf80cd388813f296effa4269550ce98d4e4e5c7e582da19e9faff0',
+            ClientSecret__c = 'a7ebb3r90eaa4eac1a356c351a0f7c5fdesa87c87010298fa84bc728d6db305638b68b6bce984110e8d70fd2e39eab0dbcdd2b5264570ae77e320acb6937afe32'
+        );
+        insert mockIntegrations;
+        
         
         Test.startTest();
         Boolean gotError1 = false;
@@ -163,12 +171,20 @@ public class ValidationOfEWForVehicleOrderTest {
             PricebookEntryId = pbe.id,
             Type__c = 'Accessories'
         );
-        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
-        insert rwd;
+        /*Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;*/
         
         //Trigger_Handler__mdt  TriggerInstancee = Trigger_Handler__mdt.getInstance('OrderItemTriggerHandler_deleteProductOnW');
         Trigger_Handler__mdt t = new Trigger_Handler__mdt(DeveloperName='OrderItemTriggerHandler_deleteProductOnW',IsActive__c=true);
         //TriggerInstancee.IsActive__c=true;
+        //
+        Website_Creds__c mockIntegrations = new Website_Creds__c(
+            BaseURL__c = 'https://river-crm-apis.dev.rideriver.com',
+            Name = 'Website Creds',
+            ClientId__c = '7f2a1bk826eb5179ec8e357340408fd444ab3ssbb1d5fb40a06f6eac590f6b8d51bea40886bf80cd388813f296effa4269550ce98d4e4e5c7e582da19e9faff0',
+            ClientSecret__c = 'a7ebb3r90eaa4eac1a356c351a0f7c5fdesa87c87010298fa84bc728d6db305638b68b6bce984110e8d70fd2e39eab0dbcdd2b5264570ae77e320acb6937afe32'
+        );
+        insert mockIntegrations;
         
         Test.startTest();
         Boolean gotError1 = false;
@@ -253,12 +269,20 @@ public class ValidationOfEWForVehicleOrderTest {
         o1.Order__c=order.Id;
         insert o1;
         
-        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
-        insert rwd;
+        /*Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;*/
         
         //Trigger_Handler__mdt  TriggerInstancee = Trigger_Handler__mdt.getInstance('OrderItemTriggerHandler_deleteProductOnW');
         Trigger_Handler__mdt t = new Trigger_Handler__mdt(DeveloperName='OrderItemTriggerHandler_deleteProductOnW',IsActive__c=true);
         //TriggerInstancee.IsActive__c=true;
+        //
+        Website_Creds__c mockIntegrations = new Website_Creds__c(
+            BaseURL__c = 'https://river-crm-apis.dev.rideriver.com',
+            Name = 'Website Creds',
+            ClientId__c = '7f2a1bk826eb5179ec8e357340408fd444ab3ssbb1d5fb40a06f6eac590f6b8d51bea40886bf80cd388813f296effa4269550ce98d4e4e5c7e582da19e9faff0',
+            ClientSecret__c = 'a7ebb3r90eaa4eac1a356c351a0f7c5fdesa87c87010298fa84bc728d6db305638b68b6bce984110e8d70fd2e39eab0dbcdd2b5264570ae77e320acb6937afe32'
+        );
+        insert mockIntegrations;
         
         Test.startTest();
         Boolean gotError1 = false;

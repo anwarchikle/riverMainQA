@@ -114,6 +114,12 @@
                 <identifier>RecordPayment_Only_Date__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.DMS_Payment_Id__c</fieldItem>
+                <identifier>RecordDMS_Payment_Id__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-e6151012-f74f-4019-a45c-71cd68944d9d</name>
         <type>Facet</type>
     </flexiPageRegions>

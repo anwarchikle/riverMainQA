@@ -150,6 +150,21 @@
                 <default>false</default>
                 <label>IVR WhatsApp</label>
             </value>
+            <value>
+                <fullName>Lead Creation - Promotion</fullName>
+                <default>false</default>
+                <label>Lead Creation - Promotion</label>
+            </value>
+            <value>
+                <fullName>Opportunity Creation</fullName>
+                <default>false</default>
+                <label>Opportunity Creation</label>
+            </value>
+            <value>
+                <fullName>WhatsApp Status</fullName>
+                <default>false</default>
+                <label>WhatsApp Status</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

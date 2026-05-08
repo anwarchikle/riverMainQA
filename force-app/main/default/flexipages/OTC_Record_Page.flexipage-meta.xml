@@ -372,6 +372,42 @@
                 <identifier>RecordRSA_Subscription_Creation_Status__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Vehicle_Email__c</fieldItem>
+                <identifier>RecordVehicle_Email__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Reason_for_Vehicle_Email__c</fieldItem>
+                <identifier>RecordReason_for_Vehicle_Email__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Reason_for_Battery_Email__c</fieldItem>
+                <identifier>RecordReason_for_Battery_Email__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.RSA_Failure_Date__c</fieldItem>
+                <identifier>RecordRSA_Failure_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.EW_Success__c</fieldItem>
+                <identifier>RecordEW_Success__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.RSA_Success__c</fieldItem>
+                <identifier>RecordRSA_Success__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-c2e7519b-7a66-4328-b4bd-c776a6ce4532</name>
         <type>Facet</type>
     </flexiPageRegions>

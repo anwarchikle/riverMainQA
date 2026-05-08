@@ -10,17 +10,23 @@
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>Get_Customer_Service_Appointment_Record.Account.Email__c</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -39,6 +45,7 @@
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>Hi,{!Get_Customer_Service_Appointment_Record.Account.Name},   Your Appointment has beed Cancelled.  Thanks &amp;amp; Regards,
 River Team </stringValue>
             </value>
@@ -63,17 +70,23 @@ River Team </stringValue>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>recipientAddresses</name>
-            <value/>
+            <value>
+                <collectionElements>
+                    <elementReference>get_vehicle_Records.CurrentOwner.Email__c</elementReference>
+                </collectionElements>
+            </value>
         </inputParameters>
         <inputParameters>
             <name>senderType</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>OrgWideEmailAddress</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>senderAddress</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>support@rideriver.com</stringValue>
             </value>
         </inputParameters>
@@ -92,6 +105,7 @@ River Team </stringValue>
         <inputParameters>
             <name>emailBody</name>
             <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
                 <stringValue>&lt;p&gt;Hello, your vehicle&apos;s scheduled service has been cancelled. Please reschedule at your convenience.&lt;/p&gt;</stringValue>
             </value>
         </inputParameters>

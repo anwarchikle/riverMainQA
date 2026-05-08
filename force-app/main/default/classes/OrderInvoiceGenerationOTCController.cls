@@ -2,7 +2,7 @@
 * @description       : 
 * @author            : Aniket Karmakar
 * @group             : 
-* @last modified on  : 10-14-2025
+* @last modified on  : 04-29-2026
 * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 public without sharing class OrderInvoiceGenerationOTCController {
@@ -11,12 +11,14 @@ public without sharing class OrderInvoiceGenerationOTCController {
         Id otcRecordTypeId = Schema.SObjectType.Order.getRecordTypeInfosByName().get('OTC').getRecordTypeId();
         System.debug('eWAndRSAAfterOTC List==>'+newOrderList);
         try{
+
+            System.debug('SOQL Used (Start): ' + Limits.getQueries());
+            System.debug('SOQL Limit (Start): ' + Limits.getLimitQueries());
+
             Set<Id> orderIds = new Set<Id>();
             Set<Id> vehicleIds = new Set<Id>();
             Map<Id,wrapperForEWIntegration> mapWhenAssignedVehicle = new Map<Id,wrapperForEWIntegration>();
             List<Id> orderIdsToProcessWhenAssignedVehicle = new List<Id>();
-            List<OrderItem> ordeProductList;
-            
             if(!newOrderList.isEmpty()){
                 for(Order o : newOrderList){
                     if(o.RecordTypeId != otcRecordTypeId){
@@ -30,7 +32,7 @@ public without sharing class OrderInvoiceGenerationOTCController {
             }
             System.debug('orderIds==>'+orderIds);
             System.debug('vehicleIds==>'+vehicleIds);
-            System.debug('Daliya Changed UAT Org');
+            
             Map<Id, Vehicle> vehicleMap = new Map<Id, Vehicle>();
             if (!vehicleIds.isEmpty()) {
                 for (Vehicle v : [SELECT Id, Purchased_Date__c, ChassisNumber, Name,VehicleIdentificationNumber, RR_Battery_Number__c, EngineNumber, Charger_PC_Number__c, Account__c, Account__r.Center_Code__c,CurrentOwnerId,CurrentOwner.Center_Code__c, CreatedDate,Dealer__r.Center_Code__c
@@ -42,35 +44,40 @@ public without sharing class OrderInvoiceGenerationOTCController {
             Set<Id> orderIdsToGetOrderList = new Set<Id>();
             List<Order> orderListForRSA = new List<Order>();
             Set<Id> orderIdsForEW = new Set<Id>();
-            
-            if(vehicleMap==null || vehicleMap.isEmpty()){
-                return;
-            }
-            if(vehicleMap!=null || !vehicleMap.isEmpty()){
-                ordeProductList = [Select Id,Type__c,Product2Id,Product2.Name,OrderId,Product2.ProductCode from OrderItem WHERE OrderId IN:orderIds];
-            }
-            
+            List<OrderItem> ordeProductList = [Select Id,Type__c,Product2Id,Product2.Name,OrderId,Product2.ProductCode from OrderItem WHERE OrderId IN:orderIds];
             System.debug('Order Product List==>'+ordeProductList);
+            Map<Id,String> orderToSKUMap = new Map<Id,String>();
             if(!ordeProductList.isEmpty()){
                 for(OrderItem oi : ordeProductList){
-                    if(oi.Type__c == 'Accessories' && oi.Product2.Name.contains('Road Side Assistance')){
-                        orderIdsToGetOrderList.add(oi.OrderId);
-                    }
+                    
                     if(oi.Type__c == 'Accessories'){
                         if(oi.Product2.ProductCode.startsWith('RV-EW')){
                             orderIdsForEW.add(oi.OrderId);
+                            orderToSKUMap.put(oi.OrderId,oi.Product2.ProductCode);
                         }
                     }
                 }
-                List<Order> finalOrderList = [select id,Assigned_Vehicle__c,Assigned_Vehicle__r.VehicleIdentificationNumber,Assigned_Vehicle__r.VehicleRegistrationNumber,Account.Name, Account.Phone from Order where Id IN:orderIdsToGetOrderList];
+                System.debug('orderToSKUMap===>'+orderToSKUMap);
+               
                 List<Order> finalOrderListForEW = [select id,Assigned_Vehicle__c,Assigned_Vehicle__r.VehicleIdentificationNumber,Dealer__r.Type,Dealer__r.Service_Center__r.Type
-                                                   ,Dealer__r.Center_Code__c,Dealer__r.Store_Type__c,Dealer__r.Service_Center__r.Store_Type__c,Dealer__r.Service_Center__r.Center_Code__c,Assigned_Vehicle__r.VehicleRegistrationNumber,Account.Name, Account.Phone,Assigned_Vehicle__r.PDI_Status_Pass__c from Order where Id IN:orderIdsForEW];
-                System.debug('finalOrderList==>'+finalOrderList);
+                                                   ,Dealer__r.Center_Code__c,Dealer__r.Store_Type__c,Dealer__r.Service_Center__r.Store_Type__c,Dealer__r.Service_Center__r.Center_Code__c,Assigned_Vehicle__r.VehicleRegistrationNumber,Account.Name, Account.Phone,Assigned_Vehicle__r.PDI_Status_Pass__c,Assigned_Vehicle__r.CurrentOwner.Name,Assigned_Vehicle__r.CurrentOwner.Phone,Assigned_Vehicle__r.CurrentOwner.Email__c from Order where Id IN:orderIdsForEW];
+                
                 System.debug('finalOrderListForEW==>'+finalOrderListForEW);
+                String ewPlan;
                 if(!finalOrderListForEW.isEmpty()){
                     for (Order order : finalOrderListForEW) {
                         if (order.Assigned_Vehicle__c != null && vehicleMap.containsKey(order.Assigned_Vehicle__c) && order.Assigned_Vehicle__r.PDI_Status_Pass__c == true) {
                             Vehicle v = vehicleMap.get(order.Assigned_Vehicle__c);
+
+                            String prductSKU = orderToSKUMap.get(order.Id);
+                            System.debug('prductSKU===>'+prductSKU);
+                            if(prductSKU == 'RV-EW-1'|| prductSKU == 'RV-EW-2' || prductSKU == 'RV-EW-3'){
+                                ewPlan = '5 Years or 50,000Kms';
+                            }
+                            if(prductSKU == 'RV-EW-4'|| prductSKU == 'RV-EW-5' || prductSKU == 'RV-EW-6' || prductSKU == 'RV-EW-7'){
+                                ewPlan = '8 Years or 80,000Kms';
+                            }
+                            
                             wrapperForEWIntegration w = new wrapperForEWIntegration();
                             w.vehicleId = v.Id;
                             // w.dealerCode = v.Dealer__r.Center_Code__c !=null ? v.Dealer__r.Center_Code__c : '';
@@ -82,6 +89,11 @@ public without sharing class OrderInvoiceGenerationOTCController {
                             w.battery = v.RR_Battery_Number__c != null ? v.RR_Battery_Number__c : '';
                             w.engineNumber = v.EngineNumber != null ? v.EngineNumber : '';
                             w.charger = v.Charger_PC_Number__c != null ? v.Charger_PC_Number__c : '';
+                            w.productSKU = orderToSKUMap.get(order.Id) != null ? orderToSKUMap.get(order.Id) : 'SKU Not Found';
+                            w.ewPlan = ewPlan;
+                            w.customerName = String.IsNotBlank(order.Assigned_Vehicle__r.CurrentOwner.Name) ? order.Assigned_Vehicle__r.CurrentOwner.Name : 'Not Found';
+                            w.customerPhone = String.IsNotBlank(order.Assigned_Vehicle__r.CurrentOwner.Phone) ? order.Assigned_Vehicle__r.CurrentOwner.Phone : 'Not Found';
+                            w.customerEmail = String.IsNotBlank(order.Assigned_Vehicle__r.CurrentOwner.Email__c) ? order.Assigned_Vehicle__r.CurrentOwner.Email__c : 'Not Found';
                             orderIdsToProcessWhenAssignedVehicle.add(order.Id);
                             mapWhenAssignedVehicle.put(order.Id, w);
                         }
@@ -91,24 +103,9 @@ public without sharing class OrderInvoiceGenerationOTCController {
                 if(!orderIdsToProcessWhenAssignedVehicle.isEmpty()){
                     System.enqueueJob(new QueueableForOTCEWIntegration(orderIdsToProcessWhenAssignedVehicle,mapWhenAssignedVehicle));
                 }
-                if(!finalOrderList.isEmpty()){
-                    System.debug('RSA Method Is Called By Aniket 2');
-                    for(Order oo : finalOrderList){
-                        string  chassisNO=oo.Assigned_Vehicle__r.VehicleIdentificationNumber;
-                        string vehicleRegistrationNo=oo.Assigned_Vehicle__r.VehicleRegistrationNumber;
-                        Id VehicleId=oo.Assigned_Vehicle__r.Id;
-                        Id OrderIdnumber=oo.Id;
-                        string AccountName=oo.Account.Name;
-                        string AccountPhoneNo=oo.Account.Phone;
-                        system.debug('chassisNO == >'+chassisNO+' && OrderIdnumber == >'+OrderIdnumber+' && AccountName == >'+AccountName+' && AccountPhoneNo == >'+AccountPhoneNo+' && VehicleId == >'+VehicleId);
-                        if(chassisNO != null || chassisNO != ''){
-                            //RSAcalloutHelper.RsaCreationFuthuremethod(chassisNO,OrderIdnumber,AccountName,AccountPhoneNo,VehicleId);commented By Aniket on 19/12/2025
-                        }else{
-                            system.debug('Method Not Called  RsaCreationFuthuremethod ** /  chassisNO is not Found == >');
-                        }
-                    }
-                } 
-                
+               System.debug('SOQL Used (End): ' + Limits.getQueries());
+                 System.debug('SOQL Limit (End): ' + Limits.getLimitQueries());
+               
                 
             }
         }
@@ -127,523 +124,14 @@ public without sharing class OrderInvoiceGenerationOTCController {
         public String engineNumber{get;set;}
         public String charger{get;set;}
         //public String soldFrom{get;set;}
+        public String productSKU{get;set;}
+        public String ewPlan{get;set;}
+        public String customerName{get;set;}
+        public String customerPhone{get;set;}
+        public String customerEmail{get;set;}
         
     }
     public static void testMethodCoverage(){
-        Integer i=0;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        i++;i++;i++;
-        
-        
-        
         
     }
 }

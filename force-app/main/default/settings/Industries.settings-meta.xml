@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <IndustriesSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowBenefitAssignmentWithInactiveProgramEnrollment>false</allowBenefitAssignmentWithInactiveProgramEnrollment>
     <appointmentDistributionOrgPref>false</appointmentDistributionOrgPref>
     <enableAccountScoreEnabled>false</enableAccountScoreEnabled>
+    <enableActionPlanTaskComment>false</enableActionPlanTaskComment>
     <enableActionableList>false</enableActionableList>
     <enableAnyResourceTypeOrgPref>false</enableAnyResourceTypeOrgPref>
     <enableAppFrmAnywhereOrgPref>false</enableAppFrmAnywhereOrgPref>
     <enableAppInviteOrgPref>false</enableAppInviteOrgPref>
     <enableAppraisalMgmt>false</enableAppraisalMgmt>
     <enableAutoComplaintSummaryPref>false</enableAutoComplaintSummaryPref>
+    <enableCBSFAnyWordSearch>false</enableCBSFAnyWordSearch>
     <enableCapacitySchedulingPref>false</enableCapacitySchedulingPref>
+    <enableCdsAssetDataSharingParticipant>false</enableCdsAssetDataSharingParticipant>
+    <enableCdsAssetDataSharingParticipantExprc>false</enableCdsAssetDataSharingParticipantExprc>
     <enableCompliantDataSharingForAccount>false</enableCompliantDataSharingForAccount>
     <enableCompliantDataSharingForCustomObjects>false</enableCompliantDataSharingForCustomObjects>
     <enableCompliantDataSharingForOpportunity>false</enableCompliantDataSharingForOpportunity>
     <enableCriteriaBasedSearchAndFilter>false</enableCriteriaBasedSearchAndFilter>
+    <enableDataTrueUpPreference>false</enableDataTrueUpPreference>
     <enableDepriveSoqlAccessGuestUserOrgPref>false</enableDepriveSoqlAccessGuestUserOrgPref>
     <enableDepriveSoqlAccessOrgPref>true</enableDepriveSoqlAccessOrgPref>
     <enableDiscoveryFrameworkMetadata>false</enableDiscoveryFrameworkMetadata>
@@ -42,12 +48,16 @@
     <enablePartyprofParentMultiSharingOrgPref>false</enablePartyprofParentMultiSharingOrgPref>
     <enablePreBookedFallbackMechOrgPref>false</enablePreBookedFallbackMechOrgPref>
     <enableProgramCohorts>false</enableProgramCohorts>
+    <enableRecordAlertCustomSharingPref>false</enableRecordAlertCustomSharingPref>
     <enableSchedulerPaymentsPref>false</enableSchedulerPaymentsPref>
     <enableShareSaWithArOrgPref>false</enableShareSaWithArOrgPref>
+    <enableStageAssignmentRulesReEvaluation>false</enableStageAssignmentRulesReEvaluation>
+    <enableTimelineCachePref>true</enableTimelineCachePref>
     <enableTimelinePref>true</enableTimelinePref>
     <enableTopicOrTemplate>false</enableTopicOrTemplate>
     <enableTopicTimeSlot>true</enableTopicTimeSlot>
     <enableVisitInventoryEnabled>false</enableVisitInventoryEnabled>
+    <participantRecordDeactivateUser>PreventDeactivateUserWithParticipantRecords</participantRecordDeactivateUser>
     <partyProfMultiShrPrtnrsOrgPref>false</partyProfMultiShrPrtnrsOrgPref>
     <rlaEditIfAccHasEdit>false</rlaEditIfAccHasEdit>
 </IndustriesSettings>

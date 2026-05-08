@@ -160,6 +160,11 @@
             <field>Enquiry__c</field>
             <table>Payment__c</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Payment_Receipt_URL__c</field>
+            <table>Payment__c</table>
+        </columns>
         <masterLabel>Payments</masterLabel>
     </sections>
     <sections>
@@ -261,6 +266,11 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>Payment_Only_Date__c</field>
+            <table>Payment__c.Order_Payments__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Payment_Id__c</field>
             <table>Payment__c.Order_Payments__r</table>
         </columns>
         <masterLabel>Order Payments</masterLabel>

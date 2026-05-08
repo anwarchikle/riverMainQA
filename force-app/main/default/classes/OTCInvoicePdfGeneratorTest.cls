@@ -1,13 +1,13 @@
 /**
- * @description       : 
- * @author            : Ram Kumar
- * @group             : 
- * @last modified on  : 07-16-2025
- * @last modified by  : Ram Kumar
+* @description       : 
+* @author            : Ram Kumar
+* @group             : 
+* @last modified on  : 07-16-2025
+* @last modified by  : Ram Kumar
 **/
 @isTest
 public class OTCInvoicePdfGeneratorTest {
-
+    
     @isTest
     static void testHandleOrderUpdate_WithOTCAccessory() {
         
@@ -25,19 +25,19 @@ public class OTCInvoicePdfGeneratorTest {
             Store_Type__c = 'COCO'
         );
         insert dealer;
-
+        
         RecordType otcRecordType = [
             SELECT Id FROM RecordType
             WHERE DeveloperName = 'OTC' AND SObjectType = 'Order'
             LIMIT 1
         ];
-
+        
         Pricebook2 bangalorePB = new Pricebook2(
             Name = 'Bangalore Price Book',
             IsActive = true
         );
         insert bangalorePB;
-
+        
         Product2 prodAccessory = new Product2(
             Name = 'Test Accessory',
             ProductCode = '12345',
@@ -46,7 +46,7 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert prodAccessory;
-
+        
         Product2 prodMerchandise = new Product2(
             Name = 'Test Merchandise',
             ProductCode = '54321',
@@ -55,9 +55,9 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert prodMerchandise;
-
+        
         Id stdPBId = Test.getStandardPricebookId();
-
+        
         PricebookEntry pbeAccessoryStd = new PricebookEntry(
             Product2Id = prodAccessory.Id,
             Pricebook2Id = stdPBId,
@@ -65,7 +65,7 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert pbeAccessoryStd;
-
+        
         PricebookEntry pbeAccessoryCustom = new PricebookEntry(
             Product2Id = prodAccessory.Id,
             Pricebook2Id = bangalorePB.Id,
@@ -73,7 +73,7 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert pbeAccessoryCustom;
-
+        
         PricebookEntry pbeMerchandiseStd = new PricebookEntry(
             Product2Id = prodMerchandise.Id,
             Pricebook2Id = stdPBId,
@@ -81,7 +81,7 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert pbeMerchandiseStd;
-
+        
         PricebookEntry pbeMerchandiseCustom = new PricebookEntry(
             Product2Id = prodMerchandise.Id,
             Pricebook2Id = bangalorePB.Id,
@@ -89,8 +89,6 @@ public class OTCInvoicePdfGeneratorTest {
             IsActive = true
         );
         insert pbeMerchandiseCustom;
-
-        // Test Accessories Order
         Order orderAccessory = new Order(
             AccountId = dealer.Id,
             EffectiveDate = Date.today(),
@@ -106,7 +104,7 @@ public class OTCInvoicePdfGeneratorTest {
             Pricebook2Id = bangalorePB.Id
         );
         insert orderAccessory;
-
+        
         OrderItem oiAccessory = new OrderItem(
             OrderId = orderAccessory.Id,
             Quantity = 1,
@@ -115,15 +113,14 @@ public class OTCInvoicePdfGeneratorTest {
             Type__c = 'Accessories'
         );
         insert oiAccessory;
-
+        
         Order_Invoice__c invoiceAccessory = new Order_Invoice__c(
             Order__c = orderAccessory.Id,
             Invoice_Type__c = 'Accessories Invoice',
             Invoice_Number__c = 'INV-ACC-001'
         );
         insert invoiceAccessory;
-
-        // Test Merchandise Order
+        
         Order orderMerch = new Order(
             AccountId = dealer.Id,
             EffectiveDate = Date.today(),
@@ -139,7 +136,7 @@ public class OTCInvoicePdfGeneratorTest {
             Pricebook2Id = bangalorePB.Id
         );
         insert orderMerch;
-
+        
         OrderItem oiMerch = new OrderItem(
             OrderId = orderMerch.Id,
             Quantity = 2,
@@ -148,34 +145,111 @@ public class OTCInvoicePdfGeneratorTest {
             Type__c = 'Merchandise'
         );
         insert oiMerch;
-
+        
         Order_Invoice__c invoiceMerch = new Order_Invoice__c(
             Order__c = orderMerch.Id,
             Invoice_Type__c = 'Merchandise Invoice',
             Invoice_Number__c = 'INV-MERCH-001'
         );
         insert invoiceMerch;
-
-        // Update Orders to 'Invoice Generation' status and call handler for Accessories
         Order oldOrderAccessory = orderAccessory.clone(false);
         orderAccessory.Status = 'Invoice Generation';
         update orderAccessory;
-
-        // Update Orders to 'Invoice Generation' status and call handler for Merchandise
+        
         Order oldOrderMerch = orderMerch.clone(false);
         orderMerch.Status = 'Invoice Generation';
         update orderMerch;
-
+        
         Map<Id, Order> oldMap = new Map<Id, Order>{
             oldOrderAccessory.Id => oldOrderAccessory,
-            oldOrderMerch.Id => oldOrderMerch
-        };
+                oldOrderMerch.Id => oldOrderMerch
+                };
+                    
+                    List<Order> newList = [
+                        SELECT Id, Status, RecordTypeId, Dealer__c FROM Order
+                        WHERE Id IN :new Set<Id>{orderAccessory.Id, orderMerch.Id}
+                    ];
         
-        List<Order> newList = [
-            SELECT Id, Status, RecordTypeId, Dealer__c FROM Order
-            WHERE Id IN :new Set<Id>{orderAccessory.Id, orderMerch.Id}
+        Test.startTest();
+        OTCInvoicePdfGenerator.handleOrderUpdate(newList, oldMap);
+        Test.stopTest();
+    }
+    @isTest
+    static void testCreateInvoicesForOrders_Coverage() {
+        
+        Account dealer = new Account(
+            Name = 'Test Dealer 2',
+            Type = 'Dealer',
+            Center_Code__c = 'C999'
+        );
+        insert dealer;
+        
+        RecordType otcRecordType = [
+            SELECT Id FROM RecordType
+            WHERE DeveloperName = 'OTC' AND SObjectType = 'Order'
+            LIMIT 1
         ];
-
+        
+        Pricebook2 pb = new Pricebook2(Name = 'PB', IsActive = true);
+        insert pb;
+        
+        Product2 prod = new Product2(
+            Name = 'Test Merchandise',
+            ProductCode = '54321',
+            HSN_Code__c = '54321',
+            Type__c = 'Merchandise',
+            IsActive = true
+        );
+        insert prod;
+        
+        Id stdPB = Test.getStandardPricebookId();
+        
+        insert new PricebookEntry(
+            Product2Id = prod.Id,
+            Pricebook2Id = stdPB,
+            UnitPrice = 100,
+            IsActive = true
+        );
+        
+        PricebookEntry customPBE = new PricebookEntry(
+            Product2Id = prod.Id,
+            Pricebook2Id = pb.Id,
+            UnitPrice = 100,
+            IsActive = true
+        );
+        insert customPBE;
+        
+        Order ord = new Order(
+            AccountId = dealer.Id,
+            EffectiveDate = Date.today(),
+            Status = 'Draft',
+            Dealer__c = dealer.Id,
+            RecordTypeId = otcRecordType.Id,
+            Pricebook2Id = pb.Id
+        );
+        insert ord;
+        
+        insert new OrderItem(
+            OrderId = ord.Id,
+            Quantity = 1,
+            UnitPrice = 100,
+            PricebookEntryId = customPBE.Id,
+            Type__c = 'Accessories'
+        );
+        
+        Order oldOrd = ord.clone(false);
+        ord.Status = 'Invoice Generation';
+        update ord;
+        
+        Map<Id, Order> oldMap = new Map<Id, Order>{
+            ord.Id => oldOrd
+                };
+                    
+                    List<Order> newList = [
+                        SELECT Id, Status, RecordTypeId, Dealer__c
+                        FROM Order WHERE Id = :ord.Id
+                    ];
+        
         Test.startTest();
         OTCInvoicePdfGenerator.handleOrderUpdate(newList, oldMap);
         Test.stopTest();

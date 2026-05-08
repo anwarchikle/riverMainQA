@@ -1190,6 +1190,20 @@ is associated with different order</errorMessage>
                 <elementReference>Get_Contact.Id</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Username</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>@store</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>

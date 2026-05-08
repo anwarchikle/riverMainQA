@@ -36,6 +36,11 @@
                 <default>false</default>
                 <label>PSFU Concerns</label>
             </value>
+            <value>
+                <fullName>Service Appointment</fullName>
+                <default>false</default>
+                <label>Service Appointment</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

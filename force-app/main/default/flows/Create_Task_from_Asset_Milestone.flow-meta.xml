@@ -441,6 +441,14 @@
             <name>Copy_1_of_Something_wrong</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(208, 65, 65); background-color: rgb(255, 255, 255);&quot;&gt;Something went wrong. Please contact System Administrator&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -457,6 +465,14 @@
             <name>Copy_1_of_Copy_1_of_Morethan3TasksFound</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(199, 49, 49); background-color: rgb(255, 255, 255);&quot;&gt;You already have created the Appointment. Go to Service Appointment for further information.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -482,6 +498,14 @@
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Comment</name>
@@ -489,6 +513,14 @@
             <fieldType>LargeTextArea</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Due_Date</name>
@@ -497,6 +529,14 @@
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(215, 25, 25);&quot; data-sider-select-id=&quot;00edfe3a-7be0-42f3-8a9b-8bd80914450d&quot;&gt;Please enter Valid date. The Valid date can be between Today and till next {!recordId.Vehicle.Grace_Period__c} Days of Service Due Date.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                 <formulaExpression>AND({!Due_Date}&gt;=TODAY(), {!Due_Date}&lt;={!recordId.MilestoneDate}+{!recordId.Vehicle.Grace_Period__c})</formulaExpression>
@@ -512,6 +552,14 @@
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -528,6 +576,14 @@
             <name>Wrong_SA_Creation</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(208, 65, 65); background-color: rgb(255, 255, 255);&quot;&gt;Service Appointment task is already created but unfortunately deleted so you can not create Service Appointment.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -544,6 +600,14 @@
             <name>Something_wrong</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(208, 65, 65); background-color: rgb(255, 255, 255);&quot;&gt;Something went wrong. Please contact System Administrator&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -560,6 +624,14 @@
             <name>SA_Error</name>
             <fieldText>&lt;p data-sider-select-id=&quot;ebcdab8c-1939-4d45-846b-0b3d6c412ed0&quot; style=&quot;text-align: center;&quot;&gt;&lt;strong data-sider-select-id=&quot;e2e3d27a-3c43-4f07-840a-e981b07900ea&quot; style=&quot;color: rgb(208, 16, 16);&quot;&gt;An Error Occured while creating Service Appointment. Please check that Vehicle Owner is having an Primary Contact.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>

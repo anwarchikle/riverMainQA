@@ -30,7 +30,7 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         }
         if(LeadTriggerHandler.isFirstTime == true){
             LeadTriggerHandler.isFirstTime = false;
-            LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);
+            LeadTriggerHandler.dontCreateDuplicateLead(Trigger.new);//commented by ANiket on 21/04/2026
         }
     }
     if(Trigger.isBefore && Trigger.isUpdate){

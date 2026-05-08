@@ -1272,6 +1272,41 @@
             <field>RSA_Subscription_Creation_Status__c</field>
             <table>Vehicle.Orders__r</table>
         </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Vehicle_Email__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Reason_for_Vehicle_Email__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Reason_for_Battery_Email__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Failure_Date__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DMS_Booking_Id__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>EW_Success__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>RSA_Success__c</field>
+            <table>Vehicle.Orders__r</table>
+        </columns>
         <masterLabel>Orders</masterLabel>
     </sections>
     <sections>
