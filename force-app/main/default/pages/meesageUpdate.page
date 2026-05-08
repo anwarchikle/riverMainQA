@@ -1,0 +1,54 @@
+<apex:page showHeader="false" standardController="Message_Manager__c" sidebar="false" standardStylesheets="false">
+        <html>
+            <head>
+                <title>Welcome to Our API</title>
+                <style>
+                    body {
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    background-color: #f4f6f9;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 100vh;
+                    margin: 0;
+                    }
+                    .container {
+                    text-align: center;
+                    background: white;
+                    padding: 40px;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                    max-width: 500px;
+                    }
+                    h1 {
+                    color: #2E86C1;
+                    }
+                    p {
+                    color: #5D6D7E;
+                    margin-top: 12px;
+                    font-size: 16px;
+                    }
+                    .endpoint {
+                    margin-top: 30px;
+                    font-family: monospace;
+                    color: #1B4F72;
+                    background: #EBF5FB;
+                    padding: 10px;
+                    border-radius: 8px;
+                    word-wrap: break-word;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1>🔐 Public API Endpoint</h1>
+                    <p>You’ve reached the home of our public API site.</p>
+                    <p class="endpoint">
+                        Try accessing: <br/>
+                        <strong>/services/apexrest/testing</strong>
+                    </p>
+                </div>
+            </body>
+        </html>
+
+</apex:page>

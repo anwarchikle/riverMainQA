@@ -16,6 +16,8 @@ public class NewE_invoicePDFControllerTest {
            
         );
         insert seller;
+         Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;
         
         Account buyer = new Account(
             Name = 'Test Buyer', 
@@ -146,6 +148,8 @@ public class NewE_invoicePDFControllerTest {
             Primary_Contact__c = true
         );
         insert testContact;
+         Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;
         
         Id pricebookId = Test.getStandardPricebookId();
         Pricebook2 standardPricebook = new Pricebook2(

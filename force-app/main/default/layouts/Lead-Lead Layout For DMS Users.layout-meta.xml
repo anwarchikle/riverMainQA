@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <excludeButtons>DataDotComClean</excludeButtons>
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
     <excludeButtons>Submit</excludeButtons>
     <layoutSections>
         <customLabel>false</customLabel>
@@ -118,6 +120,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Converted_Date__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Activity_Type__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -530,6 +536,14 @@
     <relatedLists>
         <fields>NAME</fields>
         <relatedList>Duplicate_Lead__c.Lead__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Message_Id__c</fields>
+        <fields>Message_Status__c</fields>
+        <fields>Sent_Date_Time__c</fields>
+        <fields>Template_Name__c</fields>
+        <relatedList>Message_Manager__c.Lead__c</relatedList>
     </relatedLists>
     <runAssignmentRulesDefault>false</runAssignmentRulesDefault>
     <showEmailCheckbox>false</showEmailCheckbox>

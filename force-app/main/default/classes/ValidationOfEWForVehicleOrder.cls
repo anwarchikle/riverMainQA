@@ -50,11 +50,11 @@ public without sharing class ValidationOfEWForVehicleOrder {
 
                     if (productCode != null && productCode.contains('RV-EW')) {
                         if (productCode != 'RV-EW-1' && productCode != 'RV-EW-4') {
-                        oi.addError('Only RV-EW-1 and RV-EW-4 can be added to Vehicle Orders.');
+                        //oi.addError('Only RV-EW-1 and RV-EW-4 can be added to Vehicle Orders.');//commented by Aniket on 22/04/2026
                     }
 
                     if (existingEWByOrder.containsKey(oi.OrderId) && existingEWByOrder.get(oi.OrderId).size() > 0) {
-                        oi.addError('Extended Warranty is already present for this Order.');
+                        //oi.addError('Extended Warranty is already present for this Order.');//commented by Aniket on 22/04/2026
                     }
                     }
                     

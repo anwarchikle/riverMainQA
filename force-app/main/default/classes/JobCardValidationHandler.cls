@@ -28,7 +28,7 @@ public class JobCardValidationHandler {
                 System.debug('Old Status: ' + oldJob.Status);
                 System.debug('New Status: ' + newJob.Status);
 
-                if (oldJob.Status == 'Completed' && oldJob.Feedback_Form_Sent__c == true) {
+                if (oldJob.Status == 'Completed') {
                     System.debug('Job Card ' + newJob.Id + ' is already completed. Preventing update.');
                     newJob.addError('You cannot update Completed Job card');
                 }

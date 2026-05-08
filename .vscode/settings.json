@@ -17,5 +17,6 @@
   },
   "salesforcedx-vscode-core.push-or-deploy-on-save.enabled": false,
   "salesforcedx-vscode-core.retrieve-test-code-coverage": false,
-  "editor.minimap.enabled": false
+  "editor.minimap.enabled": false,
+  "xml.preferences.showSchemaDocumentationType": "none"
 }

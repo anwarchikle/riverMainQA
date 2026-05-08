@@ -600,6 +600,8 @@
     <tabs>Job_Card_Invoice__c</tabs>
     <tabs>standard-FlowLogs</tabs>
     <tabs>Duplicate_Lead__c</tabs>
+    <tabs>RSA_Token_Manager__c</tabs>
+    <tabs>Message_Manager__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>FlowsApp_UtilityBar</utilityBar>
 </CustomApplication>

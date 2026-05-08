@@ -139,6 +139,58 @@ public class RSASubscriptionCreationAPITest {
         
         RSASubscriptionCreationAPI.createSubscription();
     }
+     @IsTest 
+    static void coverErrorMethod4() {
+        RestRequest req = new RestRequest();
+        RestResponse res = new RestResponse();
+        req.requestURI = '/services/apexrest/createSubscription/A2B3';
+        RestContext.request = req;
+        RestContext.response = res;
+        
+        Map<String,Object> payload = new Map<String,Object>();
+        Map<String,Object> data = new Map<String,Object>();
+        //data.put('subscriptionId',6969);
+        data.put('startDate','2026-04-24T17:17:25.373Z');
+        data.put('expiryDate','2026-04-24T17:17:25.373Z');
+        data.put('certificateUrl','https://s3.ap-south-1.amazonaws.com/public-dev-ready/subscriptions/certificate/4231-Bike-Pro-certificate.pdf');
+        
+        payload.put('data',data);
+
+        String ultiData = JSON.serialize(payload);
+        System.debug('ultiData ===> ' + ultiData);
+
+
+        req.requestBody = Blob.valueof(ultiData);
+        
+        
+        RSASubscriptionCreationAPI.createSubscription();
+    }
+    @IsTest 
+    static void coverErrorMethod5() {
+        RestRequest req = new RestRequest();
+        RestResponse res = new RestResponse();
+        req.requestURI = '/services/apexrest/createSubscription/A2B3';
+        RestContext.request = req;
+        RestContext.response = res;
+        
+        Map<String,Object> payload = new Map<String,Object>();
+        Map<String,Object> data = new Map<String,Object>();
+        data.put('subscriptionId',6969);
+        //data.put('startDate','2026-04-24T17:17:25.373Z');
+        data.put('expiryDate','2026-04-24T17:17:25.373Z');
+        data.put('certificateUrl','https://s3.ap-south-1.amazonaws.com/public-dev-ready/subscriptions/certificate/4231-Bike-Pro-certificate.pdf');
+        
+        payload.put('data',data);
+
+        String ultiData = JSON.serialize(payload);
+        System.debug('ultiData ===> ' + ultiData);
+
+
+        req.requestBody = Blob.valueof(ultiData);
+        
+        
+        RSASubscriptionCreationAPI.createSubscription();
+    }
 
 
 }

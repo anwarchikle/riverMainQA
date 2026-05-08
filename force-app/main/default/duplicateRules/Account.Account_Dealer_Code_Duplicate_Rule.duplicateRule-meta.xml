@@ -5,12 +5,26 @@
     <alertText>An Account with this Dealer Code already exists. Please use a unique Dealer Code.</alertText>
     <description>this will detect if entered dealer code is already present in salesforce if yes it&apos;ll throw error.</description>
     <duplicateRuleFilter>
-        <booleanFilter xsi:nil="true"/>
+        <booleanFilter>1 AND (2 OR 3)</booleanFilter>
         <duplicateRuleFilterItems>
             <field>Center_Code__c</field>
             <operation>notEqual</operation>
             <value></value>
             <sortOrder>1</sortOrder>
+            <table>Account</table>
+        </duplicateRuleFilterItems>
+        <duplicateRuleFilterItems>
+            <field>Type</field>
+            <operation>equals</operation>
+            <value>Dealer</value>
+            <sortOrder>2</sortOrder>
+            <table>Account</table>
+        </duplicateRuleFilterItems>
+        <duplicateRuleFilterItems>
+            <field>Type</field>
+            <operation>equals</operation>
+            <value>Service Center</value>
+            <sortOrder>3</sortOrder>
             <table>Account</table>
         </duplicateRuleFilterItems>
     </duplicateRuleFilter>

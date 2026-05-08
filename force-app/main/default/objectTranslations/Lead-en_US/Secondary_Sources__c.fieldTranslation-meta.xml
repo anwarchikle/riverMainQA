@@ -11,6 +11,14 @@
         <translation><!-- Auto Expo --></translation>
     </picklistValues>
     <picklistValues>
+        <masterLabel>Bike Junction</masterLabel>
+        <translation><!-- Bike Junction --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bike24</masterLabel>
+        <translation><!-- Bike24 --></translation>
+    </picklistValues>
+    <picklistValues>
         <masterLabel>Bikedekho</masterLabel>
         <translation><!-- Bikedekho --></translation>
     </picklistValues>

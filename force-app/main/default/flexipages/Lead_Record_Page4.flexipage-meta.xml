@@ -338,6 +338,12 @@
                 <identifier>RecordConverted_Date__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Activity_Type__c</fieldItem>
+                <identifier>RecordActivity_Type__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-98e19490-1e29-4ad9-88c3-08d9eb90ce77</name>
         <type>Facet</type>
     </flexiPageRegions>

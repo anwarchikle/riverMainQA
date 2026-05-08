@@ -2,6 +2,10 @@
 public class QueueableForOTCEWIntegrationTest {
      @IsTest
     static void testQueueableForEWIntegration(){
+        
+        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;
+        
         EW_API_Details__c apiDetails = new EW_API_Details__c();
         apiDetails.Name='EW Integration';
         apiDetails.API_Endpoint__c='https://mock.com';
@@ -67,9 +71,6 @@ public class QueueableForOTCEWIntegrationTest {
         Map<Id,OrderInvoiceGenerationOTCController.wrapperForEWIntegration> wrapperValues = new Map<Id,OrderInvoiceGenerationOTCController.wrapperForEWIntegration>();
         wrapperValues.put(oldOrder.Id,ww);
         
-        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
-        insert rwd;
-        
         Test.setMock(HttpCalloutMock.class, new HttpCalloutMockImplEW());  
 
          Test.startTest();
@@ -98,6 +99,10 @@ public class QueueableForOTCEWIntegrationTest {
     }
     @IsTest
     static void testQueueableForEWIntegrationfFail(){
+        
+         Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;
+        
         EW_API_Details__c apiDetails = new EW_API_Details__c();
         apiDetails.Name='EW Integration';
         apiDetails.API_Endpoint__c='https://mock.com';
@@ -162,9 +167,6 @@ public class QueueableForOTCEWIntegrationTest {
                             ww.charger = testVehicle.Charger_PC_Number__c;
         Map<Id,OrderInvoiceGenerationOTCController.wrapperForEWIntegration> wrapperValues = new Map<Id,OrderInvoiceGenerationOTCController.wrapperForEWIntegration>();
         wrapperValues.put(oldOrder.Id,ww);
-        
-        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
-        insert rwd;
         
         Test.setMock(HttpCalloutMock.class, new HttpCalloutMockImplEWFprfailure());  
 

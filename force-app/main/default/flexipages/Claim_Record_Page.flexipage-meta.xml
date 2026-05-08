@@ -89,14 +89,30 @@
                         <valueListItems>
                             <value>Name</value>
                         </valueListItems>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
-                        <valueListItems/>
+                        <valueListItems>
+                            <value>Claim_Item_Number__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Approved_Amount__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Part__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Warranty_Tag__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Part_Description__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Failure_Quantity__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Hours__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Status__c</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>

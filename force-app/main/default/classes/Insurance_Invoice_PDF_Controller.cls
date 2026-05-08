@@ -28,7 +28,7 @@ public class Insurance_Invoice_PDF_Controller {
     public decimal laboursTotal {get; set;}
     public decimal invoiceTotal {get; set;}
     public String invoiceTotalInWords {get; set;}
-
+    public String financialYear { get; set; }
 
     public Insurance_Invoice_PDF_Controller(ApexPages.StandardController controller) {
         workOrderRecord = new WorkOrder();
@@ -55,6 +55,8 @@ public class Insurance_Invoice_PDF_Controller {
         laboursTotal = 0;
         invoiceTotal = 0;
         invoiceTotalInWords = '';
+        
+        financialYear = System.Label.Financial_Year;
 
         String workOrderId = Apexpages.currentPage().getParameters().get('id');
         List<WorkOrder> workOrderList = [Select Id,CreatedDate,EndDate,Service_Center__r.Company_GSTIN_name__c , Same_State__c, Service_Center__r.GSTIN_Number__c,Service_Center__r.ShippingStreet,Service_Center__r.ShippingCity,Service_Center__r.ShippingState,Service_Center__r.ShippingCountry,Service_Center__r.ShippingPostalCode, Invoice_No__c, WorkOrderNumber, Invoice_Date__c, Account.ShippingState,Account.Name,Status,Service_Center__r.Center_Code__c,

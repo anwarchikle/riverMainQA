@@ -60,6 +60,7 @@ public class Customer_Invoice_PDF_Controller {
     public String storeNameForBottom { get; set; }
     public String JuriName { get; set; }
     public String GSTIN { get; set; }
+    public String financialYear { get; set; }
     
     
     // New property to hold individual line item totals
@@ -136,7 +137,7 @@ public class Customer_Invoice_PDF_Controller {
             } else {
                 GSTIN = centerGSTIN;
             }
-            
+            financialYear = System.Label.Financial_Year;
             workOrderLineItemList = [
                 SELECT Id, CreatedDate, WorkOrderId, ParentWorkOrderLineItemId, Product2Id, AssetId, OrderId, RootWorkOrderLineItemId, Description,
                 StartDate, EndDate, Status, PricebookEntryId, Quantity, UnitPrice, Discount, ListPrice, Subtotal, TotalPrice, Duration,

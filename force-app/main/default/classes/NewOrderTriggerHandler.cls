@@ -688,6 +688,7 @@ public without sharing class NewOrderTriggerHandler {
         try {
             List<Messaging.SingleEmailMessage> emailList = new List<Messaging.SingleEmailMessage>();
             Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
+            List<Id> orderIdsForWhatsApp = new List<Id>();
             
             Set<Id> setOfAccountIds = new Set<Id>();
             Map<Id, Id> accountToOrderMap = new Map<Id, Id>();
@@ -696,15 +697,10 @@ public without sharing class NewOrderTriggerHandler {
                 
                 Order oldOrd = oldMap.get(ord.Id);
                 
-                if (
-                    ord.Status == 'RTO Registration' &&
-                    ord.Battery_Email__c == false &&
-                    oldOrd.Status != ord.Status &&
-                    ord.RecordTypeId == vehicleRecordTypeId &&
-                    ord.AccountId != null
-                ) {
+                if (ord.Status == 'RTO Registration' && ord.Battery_Email__c == false && oldOrd.Status != ord.Status && ord.RecordTypeId == vehicleRecordTypeId && ord.AccountId != null) {
                     setOfAccountIds.add(ord.AccountId);
                     accountToOrderMap.put(ord.AccountId, ord.Id);
+                    orderIdsForWhatsApp.add(ord.Id);
                 }
             }
             
@@ -807,6 +803,9 @@ public without sharing class NewOrderTriggerHandler {
                 if (!ordersToUpdate.isEmpty()) {
                     update ordersToUpdate;
                 }
+            }
+            if (!orderIdsForWhatsApp.isEmpty()) {
+                System.enqueueJob(new OzonetelOrderRTOQueue(orderIdsForWhatsApp));
             }
             
         } catch (Exception e) {

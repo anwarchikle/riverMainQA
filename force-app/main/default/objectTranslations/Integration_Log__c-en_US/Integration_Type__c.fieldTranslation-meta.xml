@@ -35,6 +35,10 @@
         <translation><!-- Lead Creation - BikeDekho --></translation>
     </picklistValues>
     <picklistValues>
+        <masterLabel>Lead Creation - Promotion</masterLabel>
+        <translation><!-- Lead Creation - Promotion --></translation>
+    </picklistValues>
+    <picklistValues>
         <masterLabel>Lead Creation - ThinkResult</masterLabel>
         <translation><!-- Lead Creation - ThinkResult --></translation>
     </picklistValues>
@@ -49,6 +53,10 @@
     <picklistValues>
         <masterLabel>OTC Website</masterLabel>
         <translation><!-- OTC Website --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Opportunity Creation</masterLabel>
+        <translation><!-- Opportunity Creation --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Order Creation</masterLabel>
@@ -113,5 +121,9 @@
     <picklistValues>
         <masterLabel>VIN Verification</masterLabel>
         <translation><!-- VIN Verification --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>WhatsApp Status</masterLabel>
+        <translation><!-- WhatsApp Status --></translation>
     </picklistValues>
 </CustomFieldTranslation>

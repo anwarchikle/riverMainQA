@@ -107,7 +107,7 @@ public without sharing class clainAndShipmentItemController {
         try {
             List<ClaimItem> claimItems = [
                 SELECT Id, Name, Claim.Name, Claim_Item_Number__c, 
-                Part__r.LineItemNumber, Part__r.Product_Code__c, Status__c,Product_Name__c,
+                Part__r.LineItemNumber, Part__r.Product_Code__c, Status__c,Product_Name__c,Part__r.RR_Product__r.name,
                 Amount__c, Quantity_Formula__c, Received_Quantity__c, Rejection_Reason__c, 
                 Claim.Create_Batch__c, Claim.Create_Batch__r.Name, Approved_Quantity__c,
                 Quantity_Rejected__c,Claim.Create_Batch__r.Send_to_Finance__c ,

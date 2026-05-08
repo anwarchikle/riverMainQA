@@ -14,7 +14,7 @@
  * ――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――
  */
 
-public class resubmitRSASubscriptionController {
+public without sharing class resubmitRSASubscriptionController {
 
 	@AuraEnabled
 	public static rsaWrapper getCurrentOrderReference(String orderId) {
@@ -73,7 +73,7 @@ public class resubmitRSASubscriptionController {
 	public static String createSubscriptionFromLWC(String orderId){
 		Order o;
 		try{
-			List<Order> enrichedOrders = [SELECT Id,Account.Name, Account.Phone,Assigned_Vehicle__r.VehicleIdentificationNumber,Assigned_Vehicle__r.RSA_Activation__c,Assigned_Vehicle__r.VehicleRegistrationNumber,RSA_Subscription_Creation_Status__c FROM Order WHERE Id =:orderId];
+			List<Order> enrichedOrders = [SELECT Id,Account.Name, Account.Phone,Assigned_Vehicle__r.VehicleIdentificationNumber,Assigned_Vehicle__r.RSA_Activation__c,Assigned_Vehicle__r.VehicleRegistrationNumber,RSA_Subscription_Creation_Status__c,OrderNumber,Status,RecordType.Name,RSA_Failure_Date__c,Account.RSA_Seller_Id__c,Dealer__r.Service_Center__r.Dealer_Ref_No_For_RSA__c FROM Order WHERE Id =:orderId];
 			if(enrichedOrders.isEmpty()) return 'Order is not found';
 
 			o = enrichedOrders[0];
@@ -122,7 +122,9 @@ public class resubmitRSASubscriptionController {
         Map<String,Object> payload = new Map<String,Object>();
         payload.put('purchaseThrough',System.Label.RSApurchaseThrough);
         payload.put('planId',getPlanList(token));
-        payload.put('sellerId',Integer.valueof(System.Label.RSAsellerId));
+        //payload.put('sellerId',Integer.valueof(System.Label.RSAsellerId));
+        payload.put('sellerId',0);
+        payload.put('dealerRefNo',String.valueof(o.Dealer__r.Service_Center__r.Dealer_Ref_No_For_RSA__c));
         payload.put('vehicleRegNo',String.valueof(o.Assigned_Vehicle__r.VehicleRegistrationNumber));
         payload.put('vehicleChassisNo',String.valueof(o.Assigned_Vehicle__r.VehicleIdentificationNumber));
         payload.put('vehicle','River-Indie');//HardCoded For Now
@@ -165,12 +167,35 @@ public class resubmitRSASubscriptionController {
 				if(tokenRec != null){
                     update tokenRec;
                 }
-
+                
+                insertLogs(body,res.getBody(),'',o.Id,true);
                 System.debug('Certificate===>'+dataMap.get('certificateUrl'));
 				return 'Subscription got created';
             }
         }else{
             System.debug('Error Body ====> '+res.getBody());
+
+            Map<String,Object> responseMap = (Map<String,Object>) JSON.deserializeUntyped(res.getBody());
+            String error_msg = responseMap.containsKey('message') ? (String)responseMap.get('message') : 'Error From Ready Assist'; 
+            //List<Order> ordList = [SELECT Id,RSA_Subscription_Creation_Status__c,RecordType.Name,OrderNumber,Status FROM Order WHERE Id=:currentOrderId LIMIT 1];
+            //Order order = ordList[0];
+            if(o.RecordType.Name == 'OTC'){
+                sendFailureEmail(o,error_msg);
+                o.Status = 'Pre Invoice';
+                o.RSA_Subscription_Creation_Status__c = 'Failed';
+                o.RSA_Failure_Date__c = System.now();
+                update o;
+            }else if(o.RecordType.Name == 'Vehicle'){
+                sendFailureEmail(o,error_msg);
+                o.RSA_Subscription_Creation_Status__c = 'Failed';
+                o.RSA_Failure_Date__c = System.now();
+                update o;
+            }
+
+            if(tokenRec != null){
+                update tokenRec;
+            }
+            insertLogs(body,res.getBody(),error_msg,o.Id,false);
 			return String.valueOf(res.getBody());
         }
 
@@ -226,6 +251,79 @@ public class resubmitRSASubscriptionController {
             System.debug('Error Occured===>'+e.getMessage() + ' at Line Number===>'+e.getLineNumber());
             return null;
         }
+}
+
+ public static void sendFailureEmail(Order ord, String errorBody){
+    try{
+        User u = [SELECT Id, Name, Email FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+
+        String subject = 'RSA Subscription Failed - ' + ord.OrderNumber;
+
+        String htmlBody = 
+        '<html>' +
+            '<body style="font-family: Arial, sans-serif; background-color:#f4f6f9; padding:20px;">' +
+
+                '<div style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">' +
+
+                    '<h2 style="color:#d32f2f; margin-bottom:10px;">⚠ RSA Subscription Failed</h2>' +
+
+                    '<p style="font-size:14px; color:#333;">The system was unable to create an RSA subscription for the following order:</p>' +
+
+                    '<table style="width:100%; border-collapse:collapse; margin-top:15px;">' +
+                        '<tr>' +
+                            '<td style="padding:10px; border:1px solid #ddd; font-weight:bold; background:#fafafa;">Order Number</td>' +
+                            '<td style="padding:10px; border:1px solid #ddd;">' + ord.OrderNumber + '</td>' +
+                        '</tr>' +
+                        '<tr>' +
+                            '<td style="padding:10px; border:1px solid #ddd; font-weight:bold; background:#fafafa;">Error</td>' +
+                            '<td style="padding:10px; border:1px solid #ddd; color:#d32f2f;">' + errorBody + '</td>' +
+                        '</tr>' +
+                    '</table>' +
+
+                    '<p style="margin-top:20px; font-size:13px; color:#555;">' +
+                        'Please try again manually or wait for the system retry.' +
+                    '</p>' +
+
+                '</div>' +
+
+            '</body>' +
+        '</html>';
+
+        List<OrgWideEmailAddress> oweaList = [SELECT Id FROM OrgWideEmailAddress WHERE Address = 'support@rideriver.com' LIMIT 1];
+        System.debug('OrgWideEmailAddress List In Salesforce==>'+oweaList);
+        
+        List<String> errorMessageReceivers = System.Label.RSA_Email_Recepients.split(',');
+        List<String> toAddresses = new List<String>();
+        toAddresses.add(u.Email);
+        toAddresses.addAll(errorMessageReceivers);
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+        mail.setToAddresses(toAddresses);
+        mail.setSubject(subject);
+        mail.setHtmlBody(htmlBody);
+        mail.setOrgWideEmailAddressId(oweaList[0].Id);
+
+        Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{mail});
+
+    }catch(Exception e){
+        System.debug('Email Error: ' + e.getMessage());
+    }
+}
+public static void insertLogs(String reqBody,String resBody,String error,Id orderId,Boolean successOrfail){
+    try{
+        Integration_Log__c logObj = new Integration_Log__c(
+            Integration_Type__c = 'RSA',
+            Request_Payload__c = reqBody,
+            Response_Payload__c = resBody,
+            Error_Message__c = error,
+            Status__c = successOrfail == true ? 'Success' : 'Failed',
+            Order__c=orderId
+        );
+        insert logObj;
+
+    }catch(Exception e){
+        System.debug('Error Occurred ===>'+e.getMessage()+' at Line Number==>'+e.getLineNumber());
+    }
 }
 
 }

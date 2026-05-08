@@ -87,9 +87,7 @@ public without sharing class RSAAccessTokenGenerator {
         rsa.Last_Access_Token_Generation_Time__c = System.now();
         rsa.Last_Refresh_Token_Generation_Time__c = System.now();
 
-        
-        //updateTokenRecord(rsa);
-        //update rsa;
+       
 
         return rsa.Access_Token__c;
     }
@@ -112,20 +110,8 @@ public without sharing class RSAAccessTokenGenerator {
         rsa.Access_Token__c = (String)data.get('token');
         rsa.Last_Access_Token_Generation_Time__c = System.now();
       
-        //updateTokenRecord(rsa);
-        //update rsa;
-
+        
         return rsa.Access_Token__c;
     }
     
-    private static void updateTokenRecord(RSA_Token_Manager__c rsa){
-          System.debug('RSA==>'+rsa);
-        try{
-            update rsa;
-            System.debug('Updated Record of RSA Object===>'+rsa);
-            
-        }catch(Exception e){
-            System.debug('Error occured==>'+e.getMessage() + ' at line number ==>'+e.getLineNumber());
-        }
-    }
 }

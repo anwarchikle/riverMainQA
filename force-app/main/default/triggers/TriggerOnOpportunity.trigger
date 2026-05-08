@@ -28,5 +28,10 @@ trigger TriggerOnOpportunity on Opportunity (before insert,after Insert, after u
         OpportunityTriggerHandler.getThePreferredSellerOfAccount(Trigger.new,null);
         OpportunityTriggerHandler.tagPricebookToOwner(Trigger.new,null);
         //GenericRecordSharer.shareRecordsWithHierarchy(Trigger.NewMap, 'Opportunity', 'Edit', 'Manual');
+        
+        // *** Publish Platform Event for new Opportunities ***
+        OpportunityTriggerHandler.publishDMSOpportunityCreateEvent(Trigger.new);
+
+        
     }   
 }

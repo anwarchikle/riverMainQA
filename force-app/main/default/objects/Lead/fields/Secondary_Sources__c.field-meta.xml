@@ -117,6 +117,16 @@
                 <label>OzoneTel</label>
             </value>
             <value>
+                <fullName>Bike</fullName>
+                <default>false</default>
+                <label>Bike24</label>
+            </value>
+            <value>
+                <fullName>Bike Junction</fullName>
+                <default>false</default>
+                <label>Bike Junction</label>
+            </value>
+            <value>
                 <fullName>Online</fullName>
                 <default>false</default>
                 <isActive>false</isActive>
@@ -182,6 +192,14 @@
         <valueSettings>
             <controllingFieldValue>Online</controllingFieldValue>
             <valueName>OzoneTel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Online</controllingFieldValue>
+            <valueName>Bike</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Online</controllingFieldValue>
+            <valueName>Bike Junction</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Outdoor activity</controllingFieldValue>

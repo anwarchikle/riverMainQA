@@ -51,7 +51,7 @@ public class OzonetelLeadCreationQueueable implements Queueable, Database.allows
             payload.put('LeadName', l.Name != null || l.Name != '' ? String.valueof(l.Name) : 'Error');
             payload.put('Company',l.Company != null || l.Company != '' ? String.valueOf(l.Company) : 'Error');
             payload.put('action','START');
-            payload.put('name',String.valueof(l.Phone));
+            payload.put('Name',String.valueof(l.Phone));
             payload.put('checkDuplicate',false);
             payload.put('phoneNumber',l.Phone!= null || l.Phone != '' ? String.valueof(l.Phone) : 'Error');
             payload.put('campaignName',sendAgain == true ? listOfPincode[0].Progressive_Campaign_Id__c : listOfPincode[0].Campaign_Id__c);

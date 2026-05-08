@@ -1212,6 +1212,8 @@
     <tabs>Service_Appointment_Log__c</tabs>
     <tabs>Job_Card_Invoice__c</tabs>
     <tabs>Duplicate_Lead__c</tabs>
+    <tabs>RSA_Token_Manager__c</tabs>
+    <tabs>Message_Manager__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>LightningService_UtilityBar</utilityBar>
     <workspaceConfig>
@@ -1249,6 +1251,9 @@
             <tab>Job_Card_Invoice__c</tab>
         </mappings>
         <mappings>
+            <tab>Message_Manager__c</tab>
+        </mappings>
+        <mappings>
             <tab>Object_DML_Log__c</tab>
         </mappings>
         <mappings>
@@ -1259,6 +1264,9 @@
         </mappings>
         <mappings>
             <tab>Post_Service_Feedback__c</tab>
+        </mappings>
+        <mappings>
+            <tab>RSA_Token_Manager__c</tab>
         </mappings>
         <mappings>
             <tab>Sales_Consumption__c</tab>

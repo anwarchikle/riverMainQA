@@ -15,16 +15,12 @@ public class JobCardOrderInvoiceHandler {
             List<Job_Card_Invoice__c> invoicesToInsert = new List<Job_Card_Invoice__c>();
             Map<Id, Account> accountsToUpdate = new Map<Id, Account>();
 
-            // Separate sequence trackers
             Map<Id, Integer> serviceSequenceTracker = new Map<Id, Integer>();
             Map<Id, Integer> insuranceSequenceTracker = new Map<Id, Integer>();
 
             List<WorkOrder> workOrdersToUpdate = new List<WorkOrder>();
             Set<Id> accountIds = new Set<Id>();
 
-            // -----------------------------------
-            // Identify eligible WorkOrders
-            // -----------------------------------
             for (WorkOrder wrd : newRecords) {
                 if (wrd.Status == 'Ready For Delivery'
                     && oldMapRecords.get(wrd.Id).Status != 'Ready For Delivery'
@@ -40,9 +36,6 @@ public class JobCardOrderInvoiceHandler {
                 return;
             }
 
-            // -----------------------------------
-            // Fetch Accounts (Service Centers)
-            // -----------------------------------
             Map<Id, Account> accountMap = new Map<Id, Account>([
                 SELECT Id,
                        Center_Code__c,
@@ -52,9 +45,6 @@ public class JobCardOrderInvoiceHandler {
                 WHERE Id IN :accountIds
             ]);
 
-            // -----------------------------------
-            // Create Invoices
-            // -----------------------------------
             for (WorkOrder wrd : newRecords) {
 
                 if (wrd.Status == 'Ready For Delivery'
@@ -67,7 +57,6 @@ public class JobCardOrderInvoiceHandler {
                     String centre = acc.Center_Code__c;
                     String product = '';
 
-                    // ========= SERVICE INVOICE =========
                     String serviceCompany = 'RC';
 
                     Integer serviceSeq = serviceSequenceTracker.containsKey(acc.Id)
@@ -94,7 +83,6 @@ public class JobCardOrderInvoiceHandler {
                     serviceSeq++;
                     serviceSequenceTracker.put(acc.Id, serviceSeq);
 
-                    // ========= INSURANCE INVOICE =========
                     if (wrd.RR_Job_Type__c == 'Accidental') {
 
                         String insuranceCompany = 'RI';
@@ -127,20 +115,14 @@ public class JobCardOrderInvoiceHandler {
                     workOrdersToUpdate.add(wrd);
                 }
             }
-
-            // -----------------------------------
-            // DML Operations
-            // -----------------------------------
             if (!invoicesToInsert.isEmpty()) {
 
                 insert invoicesToInsert;
-
-                // Mark WorkOrders as invoiced
+                
                 for (WorkOrder wrd : workOrdersToUpdate) {
                     wrd.Is_Order_Invoice_Generated__c = true;
                 }
 
-                // Update Account sequences
                 for (Id accId : serviceSequenceTracker.keySet()) {
                     Account accToUpdate = accountsToUpdate.containsKey(accId)
                         ? accountsToUpdate.get(accId)

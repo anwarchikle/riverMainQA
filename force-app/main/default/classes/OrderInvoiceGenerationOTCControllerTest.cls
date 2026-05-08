@@ -2,12 +2,31 @@
 public class OrderInvoiceGenerationOTCControllerTest {
     @IsTest
     static void testCoverageMethod(){
+        
+        Website_Creds__c rwd = new Website_Creds__c(Name='Website Creds', BaseURL__c='https://dummywebsite.com');
+        insert rwd;
+        
+        RSA_Token_Manager__c r = new RSA_Token_Manager__c();
+        r.Access_Token__c = 'test123';
+        r.Refresh_Token__c = 'refresh123';
+        r.Last_Access_Token_Generation_Time__c = System.now().addHours(-2);
+        r.Last_Refresh_Token_Generation_Time__c = System.now().addDays(-10);
+        insert r;
+        
+        RSA_Client_Creds__c creds = new RSA_Client_Creds__c();
+        creds.Name = 'RSA Creds';
+        creds.Base_URL__c = 'https://www.test.com';
+        creds.Client_Id__c = 'cli123';
+        creds.Client_Secret__c = 'cse123';
+        creds.Key_Id__c = 'key123';
+        insert creds;
+        
         Account testAccount = new Account(Name = 'Test Account',Center_Code__c = '291002',Email__c = 'test@example.com',Phone='0987654321');
         insert testAccount;
         Product2 testProduct = new Product2(Name = 'Test Product', ProductCode = 'RV-EW001', IsActive = true, HSN_Code__c = '12345', Type__c= 'Accessories');
         insert testProduct;
         
-        Product2 rsaProduct = new Product2(Name = 'Road Side Assistance', ProductCode = 'RSA-G2', IsActive = true, HSN_Code__c = '12345', Type__c= 'Accessories');
+        Product2 rsaProduct = new Product2(Name = 'Road Side Assistance', ProductCode = 'RV-EW-4', IsActive = true, HSN_Code__c = '12345', Type__c= 'Accessories');
         insert rsaProduct;
         
         RecordType otcRecordType = [

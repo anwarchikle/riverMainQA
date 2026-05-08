@@ -54,7 +54,7 @@ export default class BatchApproveClaims extends LightningElement {
                 Id: item.Id,
                 ClaimName: item.Claim ? item.Claim.Name : 'N/A',
                 ClaimItemNumber: item.Claim_Item_Number__c || 'N/A',
-                PartLineItemNumber: item.Part__r ? item.Part__r.LineItemNumber : 'N/A',
+                PartProductName: item.Part__r && item.Part__r.RR_Product__r? item.Part__r.RR_Product__r.Name: 'N/A',
                 PartProductCode: item.Part__r ? item.Part__r.Product_Code__c : 'N/A',
                 QuantityReceived: item.Received_Quantity__c	 || 0,
                 QuantityRejected: item.Quantity_Rejected__c || 0,

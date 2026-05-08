@@ -2,7 +2,7 @@
  * @description       : 
  * @author            : Aniket Karmakar
  * @group             : 
- * @last modified on  : 04-15-2026
+ * @last modified on  : 04-29-2026
  * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 public without sharing class RSASubscriptionCreation {
@@ -11,10 +11,16 @@ public without sharing class RSASubscriptionCreation {
         try{
             Set<Id> orderIds = new Set<Id>();
             for(Order o : newOrderList){
-                if(o.Status == 'RTO Registration' && oldOrderMap.get(o.Id).Status != 'RTO Registration'){
+                
+                System.debug('NEW Status: ' + o.Status);
+                System.debug('OLD Status: ' + oldOrderMap.get(o.Id).Status);
+                
+                if((o.Status == 'RTO Registration' || o.Status == 'Invoice Generation') && oldOrderMap.get(o.Id).Status != 'RTO Registration' && oldOrderMap.get(o.Id).Status != 'Invoice Generation'){
+                   System.debug('✅ Condition matched');
                    orderIds.add(o.Id);
                 }
             }
+            System.debug('orderIds===>'+orderIds);
             if(orderIds.isEmpty()){
                 return;
             }
@@ -33,7 +39,7 @@ public without sharing class RSASubscriptionCreation {
             Map<Id,rsaWrapper> rsaWrapperInstance = new Map<Id,rsaWrapper>();
             List<Id> orderIdsForQueueable = new List<Id>();
             
-            List<Order> enrichedOrders = [SELECT Id,Account.Name, Account.Phone,Assigned_Vehicle__r.VehicleIdentificationNumber,Assigned_Vehicle__r.RSA_Activation__c,Assigned_Vehicle__r.VehicleRegistrationNumber FROM Order WHERE Id IN :orderIds];
+            List<Order> enrichedOrders = [SELECT Id,Account.Name, Account.Phone,Assigned_Vehicle__r.VehicleIdentificationNumber,Assigned_Vehicle__r.RSA_Activation__c,Assigned_Vehicle__r.VehicleRegistrationNumber,Account.RSA_Seller_Id__c,Dealer__r.Service_Center__r.Dealer_Ref_No_For_RSA__c FROM Order WHERE Id IN :orderIds];
             for(Order o : enrichedOrders){
                 if(o.Assigned_Vehicle__r.RSA_Activation__c == false){
 
@@ -44,6 +50,7 @@ public without sharing class RSASubscriptionCreation {
                     wrap.customerPhone = (o.Account != null) ? o.Account.Phone : null;
                     wrap.vin = o.Assigned_Vehicle__r.VehicleIdentificationNumber;
                     wrap.vrn = o.Assigned_Vehicle__r.VehicleRegistrationNumber;
+                    wrap.rsaSellerId = String.valueOf(o.Dealer__r.Service_Center__r.Dealer_Ref_No_For_RSA__c);
 
                     rsaWrapperInstance.put(o.Id, wrap); 
                     orderIdsForQueueable.add(o.Id);
@@ -67,6 +74,7 @@ public without sharing class RSASubscriptionCreation {
         public String customerPhone{get; set;}
         public String vin{get;set;}
         public String vrn{get;set;}
+        public String rsaSellerId{get;set;}
 
     }
 }

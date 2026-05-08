@@ -47,6 +47,10 @@
                 <behavior>Edit</behavior>
                 <field>Enquiry__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Payment_Receipt_URL__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
