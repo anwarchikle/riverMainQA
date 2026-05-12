@@ -250,7 +250,7 @@ public class LeadTriggerHandlerTest {
         //LeadTriggerHandler.createTestRideIftheCreateTestRideCheckboxIsTicked(newLeadList);
         LeadTriggerHandler.checkLeadStatus(newLeadList);
         LeadTriggerHandler.callQueableMethodForNewLead(newLeadList);
-        LeadTriggerHandler.mytest();
+       // LeadTriggerHandler.mytest();
     } 
     
 }
