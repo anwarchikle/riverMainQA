@@ -74,6 +74,8 @@ public class NewOrderTriggerHandlerTest {
         NewOrderTriggerHandler.addTest5();
         NewOrderTriggerHandler.addTest6();
         NewOrderTriggerHandler.addTest7();
+        NewOrderTriggerHandler.addTest8();
+        NewOrderTriggerHandler.addTest9();
     }
     
 }
