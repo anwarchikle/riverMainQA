@@ -142,7 +142,7 @@ public class OzonetelOrderRTOQueue implements Queueable, Database.AllowsCallouts
     private void insertLog(HttpRequest req, HttpResponse res, String status, String phone, String errorMsg){
         try{
             Integration_log__c logObj = new Integration_log__c();
-            logObj.Integration_Type__c = 'WhatsApp RTO';
+            logObj.Integration_Type__c = 'WhatsApp Status';
             logObj.Request_Payload__c = req != null ? req.getBody() : null;
             logObj.Response_Payload__c = res != null ? res.getBody() : errorMsg;
             logObj.Phone__c = phone;
