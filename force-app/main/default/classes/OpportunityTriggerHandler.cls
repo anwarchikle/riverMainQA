@@ -476,17 +476,26 @@ public without sharing class OpportunityTriggerHandler {
             if (objName == null || objName.isEmpty()) {
                 return 'Please provide a valid object';
             }
+
+            String fName = (String)objName.get('fName');
+            String lName = (String)objName.get('lName');
+            String phone = (String)objName.get('phone');
+            String pincode = (String)objName.get('pincode');
+            String primSource = (String)objName.get('primSorceValue');
+            String seconSource = (String)objName.get('secSourceValue');
             
             Map<String,String> mapOfPincodeAndCenterName = new Map<String,String>();
+            Map<String,String> mapOfPincodeAndStore = new Map<String,String>();
             Map<String, String> mapOfPincodeAndDealerCode = new Map<String, String>();
             Map<String, String> mapOfPincodeAndCityName = new Map<String, String>();
             Map<String, String> mapOfDealerCodeAndCityName = new Map<String, String>();
             
             for (Pin_Code__c grp : [SELECT Id, Dealer_Service_Center__c,Dealer_Service_Center__r.Name,Dealer_Service_Center__r.Center_Code__c,
-                                    Dealer_Service_Center__r.Store_Name__c,City__r.Name,Area_Pincode__c FROM Pin_Code__c]) {
+                                    Dealer_Service_Center__r.Store_Name__c,City__r.Name,Area_Pincode__c FROM Pin_Code__c where Area_Pincode__c =: pincode]) {
                                         mapOfPincodeAndCenterName.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Store_Name__c);
                                         mapOfPincodeAndDealerCode.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Center_Code__c);
                                         mapOfPincodeAndCityName.put(grp.Area_Pincode__c, grp.City__r.Name);
+                                        mapOfPincodeAndStore.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__c);
                                         mapOfDealerCodeAndCityName.put(grp.Dealer_Service_Center__r.Center_Code__c, grp.City__r.Name);
                                     }
             
@@ -497,21 +506,15 @@ public without sharing class OpportunityTriggerHandler {
             String CityName = mapOfDealerCodeAndCityName.get(DealerCode);
             String postalCode = usrObj.Contact.Account.BillingPostalCode;
             
-            String fName = (String)objName.get('fName');
-            String lName = (String)objName.get('lName');
-            String phone = (String)objName.get('phone');
-            String pincode = (String)objName.get('pincode');
-            String primSource = (String)objName.get('primSorceValue');
-            String seconSource = (String)objName.get('secSourceValue');
+            
             
             Account acc = new Account();
             acc.Name = fName + ' ' + lName;
             acc.Phone = phone;
-            acc.BillingPostalCode = postalCode;
+            acc.BillingPostalCode = pincode;
             acc.ownerId = UserInfo.getUserId();
-            acc.Center_Code__c = DealerCode;
-            acc.Store_Name__c = StoreName;
-            acc.BillingCity = CityName;
+            acc.Store_Name__c = mapOfPincodeAndCenterName.get(pincode);
+            acc.BillingCity = mapOfPincodeAndCityName.get(pincode);
             acc.Type = 'Customer';
             insert acc;
             
@@ -527,6 +530,7 @@ public without sharing class OpportunityTriggerHandler {
             newOpp.Name = fName + ' ' + lName;
             newOpp.AccountId = acc.Id;
             newOpp.StageName = 'New';
+            newOpp.PreferredSeller__c = mapOfPincodeAndStore.get(pincode);
             newOpp.Enquiry_Primary_Source__c = primSource;
             newOpp.Secondary_Sources__c = seconSource;
             newOpp.CloseDate = System.today().addDays(30);

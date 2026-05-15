@@ -18,5 +18,21 @@
   "salesforcedx-vscode-core.push-or-deploy-on-save.enabled": false,
   "salesforcedx-vscode-core.retrieve-test-code-coverage": false,
   "editor.minimap.enabled": false,
-  "xml.preferences.showSchemaDocumentationType": "none"
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "chat.mcp.serverSampling": {
+    "ride-river/.vscode/mcp.json: salesforce": {
+      "allowedModels": [
+        "copilot/auto",
+        "copilotcli/claude-haiku-4.5",
+        "copilot/claude-haiku-4.5",
+        "claude-code/claude-haiku-4.5",
+        "copilot/gpt-4.1",
+        "copilotcli/gpt-4.1",
+        "copilot/gpt-4o",
+        "copilot/gpt-5-mini",
+        "copilotcli/gpt-5-mini",
+        "copilot/oswe-vscode-prime"
+      ]
+    }
+  }
 }
