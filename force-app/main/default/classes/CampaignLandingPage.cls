@@ -69,7 +69,7 @@ global class CampaignLandingPage {
                 leadToUpdate = new Lead();  
                 isNewLead = true;
                 leadToUpdate.LeadSource = 'Online';
-                leadToUpdate.Secondary_Sources__c = 'River Website';
+                leadToUpdate.Secondary_Sources__c = 'Campaign Landing Page';
             }  
             
             leadToUpdate.LastName = fullName;  
