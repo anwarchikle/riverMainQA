@@ -23,6 +23,8 @@ trigger LeadTrigger on Lead (before Insert, after insert,after update,before upd
         LeadTriggerHandler.callQueableMethodForAfterUpdate(Trigger.new,Trigger.oldMap);
         LeadTriggerHandler.callQueueableAfterRNR(Trigger.new,Trigger.oldMap);
         OzonetelSendWhatsaapMsg.sendClosedLostMsg(Trigger.new,Trigger.oldMap);
+        LeadTriggerHandler.tagOppLineItem(Trigger.new,Trigger.oldMap);
+        
         String labelvalue = System.Label.Feedback_Lead;
         if(labelvalue == 'true'){
             FeedbackResponseController.generateFeedbackUrl(Trigger.new, Trigger.oldMap);

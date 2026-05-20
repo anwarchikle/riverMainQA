@@ -43,225 +43,225 @@ public class LeadTriggerHandler {
     public static void checkLeadStatus(List<Lead> newLeads) {
         try {
             //Commented this code on 8/4/26 sachethana asked to send all the lead to HQ Queue on Insert
-           /* 
-            Map<String,String> mapOfPincodeAndCenterName = new Map<String,String>();
-            Map<String, String> mapOfPincodeAndDealerCode = new Map<String, String>();
-            Map<String, String> mapOfPincodeAndCityName = new Map<String, String>();
-            Map<String, String> mapOfDealerCodeAndCityName = new Map<String, String>();
-            Map<String, String> mapOfDealerCodeAndCity = new Map<String, String>();
-            Map<String, Id> queueMap = new Map<String, Id>();
-            for (Group grp : [SELECT Id, DeveloperName FROM Group WHERE Type = 'Queue']) {
-                queueMap.put(grp.DeveloperName, grp.Id);
-            }
-            System.debug('queueMap populated =========>' + queueMap);
-            
-            for (Pin_Code__c grp : [SELECT Id, Dealer_Service_Center__c,Dealer_Service_Center__r.Name,Dealer_Service_Center__r.Center_Code__c,Dealer_Service_Center__r.Store_Name__c,City__r.Name,City__c,
-                                    Area_Pincode__c FROM Pin_Code__c]) {
-                                        mapOfPincodeAndCenterName.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Store_Name__c);
-                                        mapOfPincodeAndDealerCode.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Center_Code__c);
-                                        mapOfPincodeAndCityName.put(grp.Area_Pincode__c, grp.City__r.Name);
-                                        mapOfDealerCodeAndCityName.put(grp.Dealer_Service_Center__r.Center_Code__c, grp.City__r.Name);
-                                        mapOfDealerCodeAndCity.put(grp.Area_Pincode__c, grp.City__c);
-                                    }
-            System.debug('queueMap populated =========>' + queueMap);
-            
-            List<Lead> notServiceableLeadsList = new List<Lead>();
-            List<Lead> OutOfBusinessHoursLeadsList = new List<Lead>();
-            List<Lead> ledList = new List<Lead>();
-            List<Messaging.SingleEmailMessage> mailList = new List<Messaging.SingleEmailMessage>();
-            User usrObj = [select Id,firstname,Contact.Account.Name,Profile.Name,Contact.Account.Center_Code__c,Contact.Account.BillingPostalCode,Contact.Account.Store_Name__c from user where id=:userinfo.getuserid()];
-            
-            set<Id> setOfAGIds = new set<Id>();
-            List<Assignment_Group__c> listOfAG = [SELECT Id,Last_Allocated_RRid__c,Business_Hours_Morning__c,Business_Hours_End_Time__c from Assignment_Group__c Where isActive__c = true AND Name__c = 'Out of Business Hours' LIMIT 1];
-            System.debug('listOfAG =======> ' + listOfAG);
-            for(Assignment_Group__c AGRec : listOfAG){
-                setOfAGIds.add(AGRec.Id);
-            }
-            Time businessHoursStartTime = listOfAG[0] != null && listOfAG[0].Business_Hours_Morning__c != null ? listOfAG[0].Business_Hours_Morning__c : Time.newInstance(8, 0, 0, 0);
-            Time businessHoursEndTime   = listOfAG[0] != null && listOfAG[0].Business_Hours_End_Time__c != null ? listOfAG[0].Business_Hours_End_Time__c : Time.newInstance(20, 0, 0, 0);
-            System.debug('businessHoursStartTime =======> ' + businessHoursStartTime);
-            System.debug('businessHoursEndTime =======> ' + businessHoursEndTime);
-            Id assigningUser;
-            if (!setOfAGIds.isEmpty()) {
-                System.debug('1 =======> ');
-                Decimal lastAssignmentId = listOfAG[0].Last_Allocated_RRid__c;
-                
-                List<Assignment_Group_Member__c> listOfAGM = [
-                    SELECT Id, Assignment_Group__c, Active__c, Assignment_Id__c, Max_Case_Per_Day__c,Group_Member__c 
-                    FROM Assignment_Group_Member__c 
-                    WHERE Assignment_Group__c IN :setOfAGIds 
-                    AND Active__c = true
-                    ORDER BY Assignment_Id__c ASC
-                ];
-                
-                System.debug('listOfAGM =======> ' + listOfAGM);
-                Assignment_Group_Member__c selectedAGM;
-                
-                if (lastAssignmentId != null) {
-                    for (Assignment_Group_Member__c agm : listOfAGM) {
-                        if (agm.Assignment_Id__c == lastAssignmentId + 1) {
-                            selectedAGM = agm;
-                            break;
-                        }
-                        else{
-                            
-                        }
-                    }
-                }
-                System.debug('selectedAGM =======> ' + selectedAGM);
-                
-                Assignment_Group__c assignmentRec;
-                if (selectedAGM == null && !listOfAGM.isEmpty()) {
-                    selectedAGM = listOfAGM[0];
-                    
-                    assignmentRec = listOfAG[0];
-                    assignmentRec.Last_Allocated_RRid__c = 1;
-                }else{
-                    
-                    assignmentRec = listOfAG[0];
-                    assignmentRec.Last_Allocated_RRid__c = lastAssignmentId + 1;
-                }
-                update assignmentRec;
-                System.debug('assignmentRec =======> ' + assignmentRec);
-                System.debug('selectedAGM =======> ' + selectedAGM);
-                if (selectedAGM != null) {
-                    System.debug('Selected Assignment Group Member: ' + selectedAGM.Id);
-                    assigningUser = selectedAGM.Group_Member__c;
-                }
-            }
-            
-            for (Lead ld : newLeads) {
-                Id ownerId;
-                String DealerCode;
-                String StoreName;
-                String CityName;
-                String postalCode;
-                String City;
-                Time currentTime = System.now().time(); 
-                System.debug('currentTime =====> ' + currentTime);
-                System.debug('businessHoursStartTime =====> ' + businessHoursStartTime);
-                System.debug('businessHoursEndTime =====> ' + businessHoursEndTime);
-                
-                Boolean isBusinessHours = currentTime >= businessHoursStartTime && currentTime <= businessHoursEndTime;
-                Boolean isZipInvalid = ld.PostalCode != null && !mapOfPincodeAndCenterName.containsKey(ld.PostalCode);
-                System.debug('isZipInvalid =====> ' + isZipInvalid);
-                
-                if (isBusinessHours) {
-                    if (isZipInvalid && ld.OwnerId != queueMap.get('Head_Quarter')) {
-                        notServiceableLeadsList.add(new Lead(Id = ld.Id, Future_Lead__c = true,Stores_Name__c = 'No Service Available', postalCode = ld.PostalCode,OwnerId = queueMap.get('Head_Quarter')));
-                        System.debug('notServiceableLeadsList =====> ' + notServiceableLeadsList);
-                        continue;
-                    } else {
-                        if (usrObj.Profile.Name == 'Sales Manager (Partner)') {
-                            ownerId = usrObj.Id;
-                            DealerCode = usrObj.Contact.Account.Center_Code__c;
-                            StoreName = usrObj.Contact.Account.Store_Name__c;
-                            CityName = mapOfDealerCodeAndCityName.get(DealerCode);
-                            postalCode = usrObj.Contact.Account.BillingPostalCode;
-                            city = mapOfDealerCodeAndCity.get(ld.PostalCode);
-                            
-                            ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId,
-                                                 Dealer_Code__c = DealerCode,
-                                                 Stores_Name__c = StoreName,
-                                                 City = CityName,
-                                                 postalCode = postalCode,
-                                                 City__c = city
-                                                ));
-                            
-                        }else if(assigningUser != null) {
-                            
-                            ownerId = assigningUser;
-                            System.debug(' mapOfPincodeAndDealerCode ============> ' + mapOfPincodeAndDealerCode.get(ld.PostalCode));
-                            System.debug(' mapOfPincodeAndCityName ============> ' + mapOfPincodeAndCityName.get(ld.PostalCode));
-                            System.debug(' mapOfPincodeAndCityName ============> ' + mapOfPincodeAndCityName.get(ld.PostalCode));
-                            StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
-                            CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
-                            DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
-                            postalCode = ld.PostalCode;
-                            city = mapOfDealerCodeAndCity.get(ld.PostalCode);
-                            
-                            ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId,
-                                                 Dealer_Code__c = DealerCode,
-                                                 Stores_Name__c = StoreName,
-                                                 City = CityName,
-                                                 postalCode = postalCode,
-                                                 City__c = city
-                                                ));
-                        }else{
-                            StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
-                            CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
-                            DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
-                            postalCode = ld.PostalCode;
-                            city = mapOfDealerCodeAndCity.get(ld.PostalCode);
-                            
-                            
-                            OutOfBusinessHoursLeadsList.add(new Lead(Id = ld.Id,
-                                                                     OwnerId = queueMap.get('Out_of_Business_Hours'),
-                                                                     Stores_Name__c = StoreName,
-                                                                     Dealer_Code__c = DealerCode,
-                                                                     City = CityName,
-                                                                     postalCode = postalCode,
-                                                                     City__c = city
-                                                                    ));
-                            System.debug('Lead assigned after hours to Out_of_Business_Hours queue. Lead Id: ' + ld.Id);
-                        }
-                    }
-                } 
-                else {
-                    if (isZipInvalid && ld.OwnerId != queueMap.get('Head_Quarter')) {
-                        notServiceableLeadsList.add(new Lead(Id = ld.Id, Future_Lead__c = true, Stores_Name__c = 'No Service Available',postalCode = ld.PostalCode ,OwnerId = queueMap.get('Head_Quarter')));
-                        continue;
-                    } else {
-                        if (usrObj.Profile.Name == 'Sales Manager (Partner)') {
-                            ownerId = usrObj.Id;
-                            DealerCode = usrObj.Contact.Account.Center_Code__c;
-                            StoreName = usrObj.Contact.Account.Store_Name__c;
-                            CityName = mapOfDealerCodeAndCityName.get(DealerCode);
-                            postalCode = usrObj.Contact.Account.BillingPostalCode;
-                            city = mapOfDealerCodeAndCity.get(ld.PostalCode);
-                            
-                            ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId, Dealer_Code__c = DealerCode != null ? DealerCode :'' ,
-                                                 Stores_Name__c = StoreName,City = CityName,City__c = City,
-                                                 postalCode = postalCode));
-                        } else {
-                            
-                            StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
-                            CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
-                            DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
-                            postalCode = ld.PostalCode;
-                            city = mapOfDealerCodeAndCity.get(ld.PostalCode);
-                            
-                            OutOfBusinessHoursLeadsList.add(new Lead(Id = ld.Id,
-                                                                     OwnerId = queueMap.get('Out_of_Business_Hours'),
-                                                                     Stores_Name__c = StoreName,
-                                                                     Dealer_Code__c = DealerCode,
-                                                                     City = CityName,
-                                                                     postalCode = postalCode,
-                                                                     City__c = City
-                                                                    ));
-                            System.debug('Lead assigned after hours to Out_of_Business_Hours queue. Lead Id: ' + ld.Id);
-                        }
-                    }
-                }
-            }
-            
-            if(!OutOfBusinessHoursLeadsList.isEmpty()){
-                System.debug('Updating Leads which are out of business hours: ' + OutOfBusinessHoursLeadsList);
-                update OutOfBusinessHoursLeadsList;
-                
-            }
-            
-            if (!notServiceableLeadsList.isEmpty()) {
-                System.debug('Updating Not Serviceable Leads: ' + notServiceableLeadsList);
-                update notServiceableLeadsList;
-            }
-            
-            if (!ledList.isEmpty()) {
-                System.debug('Updating Assigned Leads: ' + ledList);
-                update ledList;
-            }
-            
-            System.debug('checkLeadStatus method execution completed'); */
+            /* 
+Map<String,String> mapOfPincodeAndCenterName = new Map<String,String>();
+Map<String, String> mapOfPincodeAndDealerCode = new Map<String, String>();
+Map<String, String> mapOfPincodeAndCityName = new Map<String, String>();
+Map<String, String> mapOfDealerCodeAndCityName = new Map<String, String>();
+Map<String, String> mapOfDealerCodeAndCity = new Map<String, String>();
+Map<String, Id> queueMap = new Map<String, Id>();
+for (Group grp : [SELECT Id, DeveloperName FROM Group WHERE Type = 'Queue']) {
+queueMap.put(grp.DeveloperName, grp.Id);
+}
+System.debug('queueMap populated =========>' + queueMap);
+
+for (Pin_Code__c grp : [SELECT Id, Dealer_Service_Center__c,Dealer_Service_Center__r.Name,Dealer_Service_Center__r.Center_Code__c,Dealer_Service_Center__r.Store_Name__c,City__r.Name,City__c,
+Area_Pincode__c FROM Pin_Code__c]) {
+mapOfPincodeAndCenterName.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Store_Name__c);
+mapOfPincodeAndDealerCode.put(grp.Area_Pincode__c, grp.Dealer_Service_Center__r.Center_Code__c);
+mapOfPincodeAndCityName.put(grp.Area_Pincode__c, grp.City__r.Name);
+mapOfDealerCodeAndCityName.put(grp.Dealer_Service_Center__r.Center_Code__c, grp.City__r.Name);
+mapOfDealerCodeAndCity.put(grp.Area_Pincode__c, grp.City__c);
+}
+System.debug('queueMap populated =========>' + queueMap);
+
+List<Lead> notServiceableLeadsList = new List<Lead>();
+List<Lead> OutOfBusinessHoursLeadsList = new List<Lead>();
+List<Lead> ledList = new List<Lead>();
+List<Messaging.SingleEmailMessage> mailList = new List<Messaging.SingleEmailMessage>();
+User usrObj = [select Id,firstname,Contact.Account.Name,Profile.Name,Contact.Account.Center_Code__c,Contact.Account.BillingPostalCode,Contact.Account.Store_Name__c from user where id=:userinfo.getuserid()];
+
+set<Id> setOfAGIds = new set<Id>();
+List<Assignment_Group__c> listOfAG = [SELECT Id,Last_Allocated_RRid__c,Business_Hours_Morning__c,Business_Hours_End_Time__c from Assignment_Group__c Where isActive__c = true AND Name__c = 'Out of Business Hours' LIMIT 1];
+System.debug('listOfAG =======> ' + listOfAG);
+for(Assignment_Group__c AGRec : listOfAG){
+setOfAGIds.add(AGRec.Id);
+}
+Time businessHoursStartTime = listOfAG[0] != null && listOfAG[0].Business_Hours_Morning__c != null ? listOfAG[0].Business_Hours_Morning__c : Time.newInstance(8, 0, 0, 0);
+Time businessHoursEndTime   = listOfAG[0] != null && listOfAG[0].Business_Hours_End_Time__c != null ? listOfAG[0].Business_Hours_End_Time__c : Time.newInstance(20, 0, 0, 0);
+System.debug('businessHoursStartTime =======> ' + businessHoursStartTime);
+System.debug('businessHoursEndTime =======> ' + businessHoursEndTime);
+Id assigningUser;
+if (!setOfAGIds.isEmpty()) {
+System.debug('1 =======> ');
+Decimal lastAssignmentId = listOfAG[0].Last_Allocated_RRid__c;
+
+List<Assignment_Group_Member__c> listOfAGM = [
+SELECT Id, Assignment_Group__c, Active__c, Assignment_Id__c, Max_Case_Per_Day__c,Group_Member__c 
+FROM Assignment_Group_Member__c 
+WHERE Assignment_Group__c IN :setOfAGIds 
+AND Active__c = true
+ORDER BY Assignment_Id__c ASC
+];
+
+System.debug('listOfAGM =======> ' + listOfAGM);
+Assignment_Group_Member__c selectedAGM;
+
+if (lastAssignmentId != null) {
+for (Assignment_Group_Member__c agm : listOfAGM) {
+if (agm.Assignment_Id__c == lastAssignmentId + 1) {
+selectedAGM = agm;
+break;
+}
+else{
+
+}
+}
+}
+System.debug('selectedAGM =======> ' + selectedAGM);
+
+Assignment_Group__c assignmentRec;
+if (selectedAGM == null && !listOfAGM.isEmpty()) {
+selectedAGM = listOfAGM[0];
+
+assignmentRec = listOfAG[0];
+assignmentRec.Last_Allocated_RRid__c = 1;
+}else{
+
+assignmentRec = listOfAG[0];
+assignmentRec.Last_Allocated_RRid__c = lastAssignmentId + 1;
+}
+update assignmentRec;
+System.debug('assignmentRec =======> ' + assignmentRec);
+System.debug('selectedAGM =======> ' + selectedAGM);
+if (selectedAGM != null) {
+System.debug('Selected Assignment Group Member: ' + selectedAGM.Id);
+assigningUser = selectedAGM.Group_Member__c;
+}
+}
+
+for (Lead ld : newLeads) {
+Id ownerId;
+String DealerCode;
+String StoreName;
+String CityName;
+String postalCode;
+String City;
+Time currentTime = System.now().time(); 
+System.debug('currentTime =====> ' + currentTime);
+System.debug('businessHoursStartTime =====> ' + businessHoursStartTime);
+System.debug('businessHoursEndTime =====> ' + businessHoursEndTime);
+
+Boolean isBusinessHours = currentTime >= businessHoursStartTime && currentTime <= businessHoursEndTime;
+Boolean isZipInvalid = ld.PostalCode != null && !mapOfPincodeAndCenterName.containsKey(ld.PostalCode);
+System.debug('isZipInvalid =====> ' + isZipInvalid);
+
+if (isBusinessHours) {
+if (isZipInvalid && ld.OwnerId != queueMap.get('Head_Quarter')) {
+notServiceableLeadsList.add(new Lead(Id = ld.Id, Future_Lead__c = true,Stores_Name__c = 'No Service Available', postalCode = ld.PostalCode,OwnerId = queueMap.get('Head_Quarter')));
+System.debug('notServiceableLeadsList =====> ' + notServiceableLeadsList);
+continue;
+} else {
+if (usrObj.Profile.Name == 'Sales Manager (Partner)') {
+ownerId = usrObj.Id;
+DealerCode = usrObj.Contact.Account.Center_Code__c;
+StoreName = usrObj.Contact.Account.Store_Name__c;
+CityName = mapOfDealerCodeAndCityName.get(DealerCode);
+postalCode = usrObj.Contact.Account.BillingPostalCode;
+city = mapOfDealerCodeAndCity.get(ld.PostalCode);
+
+ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId,
+Dealer_Code__c = DealerCode,
+Stores_Name__c = StoreName,
+City = CityName,
+postalCode = postalCode,
+City__c = city
+));
+
+}else if(assigningUser != null) {
+
+ownerId = assigningUser;
+System.debug(' mapOfPincodeAndDealerCode ============> ' + mapOfPincodeAndDealerCode.get(ld.PostalCode));
+System.debug(' mapOfPincodeAndCityName ============> ' + mapOfPincodeAndCityName.get(ld.PostalCode));
+System.debug(' mapOfPincodeAndCityName ============> ' + mapOfPincodeAndCityName.get(ld.PostalCode));
+StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
+CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
+DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
+postalCode = ld.PostalCode;
+city = mapOfDealerCodeAndCity.get(ld.PostalCode);
+
+ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId,
+Dealer_Code__c = DealerCode,
+Stores_Name__c = StoreName,
+City = CityName,
+postalCode = postalCode,
+City__c = city
+));
+}else{
+StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
+CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
+DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
+postalCode = ld.PostalCode;
+city = mapOfDealerCodeAndCity.get(ld.PostalCode);
+
+
+OutOfBusinessHoursLeadsList.add(new Lead(Id = ld.Id,
+OwnerId = queueMap.get('Out_of_Business_Hours'),
+Stores_Name__c = StoreName,
+Dealer_Code__c = DealerCode,
+City = CityName,
+postalCode = postalCode,
+City__c = city
+));
+System.debug('Lead assigned after hours to Out_of_Business_Hours queue. Lead Id: ' + ld.Id);
+}
+}
+} 
+else {
+if (isZipInvalid && ld.OwnerId != queueMap.get('Head_Quarter')) {
+notServiceableLeadsList.add(new Lead(Id = ld.Id, Future_Lead__c = true, Stores_Name__c = 'No Service Available',postalCode = ld.PostalCode ,OwnerId = queueMap.get('Head_Quarter')));
+continue;
+} else {
+if (usrObj.Profile.Name == 'Sales Manager (Partner)') {
+ownerId = usrObj.Id;
+DealerCode = usrObj.Contact.Account.Center_Code__c;
+StoreName = usrObj.Contact.Account.Store_Name__c;
+CityName = mapOfDealerCodeAndCityName.get(DealerCode);
+postalCode = usrObj.Contact.Account.BillingPostalCode;
+city = mapOfDealerCodeAndCity.get(ld.PostalCode);
+
+ledList.add(new Lead(Id = ld.Id, OwnerId = ownerId, Dealer_Code__c = DealerCode != null ? DealerCode :'' ,
+Stores_Name__c = StoreName,City = CityName,City__c = City,
+postalCode = postalCode));
+} else {
+
+StoreName = mapOfPincodeAndCenterName.get(ld.PostalCode);
+CityName = mapOfPincodeAndCityName.get(ld.PostalCode) ;
+DealerCode = mapOfPincodeAndDealerCode.get(ld.PostalCode);
+postalCode = ld.PostalCode;
+city = mapOfDealerCodeAndCity.get(ld.PostalCode);
+
+OutOfBusinessHoursLeadsList.add(new Lead(Id = ld.Id,
+OwnerId = queueMap.get('Out_of_Business_Hours'),
+Stores_Name__c = StoreName,
+Dealer_Code__c = DealerCode,
+City = CityName,
+postalCode = postalCode,
+City__c = City
+));
+System.debug('Lead assigned after hours to Out_of_Business_Hours queue. Lead Id: ' + ld.Id);
+}
+}
+}
+}
+
+if(!OutOfBusinessHoursLeadsList.isEmpty()){
+System.debug('Updating Leads which are out of business hours: ' + OutOfBusinessHoursLeadsList);
+update OutOfBusinessHoursLeadsList;
+
+}
+
+if (!notServiceableLeadsList.isEmpty()) {
+System.debug('Updating Not Serviceable Leads: ' + notServiceableLeadsList);
+update notServiceableLeadsList;
+}
+
+if (!ledList.isEmpty()) {
+System.debug('Updating Assigned Leads: ' + ledList);
+update ledList;
+}
+
+System.debug('checkLeadStatus method execution completed'); */
             
         } 
         catch (Exception e) {
@@ -444,6 +444,92 @@ public class LeadTriggerHandler {
             
         } catch (Exception e) {
             System.debug('Error in dontCreateDuplicateLead: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
+        }
+    }
+    
+    public static void tagOppLineItem(List<Lead> newLeads, Map<Id, Lead> oldMap){
+        try{
+            
+            System.debug('tagOppLineItem Method Started');
+            
+            Set<Id> setOfLeadId = new Set<Id>();
+            
+            for(Lead led : newLeads){
+                
+                System.debug('Processing Lead Id : ' + led.Id);
+                System.debug('Lead IsConverted : ' + led.IsConverted);
+                
+                if(led.IsConverted == true && oldMap.get(led.Id).isConverted != led.IsConverted){
+                    
+                    System.debug('Lead Added To Set : ' + led.Id);
+                    
+                    setOfLeadId.add(led.Id);
+                }
+            }
+            
+            System.debug('setOfLeadId : ' + setOfLeadId);
+            
+            if(setOfLeadId.isEmpty()){
+                System.debug('No Converted Leads Found');
+                return;
+            }
+            
+            List<Lead> ledList = [
+                SELECT Id, ConvertedOpportunityId
+                FROM Lead
+                WHERE Id IN :setOfLeadId
+                AND ConvertedOpportunityId != null
+            ];
+            
+            System.debug('Fetched Lead List : ' + ledList);
+            
+            PricebookEntry pbe = [
+                SELECT Id, UnitPrice, Product2Id
+                FROM PricebookEntry
+                WHERE Product2.Name = :System.Label.Default_Product_Name
+                AND IsActive = true
+                LIMIT 1
+            ];
+            
+            System.debug('Fetched PricebookEntry : ' + pbe);
+            System.debug('PricebookEntry Id : ' + pbe.Id);
+            System.debug('Unit Price : ' + pbe.UnitPrice);
+            System.debug('Product2Id : ' + pbe.Product2Id);
+            
+            List<OpportunityLineItem> opLineItemList = new List<OpportunityLineItem>();
+            
+            for(Lead ledRec : ledList){
+                
+                System.debug('Creating OpportunityLineItem For Lead : ' + ledRec.Id);
+                System.debug('Converted Opportunity Id : ' + ledRec.ConvertedOpportunityId);
+                
+                OpportunityLineItem opLinRec = new OpportunityLineItem();
+                opLinRec.OpportunityId = ledRec.ConvertedOpportunityId;
+                opLinRec.PricebookEntryId = pbe.Id;
+                opLinRec.Quantity = 1;
+                opLinRec.UnitPrice = pbe.UnitPrice;
+                
+                System.debug('OpportunityLineItem Record : ' + opLinRec);
+                
+                opLineItemList.add(opLinRec);
+            }
+            
+            System.debug('OpportunityLineItem List Before Insert : ' + opLineItemList);
+            
+            if(!opLineItemList.isEmpty()){
+                
+                insert opLineItemList;
+                
+                System.debug('OpportunityLineItem Inserted Successfully');
+            }
+            
+            System.debug('tagOppLineItem Method Completed');
+            
+        }catch(Exception e) {
+            
+            System.debug('Error Message : ' + e.getMessage());
+            System.debug('Error Line : ' + e.getLineNumber());
+            System.debug('Stack Trace : ' + e.getStackTraceString());
         }
     }
     
