@@ -45,6 +45,8 @@ public class OzonetelMessageOnTD_Scheduled implements Queueable, Database.Allows
             
             if(String.isNotBlank(phone) && pinCode.Store_Location__c != null){
                 sendWhatsApp(td, pinCode, phone);
+
+                SendSMS.sendSMS(phone,'Test Ride Created',td.Test_Ride_Date__c,pinCode.Store_Location__c,'');
             }
             
             enqueueNext();
