@@ -2,14 +2,14 @@ trigger TriggerOnOpportunity on Opportunity (before insert,after Insert, after u
     if(Trigger.isBefore && Trigger.isUpdate){
         //OpportunityTriggerHandler.thresholdCallAttempt(Trigger.new,Trigger.oldMap);
         //OpportunityTriggerHandler.onClosedWonShowErrorIfOppLineItemsAreNotThere(Trigger.new,Trigger.oldMap);
-        OpportunityTriggerHandler.onClosedWonShowErrorIfBookingAmountIsNull(Trigger.new,Trigger.oldMap);
-        OpportunityTriggerHandler.lockTheRecordAfterClosedWon(trigger.new,Trigger.oldMap);    
+        // OpportunityTriggerHandler.onClosedWonShowErrorIfBookingAmountIsNull(Trigger.new,Trigger.oldMap);
+        // OpportunityTriggerHandler.lockTheRecordAfterClosedWon(trigger.new,Trigger.oldMap);    
     }
-
+    
     if(Trigger.isBefore && Trigger.isdelete){
-        OpportunityTriggerHandler.lockTheRecordAfterClosedWon(trigger.old,Trigger.oldMap);
+        //   OpportunityTriggerHandler.lockTheRecordAfterClosedWon(trigger.old,Trigger.oldMap);
     }
-
+    
     if(Trigger.isAfter && Trigger.isUpdate){
         //OpportunityTriggerHandler.createTaskWhenOppAssignedToUser(Trigger.new,Trigger.oldMap);
         //OpportunityTriggerHandler.createTaskWhenOppIsInFollowup(Trigger.new,Trigger.oldMap);
@@ -19,8 +19,10 @@ trigger TriggerOnOpportunity on Opportunity (before insert,after Insert, after u
         OpportunityTriggerHandler.changeOwnerOfTestDriveAndFollowUpIsOppOwnerIsChanged(Trigger.new,Trigger.oldMap);
         OpportunityTriggerHandler.tagPricebookToOwner(Trigger.new,Trigger.oldMap);
         OpportunityTriggerHandler.getThePreferredSellerOfAccount(Trigger.new,Trigger.oldMap);
+        OpportunityTriggerHandler.publishTestDriveEventOnDMSPopulated(Trigger.new, Trigger.oldMap);//Added by Util Team-Ms to trigger the platform event on 2026-05-20
+        
     }   
-
+    
     if(Trigger.isAfter && Trigger.isInsert){
         //OpportunityTriggerHandler.createTaskWhenOppAssignedToUser(Trigger.new,Trigger.oldMap);
         //OpportunityTriggerHandler.createTaskWhenOppIsInFollowup(Trigger.new,Trigger.oldMap);
@@ -29,9 +31,6 @@ trigger TriggerOnOpportunity on Opportunity (before insert,after Insert, after u
         OpportunityTriggerHandler.tagPricebookToOwner(Trigger.new,null);
         //GenericRecordSharer.shareRecordsWithHierarchy(Trigger.NewMap, 'Opportunity', 'Edit', 'Manual');
         
-        // *** Publish Platform Event for new Opportunities ***
-        OpportunityTriggerHandler.publishDMSOpportunityCreateEvent(Trigger.new);
-
         
-    }   
+    }
 }
