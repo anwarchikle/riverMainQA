@@ -28,18 +28,18 @@ public without sharing class NewOrderTriggerHandler {
         }
     }
     
-    public static void throwErrorIfOrderIsGettingCancelledAfterReadyForDelivery(List<Order> newOrders, Map<Id, Order> oldOrderMap) {
-        try {
-            for (Order ord : newOrders) {
-                if(ord.RecordTypeId == vehicleRecordTypeId && ord.Status == 'Order Cancelled' && (oldOrderMap.get(ord.Id).Status == 'Ready For Delivery' || oldOrderMap.get(ord.Id).Status == 'Vehicle Delivered')){
-                    ord.addError('You Cannot Cancel the Order once it is in ' + oldOrderMap.get(ord.Id).Status + ' Status');
-                }
-            }
-            
-        } catch (Exception e) {
-            System.debug('Error in ======>: ' + e.getMessage() + ' at line no ======> ' + e.getLineNumber());
-        }
-    }
+    /* public static void throwErrorIfOrderIsGettingCancelledAfterReadyForDelivery(List<Order> newOrders, Map<Id, Order> oldOrderMap) {
+try {
+for (Order ord : newOrders) {
+if(ord.RecordTypeId == vehicleRecordTypeId && ord.Status == 'Order Cancelled' && (oldOrderMap.get(ord.Id).Status == 'Ready For Delivery' || oldOrderMap.get(ord.Id).Status == 'Vehicle Delivered')){
+ord.addError('You Cannot Cancel the Order once it is in ' + oldOrderMap.get(ord.Id).Status + ' Status');
+}
+}
+
+} catch (Exception e) {
+System.debug('Error in ======>: ' + e.getMessage() + ' at line no ======> ' + e.getLineNumber());
+}
+} */
     
     public static void updateCityOnOrderFromPrefferedSeller(List<Order> newOrders, Map<Id, Order> oldOrderMap){
         try{
@@ -72,147 +72,17 @@ public without sharing class NewOrderTriggerHandler {
         }
     }
     
-    public static void orderCannotBeCancelledIfTheStatusIsReadyForDelivery(List<Order> orderList, Map<Id, Order> oldOrderMap){
-        try{
-            for(Order ord : orderList){
-                if(ord.RecordTypeId == vehicleRecordTypeId && oldOrderMap.get(ord.Id).Status == 'Ready For Delivery' && ord.Status == 'Order Cancelled'){
-                    ord.addError('Order Cannot be Cancelled');
-                }
-            }
-        }catch(exception e){
-            system.debug('error message =====>'+ e.getMessage() + ' at line number =====>' + e.getLineNumber());
-        }
-    }
-    //commented by Ram 05/12/2025  not needed theres already a flow which is doing it  
-    public static void updateInvoiceDateOnVehicleAndSoldMileStone(List<Order> orderList, Map<Id, Order> oldOrderMap){
-        try{
-            Set<Id> vehicleIds = new Set<Id>();
-            Map<Id, Date> orderToInvoiceDate = new Map<Id, Date>();
-            
-            for(Order ord : orderList){
-                if(ord.RecordTypeId == vehicleRecordTypeId && oldOrderMap.get(ord.Id).Invoice_date__c == null
-                   && oldOrderMap.get(ord.Id).Invoice_date__c != ord.Invoice_date__c && ord.Status == 'RTO Registration'
-                   && ord.Assigned_Vehicle__c != null){
-                       system.debug('testting');
-                       vehicleIds.add(ord.Assigned_Vehicle__c);
-                       orderToInvoiceDate.put(ord.Assigned_Vehicle__c, ord.Invoice_date__c);
-                   }
-            }
-            
-            if(vehicleIds.isEmpty()) return;
-            
-            List<Vehicle> vehicles = [
-                Select Id, Purchased_Date__c,
-                (Select Id, MilestoneDate from AssetMilestones Where Name = 'Sold' Limit 1)
-                From Vehicle
-                Where Id IN :vehicleIds
-            ];
-            
-            List<Vehicle> vehiclesToUpdate = new List<Vehicle>();
-            List<AssetMilestone> milestonesToUpdate = new List<AssetMilestone>();
-            
-            for(Vehicle v : vehicles){
-                Date invDate = orderToInvoiceDate.get(v.Id);
-                if(invDate == null) continue;
-                
-                vehiclesToUpdate.add(new Vehicle(
-                    Id = v.Id,
-                    Purchased_Date__c = invDate
-                ));
-                
-                if(!v.AssetMilestones.isEmpty()){
-                    AssetMilestone am = v.AssetMilestones[0];
-                    am.MilestoneDate = invDate;
-                    milestonesToUpdate.add(am);
-                }
-            }
-            
-            if(!vehiclesToUpdate.isEmpty()) update vehiclesToUpdate;
-            if(!milestonesToUpdate.isEmpty()) update milestonesToUpdate;
-            
-        }catch(Exception e){
-            System.debug('error message =====>' + e.getMessage() + ' at line number =====>' + e.getLineNumber());
-        }
-    }
-    
-    public static void onOrderCancelRemoveVehicleAndRemovePurchaseDateAndSoldDateInVehicle(List<Order> orderList, Map<Id, Order> oldOrderMap) {
-        try {
-            System.debug('==== Entering onOrderCancelRemoveVehicleAndRemovePurchaseDateAndSoldDateInVehicle ====');
-            
-            Set<Id> setOfVehicleId = new Set<Id>();
-            
-            for (Order ord : orderList) {
-                if (ord.RecordTypeId == vehicleRecordTypeId && 
-                    ord.Status == 'Order Cancelled' && 
-                    ord.Status != oldOrderMap.get(ord.Id).Status && 
-                    ord.Assigned_Vehicle__c != null) {
-                        
-                        System.debug('Adding Vehicle Id to set: ' + ord.Assigned_Vehicle__c);
-                        setOfVehicleId.add(ord.Assigned_Vehicle__c);
-                    }
-            }
-            
-            if (setOfVehicleId.isEmpty()) {
-                System.debug('No vehicles found to process.');
-                return;
-            }
-            
-            System.debug('Vehicle Ids to process: ' + setOfVehicleId);
-            
-            Map<Id, Vehicle> vehicleMap = new Map<Id, Vehicle>(
-                [SELECT Id, Purchased_Date__c, (SELECT Id FROM AssetMilestones WHERE Name != 'PDI') 
-                 FROM Vehicle WHERE Id IN :setOfVehicleId]
-            );
-            
-            System.debug('Queried vehicleMap size: ' + vehicleMap.size());
-            
-            List<Order> orderToBeUpdate = new List<Order>();
-            List<Vehicle> vehicleToBeUpdate = new List<Vehicle>();
-            List<AssetMilestone> assetMileStoneToBeDeleted = new List<AssetMilestone>();
-            
-            for (Order ord : orderList) {
-                if (ord.RecordTypeId == vehicleRecordTypeId && 
-                    ord.Status == 'Order Cancelled' && 
-                    ord.Status != oldOrderMap.get(ord.Id).Status && 
-                    ord.Assigned_Vehicle__c != null) {
-                        
-                        Vehicle vRec = new Vehicle(Id = ord.Assigned_Vehicle__c, Purchased_Date__c = null);
-                        vehicleToBeUpdate.add(vRec);
-                        
-                        Vehicle vObj = vehicleMap.get(ord.Assigned_Vehicle__c);
-                        if (vObj != null && vObj.AssetMilestones != null && !vObj.AssetMilestones.isEmpty()) {
-                            System.debug('Adding AssetMilestones to delete for Vehicle: ' + vObj.Id);
-                            assetMileStoneToBeDeleted.addAll(vObj.AssetMilestones);
-                        } else {
-                            System.debug('No AssetMilestones found for Vehicle: ' + ord.Assigned_Vehicle__c);
-                        }
-                        
-                        Order updOrd = new Order(Id = ord.Id, Assigned_Vehicle__c = null);
-                        orderToBeUpdate.add(updOrd);
-                    }
-            }
-            
-            if (!assetMileStoneToBeDeleted.isEmpty()) {
-                System.debug('Deleting AssetMilestones count: ' + assetMileStoneToBeDeleted.size());
-                delete assetMileStoneToBeDeleted;
-            }
-            
-            if (!vehicleToBeUpdate.isEmpty()) {
-                System.debug('Updating Vehicles count: ' + vehicleToBeUpdate.size());
-                update vehicleToBeUpdate;
-            }
-            
-            if (!orderToBeUpdate.isEmpty()) {
-                System.debug('Updating Orders count: ' + orderToBeUpdate.size());
-                update orderToBeUpdate;
-            }
-            
-            System.debug('==== Exiting onOrderCancelRemoveVehicleAndRemovePurchaseDateAndSoldDateInVehicle ====');
-            
-        } catch (Exception e) {
-            System.debug('Error message ====> ' + e.getMessage() + ' at line number ====> ' + e.getLineNumber());
-        }
-    }
+    /* public static void orderCannotBeCancelledIfTheStatusIsReadyForDelivery(List<Order> orderList, Map<Id, Order> oldOrderMap){
+try{
+for(Order ord : orderList){
+if(ord.RecordTypeId == vehicleRecordTypeId && oldOrderMap.get(ord.Id).Status == 'Ready For Delivery' && ord.Status == 'Order Cancelled'){
+ord.addError('Order Cannot be Cancelled');
+}
+}
+}catch(exception e){
+system.debug('error message =====>'+ e.getMessage() + ' at line number =====>' + e.getLineNumber());
+}
+} */
     
     public static void validateStatusChangeForOTCOrder(List<Order> newList, Map<Id, Order> oldMap) {
         try {
@@ -258,11 +128,11 @@ public without sharing class NewOrderTriggerHandler {
                 efa.setFileName(att.Name);
                 efa.setBody(att.Body);
                 defaultFiles.add(efa);
-               /* if (att.Name != null && att.Name.contains('Extended Warranty')) {
-                    ewAttachment = efa;
-                } else {
-                    defaultFiles.add(efa);
-                } */
+                /* if (att.Name != null && att.Name.contains('Extended Warranty')) {
+ewAttachment = efa;
+} else {
+defaultFiles.add(efa);
+} */
             }
             
             Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
@@ -286,7 +156,7 @@ public without sharing class NewOrderTriggerHandler {
             
             for (Order ord : newList) {
                 if (ord.Status != 'Vehicle Delivered' || oldMap.get(ord.Id).Status == ord.Status) continue;
-
+                
                 Account acc = accMap.get(ord.AccountId);
                 if (acc == null || String.isBlank(acc.Email__c)) continue;
                 
@@ -303,154 +173,15 @@ public without sharing class NewOrderTriggerHandler {
                 finalAttachments.addAll(defaultFiles);
                 
                 
-              /*  Set<String> productCodes = orderToProductCodes.get(ord.Id);
-                  if (productCodes != null && ewAttachment != null) {
-                    for (String code : productCodes) {
-                        if (code != null && code.startsWith('RV-EW')) {
-                            finalAttachments.add(ewAttachment);
-                            break;
-                        }
-                    }
-                } */
-                
-                mail.setFileAttachments(finalAttachments);
-                
-                emails.add(mail);
-                emailIndexToOrderId.put(index, ord.Id);
-                index++;
-            }
-            
-            if (!emails.isEmpty()) {
-                
-                Messaging.SendEmailResult[] results = Messaging.sendEmail(emails);
-                List<Order> ordersToUpdate = new List<Order>();
-                
-                for (Integer i = 0; i < results.size(); i++) {
-                    
-                    Order ordToUpdate = new Order(Id = emailIndexToOrderId.get(i));
-                    
-                    if (results[i].isSuccess()) {
-                        ordToUpdate.Vehicle_Email__c = true;
-                        ordToUpdate.Reason_for_Vehicle_Email__c = null;
-                    } else {
-                        ordToUpdate.Vehicle_Email__c = false;
-                        
-                        String errorMsg = '';
-                        for (Messaging.SendEmailError err : results[i].getErrors()) {
-                            errorMsg += err.getMessage() + ' ';
-                        }
-                        
-                        ordToUpdate.Reason_for_Vehicle_Email__c = errorMsg;
-                    }
-                    
-                    ordersToUpdate.add(ordToUpdate);
-                }
-                
-                if (!ordersToUpdate.isEmpty()) {
-                    update ordersToUpdate;
-                }
-            }
-            
-        } catch (Exception e) {
-            System.debug('Error: ' + e.getMessage() + ' Line: ' + e.getLineNumber());
-        }
-    }
-    
-    public static void sendEmailAndAttachmentsToCustomerAfterInvoiceGenerationOnOTC(List<Order> newList, Map<Id, Order> oldMap) {
-        try {
-            
-            Set<Id> accountIds = new Set<Id>();
-            Set<Id> orderIds   = new Set<Id>();
-            
-            for (Order ord : newList) {
-                if (ord.Status == 'Invoice Generation' && oldMap.get(ord.Id).Status != ord.Status && ord.RecordTypeId == OTCRecordTypeId && ord.AccountId != null) {
-                    accountIds.add(ord.AccountId);
-                    orderIds.add(ord.Id);
-                }
-            }
-            
-            if (accountIds.isEmpty()) return;
-            
-            EmailTemplate emailTemp = [SELECT Id, Subject, Body FROM EmailTemplate WHERE DeveloperName = 'OTC_Template' LIMIT 1 ];
-            
-            List<Attachment> templateAttachments = [SELECT Id, Name, Body FROM Attachment WHERE ParentId = :emailTemp.Id];
-            
-            Messaging.EmailFileAttachment defaultFiles;
-            Messaging.EmailFileAttachment ewAttachment;
-            
-            for (Attachment att : templateAttachments) {
-                Messaging.EmailFileAttachment efa = new Messaging.EmailFileAttachment();
-                efa.setFileName(att.Name);
-                efa.setBody(att.Body);
-                
-               if (att.Name != null && att.Name.contains('Extended Warranty')) {
-                    ewAttachment = efa;
-                } else {
-                    defaultFiles = efa;
-                }
-            }
-            
-            Map<Id, Set<String>> orderToProductCodes = new Map<Id, Set<String>>();
-            
-            for (OrderItem oi : [SELECT OrderId, Product2.ProductCode FROM OrderItem WHERE OrderId IN :orderIds]) {
-                if (!orderToProductCodes.containsKey(oi.OrderId)) {
-                    orderToProductCodes.put(oi.OrderId, new Set<String>());
-                }
-                if (oi.Product2.ProductCode != null) {
-                    orderToProductCodes.get(oi.OrderId).add(oi.Product2.ProductCode);
-                }
-            }
-            
-            Map<Id, Account> accMap = new Map<Id, Account>([SELECT Id, Name, Email__c FROM Account WHERE Id IN :accountIds]);
-            
-            OrgWideEmailAddress owe = [SELECT Id FROM OrgWideEmailAddress WHERE Address = 'support@rideriver.com' LIMIT 1];
-            
-            List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
-            Map<Integer, Id> emailIndexToOrderId = new Map<Integer, Id>();
-            Integer index = 0;
-            
-            for (Order ord : newList) {
-                
-                if (ord.Status != 'Invoice Generation' || oldMap.get(ord.Id).Status == ord.Status) continue;
-                
-                Account acc = accMap.get(ord.AccountId);
-                if (acc == null || String.isBlank(acc.Email__c)) continue;
-                
-                Set<String> productCodes = orderToProductCodes.get(ord.Id);
-                
-                Boolean hasEW = false;
-                Boolean hasRSA = false;
-                
-                if (productCodes != null) {
-                    for (String code : productCodes) {
-                        if (code != null && code.startsWith('RV-EW')) {
-                            hasEW = true;
-                        }
-                        if (code != null && code.startsWith('RSA-G2')) {
-                            hasRSA = true;
-                        }
-                    }
-                }
-                
-                if (!hasEW && !hasRSA) continue;
-                Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
-                
-                String body = emailTemp.Body.replace('{Customer Name}', acc.Name);
-                
-                mail.setToAddresses(new List<String>{acc.Email__c});
-                mail.setSubject(emailTemp.Subject);
-                mail.setPlainTextBody(body);
-                mail.setOrgWideEmailAddressId(owe.Id);
-                
-                List<Messaging.EmailFileAttachment> finalAttachments = new List<Messaging.EmailFileAttachment>();
-                
-                if (hasEW && ewAttachment != null) {
-                    finalAttachments.add(ewAttachment);
-                }
-                
-                if (hasRSA && defaultFiles != null) {
-                    finalAttachments.add(defaultFiles);
-                }
+                /*  Set<String> productCodes = orderToProductCodes.get(ord.Id);
+if (productCodes != null && ewAttachment != null) {
+for (String code : productCodes) {
+if (code != null && code.startsWith('RV-EW')) {
+finalAttachments.add(ewAttachment);
+break;
+}
+}
+} */
                 
                 mail.setFileAttachments(finalAttachments);
                 
@@ -693,6 +424,8 @@ public without sharing class NewOrderTriggerHandler {
             Set<Id> setOfAccountIds = new Set<Id>();
             Map<Id, Id> accountToOrderMap = new Map<Id, Id>();
             
+            System.debug('vehicleRecordTypeId : ' + vehicleRecordTypeId);
+            
             for (Order ord : orderList) {
                 
                 Order oldOrd = oldMap.get(ord.Id);
@@ -701,8 +434,10 @@ public without sharing class NewOrderTriggerHandler {
                     setOfAccountIds.add(ord.AccountId);
                     accountToOrderMap.put(ord.AccountId, ord.Id);
                     orderIdsForWhatsApp.add(ord.Id);
+                    System.debug('------------------------- INSIDE CONDITION ---------------------------');
                 }
             }
+            System.debug('orderIdsForWhatsApp ===> ' + orderIdsForWhatsApp);
             
             if (setOfAccountIds.isEmpty()) return;
             
@@ -805,6 +540,7 @@ public without sharing class NewOrderTriggerHandler {
                 }
             }
             if (!orderIdsForWhatsApp.isEmpty()) {
+                System.debug('---------- Calling orderIdsForWhatsApp -----------');
                 attachFilesToOrder(orderIdsForWhatsApp);
                 System.enqueueJob(new OzonetelOrderRTOQueue(orderIdsForWhatsApp));
             }
@@ -815,32 +551,94 @@ public without sharing class NewOrderTriggerHandler {
     }
     
     public static void attachFilesToOrder(List<Id> orderIds) {
+        System.debug('-------------------- inside attachFilesToOrder -----------------------');
+        
+        List<ContentDocument> docs = [
+            SELECT Id, Title
+            FROM ContentDocument
+            WHERE Title IN ('River Indie Instructions and Best Practices (1) (1)', 'FOTA Consent Form')
+            ORDER BY CreatedDate ASC
+            LIMIT 2
+        ];
+        System.debug('docs ===> ' + docs);
+        
+        if (docs.isEmpty() || orderIds.isEmpty()) {
+            return;
+        }
+        
+        Set<Id> docIds = new Set<Id>();
+        for (ContentDocument doc : docs) {
+            docIds.add(doc.Id);
+        }
+        
+        Map<Id, ContentVersion> docIdToVersionMap = new Map<Id, ContentVersion>();
+        
+        for (ContentVersion cv : [
+            SELECT Id, ContentDocumentId, Title, PathOnClient, VersionData
+            FROM ContentVersion
+            WHERE ContentDocumentId IN :docIds
+            AND IsLatest = true
+        ]) {
+            docIdToVersionMap.put(cv.ContentDocumentId, cv);
+        }
+        
+        List<ContentVersion> clonedVersions = new List<ContentVersion>();
+        
+        for (Id ordId : orderIds) {
+            for (ContentDocument doc : docs) {
+                
+                ContentVersion sourceVersion = docIdToVersionMap.get(doc.Id);
+                
+                if (sourceVersion == null) {
+                    continue;
+                }
+                
+                ContentVersion newVersion = new ContentVersion();
+                newVersion.Title = sourceVersion.Title;
+                newVersion.PathOnClient = sourceVersion.PathOnClient;
+                newVersion.VersionData = sourceVersion.VersionData;
+                
+                clonedVersions.add(newVersion);
+            }
+        }
+        
+        if (!clonedVersions.isEmpty()) {
+            insert clonedVersions;
+        }
+        
+        List<ContentVersion> insertedVersions = [
+            SELECT Id, ContentDocumentId
+            FROM ContentVersion
+            WHERE Id IN :clonedVersions
+        ];
         
         List<ContentDocumentLink> newLinks = new List<ContentDocumentLink>();
         
-        List<ContentDocument> docs = [SELECT Id, Title FROM ContentDocument WHERE Title IN ('River Indie Instructions and Best Practices (1) (1)', 'FOTA Consent Form') Order By CreatedDate ASC LIMIT 2];
+        Integer counter = 0;
         
         for (Id ordId : orderIds) {
-            
-            for (ContentDocument doc : docs) {
+            for (Integer i = 0; i < docs.size(); i++) {
                 
                 ContentDocumentLink cdl = new ContentDocumentLink();
-                
                 cdl.LinkedEntityId = ordId;
-                cdl.ContentDocumentId = doc.Id;
+                cdl.ContentDocumentId = insertedVersions[counter].ContentDocumentId;
                 cdl.ShareType = 'V';
                 cdl.Visibility = 'AllUsers';
                 
                 newLinks.add(cdl);
+                counter++;
             }
         }
         
+        System.debug('newLinks ====> ' + newLinks);
+        
         if (!newLinks.isEmpty()) {
             insert newLinks;
+            System.debug('---------- newLinks inserted successfully ----------');
         }
     }
     
-    public static void addTest3(){
+     public static void addTest3(){
         Integer j=0;
         j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;
         j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;j++;

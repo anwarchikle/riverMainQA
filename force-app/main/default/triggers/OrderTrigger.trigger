@@ -19,9 +19,9 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
     }
     
     if (Trigger.isBefore && Trigger.isUpdate) {
-        NewOrderTriggerHandler.orderCannotBeCancelledIfTheStatusIsReadyForDelivery(Trigger.new, Trigger.oldMap);
+        //NewOrderTriggerHandler.orderCannotBeCancelledIfTheStatusIsReadyForDelivery(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.throwErrorIfVRNisMissingWhenStageIsReadyForDelivery(Trigger.new, Trigger.oldMap);
-        NewOrderTriggerHandler.throwErrorIfOrderIsGettingCancelledAfterReadyForDelivery(Trigger.new, Trigger.oldMap);
+        //NewOrderTriggerHandler.throwErrorIfOrderIsGettingCancelledAfterReadyForDelivery(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.updateCancellationDate(Trigger.new, Trigger.oldMap);
         
         //NewOrderTriggerHandler.validateStatusChangeForOTCOrder(Trigger.new, Trigger.oldMap);commented by Aiket on 19/12/2025
@@ -33,7 +33,6 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         OrderTriggerHandler.handleOrderUpdate(Trigger.new, Trigger.oldMap);
         OrderTriggerHandler.createProductTransferForBackOrder(Trigger.oldMap, Trigger.newMap);
         OrderTriggerHandler.afterUpdate(Trigger.new, Trigger.oldMap);
-        NewOrderTriggerHandler.onOrderCancelRemoveVehicleAndRemovePurchaseDateAndSoldDateInVehicle(Trigger.new, Trigger.oldMap);
         OrderTriggerHandler.sendWhatsAppAfterOrderCreation(Trigger.new, Trigger.oldMap);
         form22Controller.handleOrderUpdate(Trigger.new, Trigger.oldMap);
         NewOrderTriggerHandler.sendEmailAndAttachmentsToCustomerAfterVehicleDelivered(Trigger.new, Trigger.oldMap);//commented by Aniket on 04/02/2026
@@ -55,8 +54,6 @@ Trigger OrderTrigger on Order (before insert, after update, after insert, before
         // for feedbacks
         OverallExpereinceController.generateFeedbackUrl(Trigger.new, Trigger.oldMap);
         OverallExpereinceController.sendWhatsAppMessageWithFeedbackUrl(Trigger.new, Trigger.oldMap, 'delivery_message_feedback');
-        //commented by Ram 05/12/2025  not needed theres already a flow which is doing it  
-        //NewOrderTriggerHandler.updateInvoiceDateOnVehicleAndSoldMileStone(Trigger.new, Trigger.oldMap);
         
         Trigger_Handler__mdt TriggerInstance = Trigger_Handler__mdt.getInstance('StatusUpdateOnWebsite_afterUpdate');
         if (TriggerInstance.isActive__c == true) {
